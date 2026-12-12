@@ -208,7 +208,19 @@ Scan `marketplace-content/INDEX.md` for any idea with `Marketplace Fit: HIGH` or
 
 Pick the oldest qualifying idea — at most one per cycle. `ALREADY_PACKAGED`/`NOT_READY` → note and move on.
 
-This phase never commits, uploads, or touches Agensi.io — it only stages files for a human to review (see `marketplace-content/README.md`). **There is no publish phase on this track** — marketplace ideas are never made public; that's the entire point of this track living in a private repo.
+This phase never commits, uploads, or touches Agensi.io — it only stages files for a human to review (see `marketplace-content/README.md`). A candidate only ever reaches Agensi once a human has approved it (Phase 5.5, below) — nothing is ever submitted off this phase's output alone.
+
+Write `marketplace-content/state.json` with `current_phase: SUBMISSION`.
+
+### Phase 5.5 — Auto-submission (delegate: marketplace-submitter, conditional)
+
+**Added 2026-12-12 at the user's explicit request.** Best-effort, like Phase 3.5 — not part of the resume state machine. This is the one place the pipeline ever touches Agensi.io directly, and only through the already-authenticated `agensi` MCP connector (OAuth, tied to the user's own account — never an API key or payment credential held by the pipeline). It only ever acts on rows a human has already set to `APPROVED` in `marketplace-content/review-queue.md`; it never approves anything itself.
+
+Spawn:
+
+> You are the marketplace-submitter agent. Read `/home/xhasan/my-projects/ai-idea-scout/.claude/agents/marketplace-submitter.md` and follow it exactly.
+
+At most one submission per cycle (oldest `APPROVED` row first). `AUTH_FAIL` → note it in the session file so a human notices the Agensi connection needs re-authenticating (an interactive `claude mcp login agensi`, which this unattended session cannot do itself) — do not retry. `NOTHING_TO_DO` / `MISSING_ZIP` / `PAYOUT_NOT_CONFIGURED` / `PREVIEW_MISMATCH` → note and move on; the row stays `APPROVED` for the next cycle or a human to look at.
 
 Write `marketplace-content/state.json` with `current_phase: CLOSE_OUT`.
 
@@ -237,7 +249,7 @@ Write `marketplace-content/state.json` with `current_phase: CLOSE_OUT`.
 - Same rule for `skills/`, `published/`, and their `marketplace-content/` equivalents: never delete or silently overwrite.
 - **The public/private boundary is load-bearing, not cosmetic.** Nothing produced by a MARKETPLACE-track agent may ever be written outside `marketplace-content/`, referenced from a file in the public tree, or staged/committed/pushed via the public repo's remote — and nothing INFRA produces belongs inside `marketplace-content/`. If you ever find content on the wrong side of that boundary, stop and flag it in the relevant session file rather than trying to silently clean it up mid-cycle.
 - **The two tracks run as independent subagents and must stay that way, whether dispatched in parallel or sequentially.** Neither reads the other's state file, queue, or INDEX. Don't reintroduce shared mutable state between them.
-- `marketplace-content/review-queue.md` is human-owned once a row exists: the pipeline only ever appends new `PENDING_REVIEW` rows, never edits an existing row's status. The pipeline never has, requests, or uses Agensi.io credentials, and never uploads or lists anything itself.
+- `marketplace-content/review-queue.md` is human-owned once a row exists: the pipeline only ever appends new `PENDING_REVIEW` rows. **Changed 2026-12-12, at the user's explicit request:** the one exception is Phase 5.5 (`marketplace-submitter`), which may flip a row the human already marked `APPROVED` to `SUBMITTED` once it has actually submitted it. No other phase ever edits an existing row, and nothing ever sets `APPROVED` itself — that stays human-only. The pipeline never holds an Agensi.io API key or payment/payout credential; Phase 5.5 acts only through the user's own already-authenticated OAuth connection (the `agensi` MCP connector), which the pipeline cannot establish itself.
 - **Human feedback always wins.** Before any subagent reworks an *existing* idea file (a dedupe check in idea synthesis, skill synthesis, packaging), the orchestrator checks that idea file for a `## Human Feedback` section (written via `dashboard/`) and passes its content into that subagent's spawn prompt as context. A human's note on an idea is a steer, not a suggestion to weigh against other signal.
 - Idea statuses, review-queue decisions, and `## Human Feedback` sections are written by a human via `dashboard/`, mirroring how the orchestrator itself edits a status directly on promotion — never revert or "clean up" a human-made edit to any of these, even if it looks inconsistent with the pipeline's own judgment.
 - **Every idea states its Data Sources (Manual vs. Connected) explicitly, carried through into the SKILL.md and any packaged LISTING.md** — see `docs/METHODOLOGY.md`. This came directly from real review-queue rejections where a skill made the user paste data it could have read from a connector instead; never let this field go missing or vague on a new idea.
