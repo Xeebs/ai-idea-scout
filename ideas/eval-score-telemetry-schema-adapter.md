@@ -1,6 +1,6 @@
 # Score Bridge: A Translation Adapter Between Vendor Eval-Score Schemas and the OTel GenAI Standard
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED (promoted 2026-12-12 cycle 321: recurrence — same OTel GenAI eval-score-standard gap independently resurfaced in research/2026-12-12-llm-evaluation-observability.md P9, confirming the spec is still "Status: Development" with near-zero adoption, `eval2otel` 4 stars / `loongsuite-semantic-conventions-genai` 18 stars; published 2026-12-12)
 - **Date**: 2026-11-12
 - **Topic**: LLM evaluation & observability
 - **Source**: research/2026-11-12-llm-evaluation-observability-ii.md · P7
