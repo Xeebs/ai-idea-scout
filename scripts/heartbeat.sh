@@ -32,7 +32,7 @@ log "=== AI Idea Scout heartbeat cycle starting ==="
 
 cd "$REPO"
 
-PROMPT="Read CLAUDE.md's 'Orchestration' section and execute it exactly, for this single firing: dispatch both the INFRA and MARKETPLACE track protocols as parallel subagents (per that section's instructions), wait for both to finish, then exit.
+PROMPT="Read CLAUDE.md's 'Orchestration' section and execute it exactly, for this single firing: dispatch the INFRA and MARKETPLACE track protocols as subagents one after the other (sequentially, not in parallel -- per that section's instructions), waiting for each to finish before starting the next, then exit.
 
 This is a single invocation, not a long-lived loop -- do not self-pace or schedule a wake-up. Each track subagent manages its own resume/retry lifecycle against its own state file (pipeline/state.json for INFRA, marketplace-content/state.json for MARKETPLACE) and does its own git commit + push to its own remote; if one track gets genuinely blocked, let the other still finish and commit normally. Once both have reported back (or you've waited a reasonable time for each), exit."
 
