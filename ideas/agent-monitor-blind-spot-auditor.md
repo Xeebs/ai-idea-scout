@@ -1,6 +1,6 @@
 # Blind Spot Check: A Self-Serve Coverage & Isolation Auditor for Agent-Monitoring Stacks
 
-- **Status**: EXPLORING (promoted 2026-11-14 cycle 69: evidence density — ≥2 independent threads, METR/Redwood's red-team of OpenAI's agent-monitoring system and METR's separate 2026-03-26 red-team of Anthropic's monitoring both found the same coverage/isolation blind-spot category, at two different labs, 7 months apart)
+- **Status**: PUBLISHED (promoted 2026-11-14 cycle 69: evidence density — ≥2 independent threads, METR/Redwood's red-team of OpenAI's agent-monitoring system and METR's separate 2026-03-26 red-team of Anthropic's monitoring both found the same coverage/isolation blind-spot category, at two different labs, 7 months apart; published 2026-12-12 after re-verifying the cited evidence against the original cycle-69 digest commit — the standing fabrication flag was a false positive from a same-day digest-filename overwrite, not fabrication)
 - **Date**: 2026-11-14
 - **Topic**: AI safety & guardrails in production
 - **Source**: research/2026-11-14-ai-safety-and-guardrails-in-production.md · P1
