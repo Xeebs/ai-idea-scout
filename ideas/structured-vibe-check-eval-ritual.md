@@ -1,6 +1,6 @@
 # Vibe Check, Formalized: A Git-Native Structured Eval Ritual Teams Actually Keep Using
 
-- **Status**: EXPLORING (promoted 2026-11-13 cycle 47: evidence density — independently raised in 2 separate posts within the digest, "In defense of vibes-based evaluations" and "Vibe Checks Are All You Need," both pushing back on the same mainstream formal-evals advice)
+- **Status**: PUBLISHED — [writeup](../published/structured-vibe-check-eval-ritual.md) (promoted 2026-11-13 cycle 47: evidence density — independently raised in 2 separate posts within the digest, "In defense of vibes-based evaluations" and "Vibe Checks Are All You Need," both pushing back on the same mainstream formal-evals advice)
 - **Date**: 2026-11-13
 - **Topic**: LLM evaluation & observability
 - **Source**: research/2026-11-13-llm-evaluation-observability.md · P8
