@@ -1,6 +1,6 @@
 # GapFill: A Vendor-Agnostic Middleware That Auto-Generates the Missing Accessibility Layer Before the Vendor Ships One
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED
 - **Date**: 2026-11-12
 - **Topic**: Applied AI for underserved domains
 - **Source**: research/2026-11-12-applied-ai-for-underserved-domains.md · P6
