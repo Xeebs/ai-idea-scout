@@ -1,6 +1,6 @@
 # Open Gate: A Maintained, Fully Local Open-Source Enforcement Gate for Agent Tool Calls
 
-- **Status**: EXPLORING (promoted 2026-11-14 cycle 69: evidence density — ≥2 independent threads, shield-kya/veldt-kya/Aegis/LexShield/ShadowAudit/toolgovern-cli/agent-airlock are 7 independent OSS entrants all showing the same logging-only-enforcement-is-paid shape, plus the lone enforcement-capable cupcake going stale)
+- **Status**: PUBLISHED (promoted 2026-11-14 cycle 69: evidence density — ≥2 independent threads, shield-kya/veldt-kya/Aegis/LexShield/ShadowAudit/toolgovern-cli/agent-airlock are 7 independent OSS entrants all showing the same logging-only-enforcement-is-paid shape, plus the lone enforcement-capable cupcake going stale)
 - **Date**: 2026-11-14
 - **Topic**: AI safety & guardrails in production
 - **Source**: research/2026-11-14-ai-safety-and-guardrails-in-production.md · P3
