@@ -2,7 +2,7 @@
 
 AI Idea Scout is an autonomous research pipeline. Each cycle researches one topic for the freshest 30 days of community signal, identifies patterns that are **not yet fully implemented or tested** anywhere, and compiles them into real-world project ideas with a tangible-impact thesis. Ideas that are also expressible as a repeatable prompt-driven task get a real, dual-format Claude Code skill. Ideas that prove popular or impactful get a polished public writeup in `published/`.
 
-**Two fully independent tracks run continuously, back-to-back, in parallel, as separate subagents — not on an hourly schedule anymore:**
+**Two fully independent tracks run continuously, back-to-back, as separate subagents — not on an hourly schedule anymore. Dispatched sequentially per cycle (see "Changed 2026-12-12" note under Orchestration), not in parallel:**
 
 - **INFRA** — AI-builder/agent-infra topics, the original scope. Entirely self-contained within this public repo: `pipeline/`, `research/`, `ideas/`, `skills/`, `published/`.
 - **MARKETPLACE** — topics common among general, adept Claude/ChatGPT/Copilot power users (see `docs/TOPICS.md` → "Marketplace Rotation"; not narrow professional verticals, not AI-infra builders), scored for `Marketplace Fit` and packaged (when HIGH or MEDIUM) as an Agensi.io listing draft awaiting human review. Entirely self-contained within `marketplace-content/` — a separate, private, nested git repo with its own remote, its own `pipeline/`-equivalent files (`state.json`, `queue.md`, `changelog.md`, `sessions/`), and its own commit/push. **Nothing produced by this track is ever committed or pushed to this public repo.**
@@ -15,18 +15,21 @@ Public repo: `Xeebs/ai-idea-scout`. Private marketplace repo: `Xeebs/ai-idea-sco
 
 ## Continuity
 
-This pipeline runs via a **continuous loop** (`scripts/loop.sh`, run as the `ai-idea-scout-loop` systemd user service), not cron and not a long-lived self-paced `/loop` session inside one context window. Each firing of `scripts/heartbeat.sh` invokes `claude --dangerously-skip-permissions` **once**, for a single top-level session whose entire job is the Orchestration step below — dispatch both tracks as parallel subagents, wait for both, exit — then `loop.sh` immediately fires the next one (a short fixed pause, not an hour). `heartbeat.sh` still holds a lock file for the duration; under the loop alone firings are already serial, but the lock still protects against a stray manual/cron invocation overlapping one in progress.
+This pipeline runs via a **continuous loop** (`scripts/loop.sh`, run as the `ai-idea-scout-loop` systemd user service), not cron and not a long-lived self-paced `/loop` session inside one context window. Each firing of `scripts/heartbeat.sh` invokes `claude --dangerously-skip-permissions` **once**, for a single top-level session whose entire job is the Orchestration step below — dispatch the two tracks as subagents one after the other, wait for each, exit — then `loop.sh` immediately fires the next one (a short fixed pause, not an hour). `heartbeat.sh` still holds a lock file for the duration; under the loop alone firings are already serial, but the lock still protects against a stray manual/cron invocation overlapping one in progress.
 
 Each track manages its **own** resume/retry lifecycle independently via its own state file (`pipeline/state.json` for INFRA, `marketplace-content/state.json` for MARKETPLACE). If a track's subagent can't finish within one firing (rate limit, a stuck sub-subagent), it writes its current phase to its own state file and stops; the *other* track is unaffected and still completes and commits normally. The very next firing's subagent for the stalled track resumes from where it left off — with no hour-long wait, a stalled track picks back up within seconds of the previous firing ending. Neither track should ever wait on, block, or need to know about the other.
 
 ## Orchestration (top-level session, every firing)
 
-1. **Dispatch both track subagents in parallel** — one message, two delegations, neither waiting on the other:
+**Changed 2026-12-12: the two tracks are dispatched sequentially, not in parallel, to cap concurrent agent fan-out per firing after a prior run burned through the weekly token budget.** This roughly doubles wall-clock time per heartbeat cycle but halves the peak number of simultaneously-running subagents; token volume per cycle is otherwise unchanged. If asked to go back to parallel dispatch, confirm that's an explicit new request first.
+
+1. **Dispatch the INFRA track subagent and wait for it to finish:**
    - **general-purpose subagent, "infra-cycle"**: `You are the AI Idea Scout INFRA track orchestrator. Read /home/xhasan/my-projects/ai-idea-scout/CLAUDE.md's "INFRA Track Protocol" section and execute it exactly, Phase 0 through Phase 6, end to end, including the git commit and push. This is a single invocation — do not self-pace or schedule a wake-up. If genuinely blocked, write the current phase to pipeline/state.json and stop; report what phase you stopped at.`
+2. **Once it reports back, dispatch the MARKETPLACE track subagent and wait for it to finish:**
    - **general-purpose subagent, "marketplace-cycle"**: `You are the AI Idea Scout MARKETPLACE track orchestrator. Read /home/xhasan/my-projects/ai-idea-scout/CLAUDE.md's "MARKETPLACE Track Protocol" section and execute it exactly, Phase 0 through Phase 6, end to end, including the git commit and push to the private marketplace-content repo. This is a single invocation — do not self-pace or schedule a wake-up. If genuinely blocked, write the current phase to marketplace-content/state.json and stop; report what phase you stopped at.`
-2. **Wait for both to report back.** Each is a complete, self-contained pipeline run against its own files and its own git remote — there is nothing to reconcile between their results.
-3. Note any `AUTH_FAIL` / stalled-phase report from either in the firing's own stdout (captured by `heartbeat.sh`'s log redirect already — no separate file write needed at this level).
-4. Exit.
+3. Each is a complete, self-contained pipeline run against its own files and its own git remote — there is nothing to reconcile between their results; running them one after another instead of concurrently changes nothing about their independence.
+4. Note any `AUTH_FAIL` / stalled-phase report from either in the firing's own stdout (captured by `heartbeat.sh`'s log redirect already — no separate file write needed at this level).
+5. Exit.
 
 ---
 
@@ -233,7 +236,7 @@ Write `marketplace-content/state.json` with `current_phase: CLOSE_OUT`.
 - Ideas are append-only: never delete or overwrite an existing idea file; supersede it with a new file and note the link in the matching INDEX.
 - Same rule for `skills/`, `published/`, and their `marketplace-content/` equivalents: never delete or silently overwrite.
 - **The public/private boundary is load-bearing, not cosmetic.** Nothing produced by a MARKETPLACE-track agent may ever be written outside `marketplace-content/`, referenced from a file in the public tree, or staged/committed/pushed via the public repo's remote — and nothing INFRA produces belongs inside `marketplace-content/`. If you ever find content on the wrong side of that boundary, stop and flag it in the relevant session file rather than trying to silently clean it up mid-cycle.
-- **The two tracks run as independent, parallel subagents and must stay that way.** Neither reads the other's state file, queue, or INDEX; neither waits on the other. Don't reintroduce shared mutable state between them.
+- **The two tracks run as independent subagents and must stay that way, whether dispatched in parallel or sequentially.** Neither reads the other's state file, queue, or INDEX. Don't reintroduce shared mutable state between them.
 - `marketplace-content/review-queue.md` is human-owned once a row exists: the pipeline only ever appends new `PENDING_REVIEW` rows, never edits an existing row's status. The pipeline never has, requests, or uses Agensi.io credentials, and never uploads or lists anything itself.
 - **Human feedback always wins.** Before any subagent reworks an *existing* idea file (a dedupe check in idea synthesis, skill synthesis, packaging), the orchestrator checks that idea file for a `## Human Feedback` section (written via `dashboard/`) and passes its content into that subagent's spawn prompt as context. A human's note on an idea is a steer, not a suggestion to weigh against other signal.
 - Idea statuses, review-queue decisions, and `## Human Feedback` sections are written by a human via `dashboard/`, mirroring how the orchestrator itself edits a status directly on promotion — never revert or "clean up" a human-made edit to any of these, even if it looks inconsistent with the pipeline's own judgment.
