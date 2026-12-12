@@ -1,6 +1,6 @@
 # SNAP/Medicaid Co-Pilot: An Applicant-Controlled Benefits Navigator
 
-- **Status**: PROPOSED
+- **Status**: EXPLORING
 - **Date**: 2026-11-13
 - **Topic**: Applied AI for underserved domains
 - **Source**: research/2026-11-13-applied-ai-underserved-domains-5th.md · P1

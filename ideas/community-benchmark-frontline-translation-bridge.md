@@ -1,6 +1,6 @@
 # Bench to Field: A Deployed Translation Layer Built Directly on Community-Curated Tribal-Language Benchmarks
 
-- **Status**: PROPOSED
+- **Status**: EXPLORING
 - **Date**: 2026-11-20
 - **Topic**: Applied AI for underserved domains
 - **Source**: research/2026-11-20-applied-ai-for-underserved-domains.md · P3
