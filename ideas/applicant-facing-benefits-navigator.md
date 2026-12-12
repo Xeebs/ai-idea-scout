@@ -1,6 +1,6 @@
 # SNAP/Medicaid Co-Pilot: An Applicant-Controlled Benefits Navigator
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED (published cycle 316 — see `published/applicant-facing-benefits-navigator.md`, commit `a5748da`; synced from INDEX.md to fix the known status-drift bug)
 - **Date**: 2026-11-13
 - **Topic**: Applied AI for underserved domains
 - **Source**: research/2026-11-13-applied-ai-underserved-domains-5th.md · P1
