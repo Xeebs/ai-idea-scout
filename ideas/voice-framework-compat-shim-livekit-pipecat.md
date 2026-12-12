@@ -1,6 +1,6 @@
 # Framework Bridge: A Neutral Compatibility Shim Between LiveKit Agents and Pipecat
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED (synced 2026-11-21 cycle 314 — INDEX.md and published/voice-framework-compat-shim-livekit-pipecat.md already showed PUBLISHED; this file's own Status: line had drifted, known `infra_index_vs_idea_file_status_drift` pattern)
 - **Date**: 2026-11-20
 - **Topic**: Voice & multimodal agents
 - **Source**: research/2026-11-20-voice-multimodal-agents.md · P3

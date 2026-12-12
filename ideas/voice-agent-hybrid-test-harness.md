@@ -1,6 +1,6 @@
 # Full Coverage: A Combined Replay + Adversarial-Synthetic + Auto-Regression Test Harness for Voice Agents
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED (synced 2026-11-21 cycle 314 — INDEX.md and published/voice-agent-hybrid-test-harness.md already showed PUBLISHED; this file's own Status: line had drifted, known `infra_index_vs_idea_file_status_drift` pattern)
 - **Date**: 2026-11-20
 - **Topic**: Voice & multimodal agents
 - **Source**: research/2026-11-20-voice-multimodal-agents.md · P4
