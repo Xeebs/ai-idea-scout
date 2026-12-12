@@ -1,0 +1,34 @@
+# Drop Signal: An Application-Readable Telemetry-Drop Visibility Layer for LLM Observability SDKs
+
+- **Status**: PROPOSED
+- **Date**: 2026-12-12
+- **Topic**: LLM evaluation & observability
+- **Source**: research/2026-12-12-llm-evaluation-observability.md · P6
+- **Maturity verdict**: PARTIAL — the general "app has no visibility into SDK-dropped telemetry" problem is already solved in adjacent, non-LLM observability (LaunchDarkly's documented silent queue-drop behavior, Azure App Insights' sent/dropped/retried SDK stats, OpenTelemetry's own "When Missing Telemetry Is the Signal" post and Collector-level count reconciliation), but porting that established convention into LLM-specific observability SDKs is new — dd-trace-py's `record_dropped_payload` fix (2026-12-11) is the first instance found, and it's scoped to one vendor's own SDK.
+- **Format**: PROJECT
+- **Data Sources**: CONNECTED — wraps/instruments the team's existing LLM observability SDK (Langfuse Python/JS SDK, Arize, OpenLLMetry/Traceloop, or a raw OTel GenAI exporter) at its internal transport/buffer layer. These SDKs are mature and already deployed by the team; no new external data source is needed, only hooking into counters the SDK already tracks internally (or local send-side count-tracking where no hook exists).
+
+## The Gap
+GitHub PR [DataDog/dd-trace-py#22596](https://github.com/DataDog/dd-trace-py/pull/22596) (2026-12-11): "Every drop the LLM Observability writers make goes through `record_dropped_payload`... It reported the drop only to ddtrace's instrumentation," with the fix letting the application itself read those drops. This is a brand-new fix inside one vendor's own SDK — teams on Langfuse, Arize, OpenLLMetry/Traceloop, or a hand-rolled OTel GenAI exporter have the same blind-trust problem today: their SDK may be silently dropping events (buffer full, a payload that can't be encoded, an unreachable intake) while their dashboards and eval scores look complete.
+
+## The Project
+A thin wrapper layer that sits around a team's chosen LLM observability SDK and exposes a uniform `get_drop_stats()` / `on_drop(callback)` interface the application can poll or subscribe to, regardless of which underlying SDK is in use. Where the SDK already exposes an internal drop-accounting hook (as dd-trace-py now does), the wrapper surfaces it directly with a normalized reason code (buffer_full, encode_failure, intake_unreachable). Where it doesn't, the wrapper falls back to send-side count reconciliation — tracking what the application attempted to send locally and periodically diffing it against what the backend reports as received, surfacing the delta as a suspected-drop signal. The app can then alert on a drop-rate threshold, or flag any eval score/debugging session computed during a drop window as potentially built on an incomplete trace.
+
+Components: per-SDK adapter modules (Langfuse, OpenLLMetry/Traceloop, a generic OTel GenAI exporter) exposing internal drop hooks where present; a count-reconciliation fallback for SDKs without native hooks; a normalized reason-code schema; a pluggable alert sink (Slack/PagerDuty/log line).
+
+## Tangible Impact
+**Population**: engineering and ML-ops teams running production LLM/agent systems who rely on an LLM observability SDK for debugging, cost accounting, and eval scoring — specifically teams whose incident postmortems or eval pipelines implicitly assume "if it's not in the trace, it didn't happen," a population that spans the bulk of production LLM-agent teams using any hosted or self-hosted LLM observability SDK today, given how broadly this tooling category has been adopted through 2026 (reflected elsewhere in this same digest's evidence on OTel GenAI convergence).
+**Mechanism**: today, a dropped event vanishes with zero signal reaching the application — a team trusts a dashboard or eval score that may have been computed on a trace that was silently incomplete. With drop visibility wired to an alert, a team can distinguish "the agent genuinely did nothing" from "the agent did something we never recorded," catch a drop-rate spike before it silently corrupts a week of eval scores, and flag any analysis computed during a known drop window instead of trusting it blindly.
+**Measure**: (1) percentage of synthetic forced-drop events (simulated buffer overflow, encode failure, unreachable intake) correctly surfaced to the application across each wrapped SDK, targeting ~100%; (2) number of previously invisible drop events detected in a pilot team's real production traffic over a fixed measurement window — any nonzero count demonstrates traces were silently incomplete before adoption; (3) time from a drop event occurring to an application-level alert firing, targeting under one polling interval (e.g., under 30 seconds).
+
+## Why Now
+dd-trace-py's 2026-12-11 fix is the first proof that this convention is both feasible and worth shipping inside an LLM-specific observability SDK, and OpenTelemetry's own 2026 "When Missing Telemetry Is the Signal" writeup plus Collector-level reconciliation techniques give a ready template — but nobody has ported it across the widely-used LLM-specific SDKs (Langfuse, Arize, OpenLLMetry) that most teams actually run.
+
+## MVP Sketch
+2–3 weeks, 1 person: build the drop-visibility wrapper for two targets — the Langfuse Python SDK (via its internal buffer/exporter hooks) and a generic OTel GenAI exporter (via count reconciliation, since raw OTel exporters don't expose vendor-specific drop hooks) — plus a Slack alert recipe. Experiment: force a sustained buffer overflow against a test backend for each target and confirm the wrapper surfaces the drop event to the application, with a correct reason code, within one polling interval.
+
+## Risks & Open Questions
+- SDKs with no internal drop-accounting hook at all require the weaker count-reconciliation fallback, which can itself be defeated by a backend that acknowledges receipt before actually persisting the event — needs validation against each target backend's real behavior, not just its documented API contract.
+- Major vendors may ship dd-trace-py's exact fix natively within months, narrowing this wrapper's value to SDKs that lag behind — worth tracking adoption speed across Langfuse/Arize/OpenLLMetry before over-investing.
+- Overlaps conceptually with the existing "Leak Detector" idea (`eval-telemetry-apm-silent-drop-detector.md`) — that idea targets size-limit truncation specifically when eval/experiment data rides inside a generic APM pipeline; this idea stays scoped to an LLM observability SDK's own internal drop-accounting visibility across any cause (buffer full, encode failure, intake unreachable), to avoid duplicating that one.
+- Exposing drop visibility doesn't guarantee anyone wires up alerting on it — adoption requires a team to actually act on the signal, not just have it available.

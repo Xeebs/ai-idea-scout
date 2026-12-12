@@ -1,0 +1,37 @@
+# Consent Gate: A Data-Processing Approval Check Before Eval Reports Reach a Third-Party Judge
+
+- **Status**: PROPOSED
+- **Date**: 2026-12-12
+- **Topic**: LLM evaluation & observability
+- **Source**: research/2026-12-12-llm-evaluation-observability.md · P4
+- **Maturity verdict**: PARTIAL — GitHub/web search found real adjacent implementations (Gravitee API gateway's timestamped/versioned consent tags with third-party-egress escalation; Grafana AI Observability's EU-hosted in-region judge inference; Splunk's on-prem AI observability writeup treating SaaS-judge calls as a reviewable egress path) but no dedicated product or repo doing exactly "block an eval report to a third-party judge until org AI-processing consent is on file" — a real, differentiated gap.
+- **Format**: BOTH
+- **Data Sources**: CONNECTED — wraps the team's existing eval platform's outbound call path to its third-party LLM-as-judge provider (OpenAI/Anthropic API, or a judge invoked through PostHog/Langfuse/Braintrust) and reads the org's AI-data-processing-approval flag from the eval platform's own settings/config (several platforms, including PostHog per the source PR, already store this as a first-class org setting) or from an already-adopted policy engine (OPA/Cedar); no new external data source is introduced.
+
+## The Gap
+GitHub PR [PostHog/posthog#138807](https://github.com/PostHog/posthog/pull/138807) (2026-11-19): "Evaluation reports send evaluation results, including judge reasoning, to a third-party LLM. They do not check the organization's AI data processing approval." This is a point fix inside one product's own eval-report flow — any team running LLM-as-judge evaluations through a different platform, or a hand-rolled pipeline, has the identical unguarded path: production data and judge reasoning text leave the org for every eval run, regardless of whether the org has actually approved sending data to third-party AI providers.
+
+## The Project
+A small middleware/sidecar ("Consent Gate") that sits in front of an eval pipeline's call to a third-party judge LLM. Before an eval report — including the raw inputs being judged and the judge's own reasoning text — leaves the org boundary, it checks a single org-level AI-data-processing-approval flag (read from the eval platform's own settings, or from a policy engine already in the stack). If consent isn't on file, it blocks the send, routes to an approved in-region/self-hosted judge instead (mirroring Grafana's EU-hosted pattern), or redacts the eval payload before it goes out — and logs every decision to an audit trail a compliance team can actually produce on request. Ships as a drop-in wrapper around common judge-call patterns (an HTTP interceptor, an OTel GenAI span processor, or a thin SDK decorator) rather than a platform rewrite.
+
+Components: a consent-status reader (pluggable: platform setting, OPA policy, or a simple config flag); an outbound-call interceptor for the judge API call site; a redact/route/block decision engine; an append-only audit log of every allow/block decision with timestamp and reason.
+
+## Tangible Impact
+**Population**: engineering teams at organizations operating under a contractual or regulatory restriction on third-party AI data processing — e.g., a customer-facing Data Processing Addendum (DPA) listing approved sub-processors, a GDPR Art. 28 processor agreement, or an internal policy blocking certain data classes from leaving the org — who are running, or about to run, LLM-as-judge evaluations through an external judge-model API or MCP-connected eval platform. This is common for any B2B SaaS company selling into EU, healthcare, or financial customers, where a DPA's sub-processor list is a standard contractual artifact; the population is every such team whose eval pipeline currently has no automated check against that list.
+**Mechanism**: today, an eval pipeline sends production inputs and judge reasoning to a third-party LLM regardless of what the org has actually approved — the only existing check (per the source PR) is none. Consent Gate turns "did we check before sending" from a silent gap into an enforced, logged decision point, so an org that opted out of third-party AI data processing can no longer have that opt-out silently bypassed by its own eval tooling.
+**Measure**: (1) number of eval-report sends blocked or redirected due to missing consent in a pilot deployment — a nonzero count on existing production eval traffic directly demonstrates the gap was real and previously silent; (2) time to produce a complete, accurate answer to "which third parties have seen our eval data, and was that approved" during a compliance audit, before vs. after adoption; (3) percentage of eval-report sends with a logged consent decision, trending toward 100% as adoption spreads across a team's eval call sites.
+
+## Why Now
+MCP- and agent-driven eval creation (documented elsewhere in this digest) means eval pipelines are increasingly configured and run without a human reviewing each call site, so an unchecked consent gap that used to require a careless engineer to trigger now just requires an agent wiring up a judge call — raising the odds this gap gets hit silently, at exactly the moment enterprise buyers are scrutinizing AI sub-processor lists more closely than ever.
+
+## Skill Angle
+A one-shot "audit my eval pipeline for consent gaps" skill: given a description of a team's eval setup (which judge provider(s) are called, whether any org-level AI-processing-approval setting already exists, and a sample of what a typical eval report payload contains), the skill flags every call site that would send data externally with no consent check today, maps each to the specific DPA/regulatory obligation it might violate, and drafts the redact/route/block decision each call site should get. This is the pre-build audit a compliance or platform team runs before — or instead of — standing up the full Consent Gate middleware.
+
+## MVP Sketch
+2–3 weeks, 1 person: build a single HTTP interceptor wrapping one judge-call pattern (a direct OpenAI/Anthropic API call used as judge), reading a boolean consent flag from a toy config; implement block and redact-and-send modes plus the audit log. Experiment: replay a sample of real (sanitized) eval traffic through the interceptor with consent on/off and confirm 100% of blocked-state sends are actually stopped before leaving the process, with a correct audit-log entry for every call.
+
+## Risks & Open Questions
+- If every major eval platform ships PostHog's exact fix within its own product (as Grafana and Gravitee already did in adjacent form), this narrows to covering platforms and hand-rolled pipelines that lag behind — worth tracking how fast the gap closes natively.
+- A single boolean "AI processing approved: yes/no" flag may be too coarse for orgs with per-data-class or per-region consent rules; the MVP's simplicity could undersell real compliance requirements.
+- Redacting the eval payload before sending risks degrading judge accuracy (the judge reasons over less context) — needs a measured tradeoff, not an assumed free lunch.
+- Overlaps conceptually with the existing MCP tool-call privacy shield (`mcp-tool-call-privacy-shield.md`) — this idea stays scoped to org-level AI-data-processing consent for eval/judge calls specifically, not general PII redaction in arbitrary tool-call traffic, to avoid duplicating that idea.
