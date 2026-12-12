@@ -1,6 +1,6 @@
 # Graph Fresh: A Staleness Detector and Vector/Graph Query Router for GraphRAG
 
-- **Status**: PROPOSED
+- **Status**: EXPLORING (promoted 2026-12-12 cycle 318: evidence density — 2 independent posts (VentureBeat, tianpan.co) cited in research/2026-12-12-rag-techniques.md P6, both naming the cross-system vector-vs-graph router as the unsolved piece, corroborated by GraphRAG-Bench/VLDB citations)
 - **Date**: 2026-11-18
 - **Topic**: RAG techniques
 - **Source**: research/2026-11-18-rag-techniques.md · P6

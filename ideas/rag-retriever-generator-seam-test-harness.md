@@ -1,6 +1,6 @@
 # Seam Test: An Integration-Test Harness for the Retriever/Generator Handoff in RAG
 
-- **Status**: PROPOSED
+- **Status**: EXPLORING (promoted 2026-12-12 cycle 318: evidence density — 2 independent dev.to writeups (Shiva Shrestha, Akash Hadagali Persetti) cited in research/2026-12-12-rag-techniques.md P4 independently hitting the same generator/evaluator retrieval-pass-mismatch bug)
 - **Date**: 2026-11-18
 - **Topic**: RAG techniques
 - **Source**: research/2026-11-18-rag-techniques.md · P5
