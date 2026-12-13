@@ -1,6 +1,6 @@
 # Bus Trace: A Swarm-Wide Message-Bus Attribution Layer for Multi-Agent Root-Causing
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-13
 - **Topic**: LLM evaluation & observability
 - **Source**: research/2026-12-13-llm-evaluation-observability.md · P3
