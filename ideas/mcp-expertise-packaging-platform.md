@@ -1,6 +1,6 @@
 # Expert Server: A Guided Packaging Platform That Turns a Solo Consultant's Domain Knowledge Into a Well-Built MCP Server
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-13
 - **Topic**: Tool use & MCP ecosystem
 - **Source**: research/2026-12-13-tool-use-mcp-ecosystem.md · P6
