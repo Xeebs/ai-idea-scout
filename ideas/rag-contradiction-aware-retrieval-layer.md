@@ -1,6 +1,6 @@
 # Flag the Fork: Contradiction-Aware Retrieval for Conflicting Document Versions
 
-- **Status**: EXPLORING (promoted cycle 338: evidence density — ≥2 independent threads, Towards AI production-failure writeup plus three independent arXiv papers on the same unsolved gap)
+- **Status**: PUBLISHED (promoted cycle 338: evidence density — ≥2 independent threads, Towards AI production-failure writeup plus three independent arXiv papers on the same unsolved gap; published cycle 350, commit f34a660)
 - **Date**: 2026-12-13
 - **Topic**: RAG techniques
 - **Source**: research/2026-12-13-rag-techniques.md · P4
