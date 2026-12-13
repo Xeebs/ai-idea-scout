@@ -1,6 +1,6 @@
 # Instruction Amnesia Monitor: A Compaction Safety-Instruction Survival Guard for Agents
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED
 - **Date**: 2026-12-12
 - **Topic**: Context engineering & memory
 - **Source**: research/2026-12-12-context-engineering-memory.md · P2
