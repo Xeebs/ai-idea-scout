@@ -1,6 +1,6 @@
 # Catalog Forge: A Bring-Your-Own-Tool-Catalog Distillation Pipeline for Tiny Tool-Routing Models
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-12
 - **Topic**: Small & local models
 - **Source**: research/2026-12-12-small-local-models.md · P3
