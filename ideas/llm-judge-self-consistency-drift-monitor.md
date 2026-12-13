@@ -1,6 +1,6 @@
 # Re-Grade Watch: A Continuous Self-Consistency Monitor for LLM-as-Judge Scoring Drift
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-12
 - **Topic**: LLM evaluation & observability
 - **Source**: research/2026-12-12-llm-evaluation-observability.md · P1
