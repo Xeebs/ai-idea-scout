@@ -1,6 +1,6 @@
 # Label Risk: A Risk-Tiered, SME-Gated Ground-Truth Labeling Workflow for Eval Datasets
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-13
 - **Topic**: LLM evaluation & observability
 - **Source**: research/2026-12-13-llm-evaluation-observability.md · P5
