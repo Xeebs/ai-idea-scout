@@ -1,6 +1,6 @@
 # Regression Watch: An Accessibility-Regression Gate Wired Into the AI Coding Agent's Own Merge Loop
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-12
 - **Topic**: Applied AI for underserved domains
 - **Source**: research/2026-12-12-applied-ai-for-underserved-domains.md · P8
