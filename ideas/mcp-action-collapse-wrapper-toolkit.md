@@ -1,6 +1,6 @@
 # Dispatch Kit: A Reusable SDK Helper for Collapsing Many API Actions Behind Few MCP Tools
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-12
 - **Topic**: Tool use & MCP ecosystem
 - **Source**: research/2026-12-12-tool-use-mcp-ecosystem.md · P4
