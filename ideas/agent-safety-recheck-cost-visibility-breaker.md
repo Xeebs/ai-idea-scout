@@ -1,6 +1,6 @@
 # Quota Ghost: A Cost-Visibility Circuit Breaker for Hidden Safety Re-Review Loops
 
-- **Status**: EXPLORING (promoted cycle 316 — evidence density: 89 reactions + 67 comments on the source GitHub issue, ≥50 combined)
+- **Status**: PUBLISHED (promoted cycle 316 — evidence density: 89 reactions + 67 comments on the source GitHub issue, ≥50 combined; published as `published/agent-safety-recheck-cost-visibility-breaker.md`)
 - **Date**: 2026-12-12
 - **Topic**: Agentic AI & autonomous agents
 - **Source**: research/2026-12-12-agentic-ai-autonomous-agents.md · P4
