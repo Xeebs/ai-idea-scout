@@ -1,0 +1,31 @@
+# ScaleCheck: A Shared Tool-Catalog-Scaling Reliability Harness for Small Local Models
+
+Four different people, on four different stacks, independently stress-tested the same question over the last 30 days: can a small, quantized local model actually hold a tool-calling agent together once the tool list gets long? Every one of them found the answer was "no, eventually" — and every one of them had to run their own one-off benchmark to find out, because the tool to answer that question for *your* model, *your* tool catalog, and *your* hardware doesn't exist yet.
+
+## The Gap
+
+The evidence is unusually concrete for something nobody's built a shared answer to. A dev.to benchmark reports a Llama-3B scoring roughly 0% on tool-calling success. A Comet blog post found accuracy degrading as a tool catalog grew from 18 tools to 108. A write-up on a Rust coding agent found a 1.5B model "rarely survives past turn four" before it emits malformed arguments. A QuantaMind post stress-tested a local 3.5B model and watched tool-calling reliability fall from 100% to 0% as chain length and tool diversity climbed. Each of these is a self-published practitioner benchmark, run on one person's hardware and one model/quant combination, explicitly flagged in its own writeup as not a controlled study.
+
+That would be a minor nuisance if the academic side had already settled it, but it hasn't — it's actively contradicted it. Real evaluation work exists: BFCL v4's multi-turn tests, a NeurIPS 2026 paper running six models across four GGUF precision levels, LongFuncEval, ToolMATH, a sub-2B CPU reliability benchmark. But Docker's own evaluation found no significant quantization effect on tool-calling reliability — directly at odds with the practitioner posts that blamed quantization for the collapse. So right now a developer deciding whether their chosen small model can survive their actual tool catalog has exactly two bad options: trust a blog post run on someone else's stack, or find out in production when the agent starts emitting malformed tool calls. Nobody can point their own model and their own catalog at a shared, repeatable test and get a straight answer.
+
+## The Project
+
+ScaleCheck is a parameterized harness, not another benchmark paper. It generates synthetic tool catalogs at controlled sizes — 10, 30, 60, 100+ tools — with a tunable "confusability" knob that deliberately mixes in near-duplicate tool names and descriptions, the same kind of semantic overlap the Comet blog post identified as the actual driver of degradation. It then runs scripted multi-turn task sequences against a developer's own model, quantization level, and serving runtime, and plots tool-calling success rate as catalog size and turn count scale up. The point isn't to produce one more number — it's that every run is stored and comparable, so a public reference table of which model/quant/runtime combinations survive which catalog sizes accumulates over time instead of every team rediscovering the same collapse curve from scratch.
+
+The harness has five pieces: a synthetic catalog generator with the confusability knob; scripted multi-turn task sequences that scale in length; adapters for the three dominant local runtimes (Ollama, llama.cpp server, vLLM); a results store feeding the published reference table; and a report that explicitly separates three variables the field currently conflates — quantization effect, catalog-size effect, and turn-count effect — directly targeting the disagreement between Docker's finding and the practitioner posts.
+
+## Tangible Impact
+
+**Population**: Indie developers and small teams building local-first or offline agentic tools on sub-8B, often-quantized models — the same community (r/LocalLLaMA, 680k+ members) that produced every one of the conflicting anecdotal benchmarks surfaced above, who today have no way to know in advance whether their chosen model can hold up against their actual tool count before shipping.
+**Mechanism**: Today a developer either trusts a benchmark run on a different model/catalog/hardware combination than their own, or discovers the collapse point in production when an agent starts emitting malformed tool calls. A shared harness run against their own stack turns that into a before-you-ship test: run it, see the success-rate curve against catalog size and turn count for your exact model + quant + runtime, and know the safe operating range before committing.
+**Measure**: (1) correlation between the harness's predicted collapse point (catalog size/turn count where success rate crosses a chosen threshold) and real production failure rates for teams that adopt it; (2) time to answer "will my model+tools combo hold up," targeting under 30 minutes via the harness versus the multi-day ad hoc testing each cited blog post describes; (3) number of distinct model/quantization/runtime combinations in the published reference table, as a proxy for community reuse instead of everyone re-deriving the same curve solo.
+
+## Try It
+
+No companion skill has been written for this one yet — the idea is tagged for both a full project build and a quick-check skill, but only the project side exists so far. When the skill lands, it'll be a fast go/no-go lookup against the harness's own published reference table ("will model X at quant Y survive Z tools?") rather than a substitute for actually running the harness.
+
+In the meantime, the honest caveats from the idea file are worth carrying forward rather than glossing over: synthetic tool catalogs may not faithfully reproduce the semantic-overlap patterns that make real catalogs confusing, so the confusability knob needs validating against at least one real-world catalog before its results are trusted. The project also has to be willing to report a boring or negative result — including confirming Docker's "quantization doesn't matter much" finding for some models — rather than chasing the more dramatic practitioner-post narrative. And scripted synthetic multi-turn sequences may not capture the specific error-compounding patterns of real agent use; the Rust-agent writeup's "turn four" collapse might be workload-specific rather than a general catalog-size effect.
+
+---
+
+Surfaced from `research/2026-12-12-small-local-models.md`, pattern `P2`.

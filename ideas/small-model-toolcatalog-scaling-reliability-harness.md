@@ -1,6 +1,6 @@
 # ScaleCheck: A Shared Tool-Catalog-Scaling Reliability Harness for Small Local Models
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-12
 - **Topic**: Small & local models
 - **Source**: research/2026-12-12-small-local-models.md · P2
