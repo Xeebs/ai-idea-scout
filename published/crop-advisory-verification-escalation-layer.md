@@ -1,0 +1,31 @@
+# Second Opinion: A Risk-Tiered Verification and Human-Escalation Layer for Crop-Advisory Chatbots
+
+An AI crop-advisory chatbot already told millions of smallholder farmers what disease is on their plant and what to spray on it. Nobody has shipped the piece that catches it when it's wrong — and for a farmer with no savings to fall back on, being wrong once is the whole harvest.
+
+## The Gap
+
+This isn't a hypothetical risk sitting in a research paper. Farmerline's "Darli AI" claims 8.5 million interactions. Opportunity International's "UlangiziAI" in Malawi cites sources per answer and is live with real farmers today. These systems work, at scale, right now. But a tech specialist quoted in reporting on UlangiziAI said the quiet part out loud: "a chatbot misidentifying crop diseases could lead to actions that ruin a crop and a farmer's livelihood." A Gates Foundation/GIZ/CLEAR Global study spanning five deployments across Kenya and Bihar, India found high satisfaction scores (NPS around 60) — and still framed its own findings as "technical lessons," the language of a problem still being worked out, not one that's closed.
+
+So what exists to catch the bad call before it reaches the farmer? Searches across GitHub for "crop advisory chatbot verification" and "agriculture chatbot hallucination guardrail" turned up nothing. What does exist is a scatter of pilot-scale research responses to this exact named concern: a project called Pezego-HITL in Ghana routes AI drafts through a human extension officer before the farmer ever sees them, and a 36-farmer survey found that this raised trust. Digital Green has proposed decoupling verified factual retrieval from the conversational layer that delivers it. The University of Maryland's SoyAI has stated, in its own roadmap, that it plans to add expert image review as a safeguard in a future phase. Every one of these is evidence that smart, well-resourced people know this gap is real — and not one of them has shipped it as a reusable, evaluated-at-scale product. The advisory chatbots are mature. The safety net underneath them isn't.
+
+## The Project
+
+The fix isn't a new chatbot — the chatbots already work and already have users. It's a pluggable verification and escalation layer that sits between an existing WhatsApp-based advisory bot and the farmer it's talking to, scoring every AI-drafted response for risk before it goes out.
+
+Low-stakes traffic — weather questions, planting calendars, general agronomy — passes straight through with no added latency, because that's not where the danger is. The dangerous subset is anything involving a disease or pest diagnosis, a chemical-dosage recommendation, or a pattern that matches a previously disputed case. Those get flagged and routed into a human extension officer's review queue with a tracked response-time SLA, so a person with real agronomic judgment signs off before the farmer acts on it. And it's not a static rulebook: officer edits and overrides feed back into the risk-scoring logic over time, so the system's sense of what counts as "high-risk" sharpens with real deployment data instead of staying frozen at launch. The whole point is that this is middleware, not a rebuild — any existing deployed advisory bot can sit behind it without ripping out what's already working.
+
+## Tangible Impact
+
+**Population**: Smallholder farmers already messaging deployed AI crop-advisory chatbots today — concretely, the millions of users of systems like Darli AI (8.5 million logged interactions) and UlangiziAI, within the roughly 500 million smallholder farms worldwide FAO identifies as these chatbots' addressable market as adoption scales. These are specifically users with no financial cushion: a ruined crop from one bad diagnosis is a livelihood-level loss, not an inconvenience.
+**Mechanism**: Today a misdiagnosed disease or a wrong dosage recommendation reaches the farmer directly with no check — exactly the scenario UlangiziAI's own tech specialist warned could "ruin a crop and a farmer's livelihood." A verification layer intercepts the subset of responses that carry real downside risk and gives an extension officer (a role these organizations already staff, per Pezego-HITL's design) a bounded window to catch and correct a bad call before the farmer acts on it, while leaving low-risk traffic untouched so the system stays fast enough to be used at WhatsApp speed.
+**Measure**: (1) rate at which flagged high-risk responses are edited or overridden by the human reviewer vs. passed through unchanged (establishes how often the AI alone would have been wrong); (2) change in farmer-reported crop loss attributable to acted-on bad advice, pilot vs. pre-verification-layer baseline; (3) median time-to-farmer for escalated responses — the number that determines whether the safety layer is actually usable, not just safe on paper.
+
+## Try It
+
+No companion Claude Code skill has been written for this one yet — the idea file sketches what a skill version would do (score pasted AI-drafted responses for risk tier and draft the specific checks an extension officer should make before approving), but it hasn't been built and tested against real scenarios, so there's nothing to drop into `~/.claude/skills/` or paste into a chat tool today. If that changes, this section will be updated with a link.
+
+## Worth Saying Plainly
+
+This gap might not stay open. SoyAI and Digital Green have both stated, in their own public roadmaps, that they're planning something adjacent to exactly this — expert review as a safeguard, decoupled verified retrieval — which means direct outreach to check what's already mid-build is a smarter first move than assuming greenfield. And the layer's real-world value is capped by something no amount of good engineering fixes on its own: the same five-deployment CLEAR Global study that motivates this idea also flags workforce constraints among the extension officers it depends on. A review queue nobody is staffed to answer doesn't fail loudly — it just quietly becomes a delay, which for a farmer up against a planting or treatment window is its own kind of harm.
+
+Surfaced from `research/2026-12-13-applied-ai-for-underserved-domains.md`, pattern `P3`.

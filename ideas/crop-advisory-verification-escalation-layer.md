@@ -1,6 +1,6 @@
 # Second Opinion: A Risk-Tiered Verification and Human-Escalation Layer for Crop-Advisory Chatbots
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-13
 - **Topic**: Applied AI for underserved domains
 - **Source**: research/2026-12-13-applied-ai-for-underserved-domains.md · P3
