@@ -1,6 +1,6 @@
 # Clean Tap: A Native Capture-Tap-to-Local-ASR Bridge SDK for Offline Dictation Apps
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED — [writeup](../published/native-audio-capture-asr-bridge-sdk.md) (promoted cycle 342; published cycle 357, commit `b877db9`; this Status: line corrected in place cycle 362 after drifting behind INDEX.md — see `infra_index_vs_idea_file_status_drift`)
 - **Date**: 2026-12-13
 - **Topic**: Small & local models
 - **Source**: research/2026-12-13-small-local-models.md · P2
