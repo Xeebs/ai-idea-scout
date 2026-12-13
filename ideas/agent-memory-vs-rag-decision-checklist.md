@@ -1,6 +1,6 @@
 # Memory or Retrieval: A Validated, Vendor-Neutral Decision Checklist for Agent Memory vs. RAG
 
-- **Status**: EXPLORING (promoted 2026-12-12 cycle 318: evidence density — 4 independent posts cited in research/2026-12-12-rag-techniques.md P8: Oracle's "Agent memory is not RAG" blog, two separate dev.to posts, Amazon Bedrock AgentCore docs)
+- **Status**: PUBLISHED (promoted 2026-12-12 cycle 318: evidence density — 4 independent posts cited in research/2026-12-12-rag-techniques.md P8: Oracle's "Agent memory is not RAG" blog, two separate dev.to posts, Amazon Bedrock AgentCore docs)
 - **Date**: 2026-12-12
 - **Topic**: RAG techniques
 - **Source**: research/2026-12-12-rag-techniques.md · P8

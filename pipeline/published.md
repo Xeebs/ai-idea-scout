@@ -225,3 +225,4 @@ One row per idea promoted all the way to a public writeup. Written and maintaine
 | 2026-12-12 | agent-safety-recheck-cost-visibility-breaker | Surfaces and caps the invisible 2.6x quota burn from a background safety-recheck loop before a plan silently runs dry | Agentic AI & autonomous agents | has-skill: no |
 | 2026-12-12 | mcp-mandated-server-capability-gap-detector | Flags exactly what a vendor-mandated MCP server can't do before an agent discovers it mid-production, the Gmail-can't-send pattern generalized | Agentic AI & autonomous agents | has-skill: no |
 | 2026-12-12 | multiagent-quota-aware-handoff-relay | Diffs and caches sub-agent handoff payloads so quota cost scales with what's new, not with delegation depth | Multi-agent architectures | has-skill: no |
+| 2026-12-12 | agent-memory-vs-rag-decision-checklist | A four-verdict, vendor-neutral checklist for whether an agent needs RAG, memory, both, or neither | RAG techniques | has-skill: no |
