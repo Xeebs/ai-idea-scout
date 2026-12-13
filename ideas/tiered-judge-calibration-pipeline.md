@@ -1,6 +1,6 @@
 # Judge Check: A Tiered Calibration Pipeline Against Known LLM-as-Judge Bias
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED — [writeup](../published/tiered-judge-calibration-pipeline.md) (promoted 2026-11-11: ≥3 independent sources — arXiv 2606.19544, Google's public statement, Adaline.ai mitigation writeup — corroborating the same judge-bias gap; Status line fixed cycle 341 after INDEX-vs-idea-file drift was found still at PROPOSED)
 - **Date**: 2026-11-11
 - **Topic**: LLM evaluation & observability
 - **Source**: research/2026-11-11-llm-evaluation-observability.md · P7

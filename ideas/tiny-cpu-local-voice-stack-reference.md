@@ -1,6 +1,6 @@
 # Tiny Stack: An Integrated, CPU-Only Reference Voice Agent Stack for Zero-Cost, Offline Deployment
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED — [writeup](../published/tiny-cpu-local-voice-stack-reference.md) (fixed cycle 341 — INDEX-vs-idea-file status drift found still at EXPLORING after publisher commit `878cfb8`)
 - **Date**: 2026-12-13
 - **Topic**: Voice & multimodal agents
 - **Source**: research/2026-12-13-voice-multimodal-agents.md · P4
