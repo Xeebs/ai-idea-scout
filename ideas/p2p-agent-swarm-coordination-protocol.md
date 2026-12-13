@@ -1,11 +1,12 @@
 # Swarm Mesh: A Production-Grade P2P Agent Coordination Protocol
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-11-12
 - **Topic**: Agentic AI & autonomous agents
 - **Source**: research/2026-11-12-agentic-ai-autonomous-agents-ii.md · P5
 - **Maturity verdict**: PARTIAL — several independent attempts exist (Gensyn's AXL, ISEK, AgentAnycast, p2p-swarm) but none has real traction: all are either fresh (<1 month old, single-digit-to-low-double-digit stars) or stale (>6 months since last push). A real builder itch, no proven implementation.
 - **Format**: PROJECT
+- **Data Sources**: CONNECTED — each peer's own local capability-advertisement manifest and task/result queue (described in "The Project" below), read directly off the mesh by the protocol itself; no user pastes anything. No mature connector exists for this today — the capability-advertisement schema and handoff format *are* the connector this idea has to build, on top of existing P2P transport primitives (libp2p) rather than a new wire protocol from scratch.
 
 ## The Gap
 A 2026-11-11 r/aiagents post introducing "p2p-swarm" ("What if AI agents running on completely different computers could discover each other, form a team, and work together... without relying on a centralized orchestration server?") frames this as a genuine open question, not a solved pattern. The gap-analyst checked four independent candidate projects — none maintained, none widely adopted (the best-resourced, Gensyn's AXL, has only 16 stars and a September push; the oldest, ISEK, has been stale for 10+ months).
