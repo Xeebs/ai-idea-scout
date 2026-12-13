@@ -1,6 +1,6 @@
 # Home Mesh: A Self-Hostable Voice+UI+A2A Personal Life Agent
 
-- **Status**: EXPLORING (promoted 2026-11-21 cycle 314: recurrence — same Zaelar-anchored gap independently raised in 3 cycles: `research/2026-11-13-voice-multimodal-agents-ii.md` P7, `research/2026-11-18-voice-multimodal-agents.md` P7, this digest's P7)
+- **Status**: PUBLISHED (promoted 2026-11-21 cycle 314: recurrence — same Zaelar-anchored gap independently raised in 3 cycles: `research/2026-11-13-voice-multimodal-agents-ii.md` P7, `research/2026-11-18-voice-multimodal-agents.md` P7, this digest's P7; published cycle 325)
 - **Date**: 2026-11-21
 - **Topic**: Voice & multimodal agents
 - **Source**: research/2026-11-21-voice-multimodal-agents.md · P7
