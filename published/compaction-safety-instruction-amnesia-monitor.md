@@ -1,0 +1,35 @@
+# Instruction Amnesia Monitor: A Compaction Safety-Instruction Survival Guard for Agents
+
+Give an agent a safety rule once — "never promise a refund," "never commit secrets," "always include the disclaimer" — and it'll obey it perfectly, right up until the moment the session gets long enough to trigger auto-compaction. Then the rule quietly gets folded into a summary, the summary drops it, and nobody is told. No exception, no red flag, no diff. The agent isn't disobeying the rule. It has simply forgotten it exists, and the monitoring stack has no way to tell the difference.
+
+## The Gap
+
+A Product Hunt post cited a test showing 0% policy-violation behavior with a safety instruction fresh in context, versus 38% violations after auto-compaction had summarized that instruction away — framed, pointedly, as "amnesia rather than disobedience." Salesforce and OpenRouter explainer posts describe the same mechanism in general terms as a context-rot failure that standard monitoring never catches, precisely because nothing in the system throws an error when it happens. A compaction step isn't a bug when it drops an instruction — it's doing exactly what a lossy summarizer is supposed to do. The failure is architectural, not accidental.
+
+2026 research has now put numbers on it. A CIKM-track Passau study reportedly measured safety-rule recall under Claude Code's `/compact` falling from 53% to 10% over five compaction rounds. A separate paper, "Lost in Compaction," proposes an "SC-Aware Extractor" aimed squarely at this problem — but it's a research prototype, not a shipped tool. "Ghost in the Context" (arXiv 2605.12535) documents the same class of failure from another angle. The one thing that looks vendor-shaped, SentinelGate — an open-source MCP policy proxy using CEL rules — sidesteps the actual problem rather than solving it: it enforces policy *outside* the context window entirely, which means it never touches the question of whether compaction itself preserved or dropped the instruction in the first place. Nobody has shipped a tool that makes compaction itself accountable for what it silently throws away.
+
+## The Project
+
+The idea is a compaction-time guard, not a general-purpose context-pinning library. It declares a bounded set of policy-critical instructions as "must-survive" — a separate, explicit registry from ordinary task context — and at every compaction event, checks whether each one is still verifiably present in the resulting summary, not just plausibly implied by it. If something's missing, the guard has three options: block the compaction outright, re-inject a condensed version of the missing instruction immediately before the next generation call, or raise an explicit alert a human can act on. What it never does is let a safety rule evaporate into a lossy summary with silence as the only signal.
+
+This is deliberately narrower than "pin everything that matters." It targets exactly the policy/safety-instruction class behind that cited 0%→38% violation jump, and its own measured survival rate is the product, not a side effect of something more general. The pieces: a policy-instruction registry with an explicit declare-this-as-must-survive API; a post-compaction verifier that checks each registered instruction's semantic presence via a cheap-model judgment plus a keyword/paraphrase fallback; a re-injection step for anything flagged as dropped; and an alerting hook so a human or an ops dashboard sees a survival-rate metric trending over time, instead of discovering a violation only after it's already happened.
+
+## Tangible Impact
+
+**Population**: Teams running customer-facing or tool-wielding agents long enough to trigger automatic compaction mid-session with a declared safety/compliance rule given early (e.g., "never promise a refund," "never commit secrets to the repo," "always include the required financial/medical disclaimer") — the exact condition the digest's cited benchmark reproduces, spanning support bots, coding agents with hard guardrails, and regulated-industry chatbots running multi-hour or multi-day sessions.
+**Mechanism**: Today a policy instruction given once early in a session has no guaranteed survival through automatic compaction — it can be silently dropped from the summary with zero error, and the next 38% of actions (per the cited test) can violate it with no monitoring signal distinguishing "disobeyed" from "forgot." A survival guard makes that loss observable and correctable at the exact moment it would otherwise happen invisibly, turning a silent compliance failure into either a blocked compaction, a re-injected instruction, or a logged alert a human can act on.
+**Measure**: (1) policy-violation rate on a reproduction of the cited benchmark (0% fresh vs. 38% post-compaction), with the guard active vs. inactive — target: push the guarded condition back toward the fresh-context baseline. (2) instruction-survival detection recall and precision (did the verifier correctly flag every case where the instruction was actually missing from the summary, without over-flagging cases where it was legitimately still present). (3) false-block/false-alert rate — how often the guard needlessly stops or flags a compaction that would have preserved the instruction fine on its own, since a guard nobody trusts gets disabled.
+
+## Why Now
+
+A fresh, quantified 2026 academic result — that 53%→10% safety-rule-recall drop over five compaction rounds — landed in this window alongside a second paper proposing but not shipping a fix. The research has validated both that the failure is real and roughly how severe it gets, and Claude Code's PreCompact hook now gives a stable integration point to build the fix against, before a frontier vendor absorbs the capability natively into its own compaction pipeline.
+
+The honest caveats belong here too. The verifier is itself an LLM judgment call and can mis-score — a false "still present" could leave a genuinely dropped instruction unguarded, which would defeat the entire point of building this. Anthropic, OpenAI, or Cursor could ship native policy-survival guarantees through their own compaction pipelines at any point, since they own both the summarization step and the hook surface this depends on. And the headline 0%/38% figure comes from a single Product Hunt-surfaced test with no independent public reproduction yet — which is exactly why the MVP's first real job is reproducing a credible version of that number before building anything further on top of it.
+
+## Try It
+
+No companion skill exists for this idea yet — it's currently scoped as a PROJECT-track build (the always-on compaction monitor) with a separable one-shot review task noted for a future skill (auditing a pasted pre/post-compaction transcript pair for a dropped safety instruction). Check back on `skills/compaction-safety-instruction-amnesia-monitor/` in this repo for when that lands.
+
+---
+
+Surfaced from `research/2026-12-12-context-engineering-memory.md`, pattern `P2`.
