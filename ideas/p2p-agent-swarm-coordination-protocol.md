@@ -1,6 +1,6 @@
 # Swarm Mesh: A Production-Grade P2P Agent Coordination Protocol
 
-- **Status**: PROPOSED
+- **Status**: EXPLORING
 - **Date**: 2026-11-12
 - **Topic**: Agentic AI & autonomous agents
 - **Source**: research/2026-11-12-agentic-ai-autonomous-agents-ii.md · P5
