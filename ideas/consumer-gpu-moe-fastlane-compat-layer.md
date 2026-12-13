@@ -1,6 +1,6 @@
 # MoE Fast Lane: A Community-Maintained Consumer-GPU Compatibility Layer for New Sparse-MoE Releases
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-13
 - **Topic**: Small & local models
 - **Source**: research/2026-12-13-small-local-models.md · P3
