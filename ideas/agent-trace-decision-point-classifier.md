@@ -1,6 +1,6 @@
 # Decision Point: An Auto-Classifying Span Filter for Noisy Agent Traces
 
-- **Status**: EXPLORING (promoted cycle 341: evidence density — ≥2 independent threads, DEV Community tracing guide, Telerik "trace noise" blog, MLflow's tracing-pitfalls guide, and a LangChain-run 1,340-practitioner survey all independently flagging the same decision-point-vs-infra-noise gap)
+- **Status**: PUBLISHED (promoted cycle 341: evidence density — ≥2 independent threads, DEV Community tracing guide, Telerik "trace noise" blog, MLflow's tracing-pitfalls guide, and a LangChain-run 1,340-practitioner survey all independently flagging the same decision-point-vs-infra-noise gap)
 - **Date**: 2026-12-13
 - **Topic**: LLM evaluation & observability
 - **Source**: research/2026-12-13-llm-evaluation-observability.md · P5
