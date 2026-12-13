@@ -1,6 +1,6 @@
 # Fetch or Retrieve: A Benchmarked Decision Tool for RAG vs. MCP Knowledge Access
 
-- **Status**: EXPLORING (promoted 2026-12-12 cycle 318: evidence density — 3 independent posts cited in research/2026-12-12-rag-techniques.md P7: HN/openrouter.ai item, Slite's comparison post, Syncfusion's comparison post)
+- **Status**: PUBLISHED (promoted 2026-12-12 cycle 318: evidence density — 3 independent posts cited in research/2026-12-12-rag-techniques.md P7: HN/openrouter.ai item, Slite's comparison post, Syncfusion's comparison post)
 - **Date**: 2026-12-12
 - **Topic**: RAG techniques
 - **Source**: research/2026-12-12-rag-techniques.md · P7
