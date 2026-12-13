@@ -1,6 +1,6 @@
 # Lean Handoff: Automatic Task-Relevant Context Compression for Multi-Agent Handoffs
 
-- **Status**: EXPLORING (promoted 2026-12-13 cycle 337: evidence density — ≥2 independent threads)
+- **Status**: PUBLISHED (promoted 2026-12-13 cycle 337: evidence density — ≥2 independent threads)
 - **Date**: 2026-12-13
 - **Topic**: Multi-agent architectures
 - **Source**: research/2026-12-13-multi-agent-architectures.md · P5
