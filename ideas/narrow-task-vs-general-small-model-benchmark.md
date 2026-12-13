@@ -1,6 +1,6 @@
 # Narrow or General: An Evaluated Production Benchmark for Task-Scoped vs. General Small Models
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-13
 - **Topic**: Small & local models
 - **Source**: research/2026-12-13-small-local-models.md · P4
