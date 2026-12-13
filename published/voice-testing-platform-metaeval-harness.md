@@ -1,0 +1,29 @@
+# Who Tests the Testers: An Independent Meta-Evaluation Harness for Voice-Agent Testing Platforms
+
+Every team shipping a production voice agent eventually hands QA to a vendor — Hamming, Coval, Cekura — and trusts the pass/fail verdict that comes back. But who checks whether that verdict means anything? Right now, almost nobody. The only serious attempt to ask the question is a single academic paper, already stale the moment it was published, while the vendors themselves keep shipping new releases with no outside check on whether their simulated callers or their scoring actually track reality.
+
+## The Gap
+
+The stakes here are not abstract. A cited τ-Voice benchmark shows tasks that pass 85% of the time in text drop to 26–51% once the same task is attempted by voice, depending on noise, accent, and interruption conditions — a collapse large enough to sink a production rollout if it isn't caught beforehand. The entire reason paid testing platforms exist is to catch that collapse before a real caller does. Hamming's own YC launch page names the problem outright: "Are you testing your voice agents by hand?" Cekura's blog documents the same demos-vs-production gap from the vendor side.
+
+And yet none of the three major platforms — Hamming, Coval, or Cekura — publishes an independent comparison of how realistic their simulated callers are, or how accurate their pass/fail verdicts are, against each other or against real call outcomes. The one attempt to answer this rigorously, arXiv 2511.04133, "Testing the Testers," ran 21,600 human judgments across 45 simulations scoring exactly three commercial platforms — a genuinely reproducible, serious piece of work, and still just a single frozen snapshot. A broader search for anything picking up where it left off found only roughly ten unmaintained, zero-star student and hobby repos poking at adjacent "voice agent eval" tooling. A team deciding which vendor to trust, or whether to build in-house instead, is choosing based on marketing copy and one paper that will never update again.
+
+## The Project
+
+The fix is a re-runnable harness, not another one-time paper. It pulls a team's own real call logs straight from their existing voice platform's recording API (Twilio Voice Insights or LiveKit Egress — both already in place for any team running production voice agents), builds a representative scenario set across the conditions that actually break voice agents — accented speech, background noise, mid-sentence interruption, ambiguous intent — and runs that same scenario set through each connected testing platform's own API. The output is two numbers per platform: simulation realism (how closely a platform's synthetic callers match the real distribution of the team's own callers) and evaluation accuracy (how often that platform's verdict on a known-good or known-bad response matches a human-labeled ground truth, following the "Testing the Testers" methodology directly).
+
+The core shift is that this keeps running. Instead of a single academic score frozen at a point in time, it's a maintained, versioned tool that re-checks each platform every time a vendor ships a new release, so the comparison never goes stale the way the one existing paper already has. Under the hood: a call-sample ingestion adapter for Twilio/LiveKit, a scenario-generation library seeded from a team's real call distribution, a per-platform API adapter (Hamming/Coval/Cekura to start, built to extend), and a scoring report that stacks simulation realism and evaluation accuracy across every connected platform plus an in-house baseline.
+
+## Tangible Impact
+
+**Population**: engineering and QA leads at companies operating production voice agents — contact centers, telehealth-adjacent intake lines, financial-services IVR, delivery/logistics dispatch — who are either already paying for Hamming, Coval, or Cekura, or weighing a build-vs-buy decision for voice-agent QA as deployment scales past a pilot. This is the exact audience the cited vendors' own marketing pages (Hamming's YC launch, Cekura's blog) are written for.
+**Mechanism**: today this population either trusts a vendor's self-reported accuracy claims or builds an ad hoc in-house test set with no way to know if it's representative; the harness gives them a number, measured against their own real calls, for how much a given platform's simulated testers and verdicts can be trusted before a production incident reveals the gap the hard way.
+**Measure**: correlation between a testing platform's pre-production pass/fail verdict and the real-call outcome rate on the same scenario family (the core "Testing the Testers" metric, now re-runnable on a team's own traffic instead of a fixed academic sample); reduction in post-deployment incidents traceable to a scenario class the chosen platform scored as "passing"; time and cost a team saves in vendor selection versus an unaided trial period.
+
+It's worth being honest about the biggest hole in this evidence base, rather than burying it: the search behind this idea found no public trace of any large voice-AI-dependent company — an airline, a bank — having already quietly built this in-house and just not published it. That absence cuts both ways. It could mean the gap is real. It could also mean the harness already exists somewhere, invisible, inside a company with no reason to open-source its QA stack. Anyone building this should go looking for that possibility before assuming a clean field.
+
+## Try It
+
+No Claude Code skill exists yet for this idea — the project side (the ongoing comparison harness) and a planned one-shot "vendor selection advisor" skill are separable but neither has a `skills/` build yet. Check back on `ideas/voice-testing-platform-metaeval-harness.md` for status.
+
+Surfaced from `research/2026-12-13-voice-multimodal-agents.md`, pattern `P2`.

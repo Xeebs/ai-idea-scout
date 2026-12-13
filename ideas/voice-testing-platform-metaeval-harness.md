@@ -1,6 +1,6 @@
 # Who Tests the Testers: An Independent Meta-Evaluation Harness for Voice-Agent Testing Platforms
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-13
 - **Topic**: Voice & multimodal agents
 - **Source**: research/2026-12-13-voice-multimodal-agents.md · P2
