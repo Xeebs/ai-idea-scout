@@ -1,6 +1,6 @@
 # Capability Audit: A Pre-Deployment Gap Detector for Mandated MCP Servers
 
-- **Status**: EXPLORING (promoted cycle 316 — evidence density: 431 points + 341 comments on the source HN post, ≥50 combined)
+- **Status**: PUBLISHED (promoted cycle 316 — evidence density: 431 points + 341 comments on the source HN post, ≥50 combined; published cycle 328)
 - **Date**: 2026-12-12
 - **Topic**: Agentic AI & autonomous agents
 - **Source**: research/2026-12-12-agentic-ai-autonomous-agents.md · P8
