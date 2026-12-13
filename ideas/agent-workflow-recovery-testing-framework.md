@@ -1,6 +1,6 @@
 # Resume Check: A Dedicated Workflow-Recovery Testing Framework for Agentic Pipelines
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-13
 - **Topic**: Agentic AI & autonomous agents
 - **Source**: research/2026-12-13-agentic-ai-autonomous-agents.md · P8
