@@ -1,6 +1,6 @@
 # Path Score: A Drop-In Trajectory-Scoring Layer for Production Agent Observability
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED (published cycle 338, commit 58f4d54)
 - **Date**: 2026-12-12
 - **Topic**: LLM evaluation & observability
 - **Source**: research/2026-12-12-llm-evaluation-observability.md · P4
