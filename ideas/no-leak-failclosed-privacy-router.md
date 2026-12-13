@@ -1,6 +1,6 @@
 # No Leak: An Automatic Sensitivity Classifier for Fail-Closed Local/Cloud Routing
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED
 - **Date**: 2026-11-14
 - **Topic**: Small & local models
 - **Source**: research/2026-11-14-small-and-local-models.md · P1
