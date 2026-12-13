@@ -1,6 +1,6 @@
 # Closed Loop: A Fully Automated Production-Failure-to-Regression-Test Pipeline
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-13
 - **Topic**: LLM evaluation & observability
 - **Source**: research/2026-12-13-llm-evaluation-observability.md · P6 (corroborated by P2 in the same digest — the broader "instrumented but not evaluated" gap this pattern closes one piece of)
