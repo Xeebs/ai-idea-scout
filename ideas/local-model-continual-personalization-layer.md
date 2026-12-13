@@ -1,6 +1,6 @@
 # Grows With You: An Opt-In, User-Triggerable Continual Personalization Layer for Local Small Models
 
-- **Status**: PROPOSED
+- **Status**: EXPLORING
 - **Date**: 2026-11-19
 - **Topic**: Small & local models
 - **Source**: research/2026-11-19-small-local-models.md · P4

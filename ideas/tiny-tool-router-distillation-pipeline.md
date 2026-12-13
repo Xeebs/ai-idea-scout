@@ -1,0 +1,37 @@
+# Catalog Forge: A Bring-Your-Own-Tool-Catalog Distillation Pipeline for Tiny Tool-Routing Models
+
+- **Status**: EXPLORING
+- **Date**: 2026-12-12
+- **Topic**: Small & local models
+- **Source**: research/2026-12-12-small-local-models.md · P3
+- **Maturity verdict**: PARTIAL — finished artifacts exist (cactus-compute/needle, only 15 stars and since folded into a different repo; Qwen-Applications/STAR, ICLR 2026 paper+code; Nardien/agent-distillation, 283 stars but tied to one paper's setup; NVIDIA's Data Flywheel Blueprint) but none is a generalized, adopted "bring your own tool catalog, distill your own tiny router" recipe — each is narrow to its own teacher/catalog/hardware.
+- **Format**: BOTH
+- **Data Sources**: MANUAL — the developer's own tool catalog (names, descriptions, parameter schemas, and a handful of example correct-usage queries), pasted or uploaded as JSON, OpenAPI, or an MCP server's own tool manifest — this is the one thing no generic connector can supply, since it's the catalog the router is being built for. CONNECTED — the frontier teacher model used to generate synthetic training data and near-miss examples is reached via a standard hosted LLM API (Anthropic or OpenAI, both mature, already-documented APIs), not a self-hosted teacher the user has to stand up.
+
+## The Gap
+A Show HN post ("Needle: distilled Gemini tool calling into 26M parameters, zero hype") and its follow-up ("Needle2: 14MB agentic LLM for phones, wearables, smart home and robots") prove a tiny, purpose-distilled tool-call-selection model can match a general small chat model's tool-calling reliability at a fraction of the size; Salesforce's xLAM ("large action model") and the gap-analyst's wider search confirm the technique works. But every working example found — Needle/Needle2, STAR, agent-distillation, NVIDIA's Flywheel Blueprint — is a finished artifact tied to its own original author's teacher model, tool catalog, and target hardware. A team with a different tool catalog today cannot reuse any of them; they would have to re-derive the whole distillation recipe from a research paper, which is exactly the gap a generalized pipeline closes.
+
+## The Project
+A config-driven pipeline that takes a developer's own tool catalog and: (1) queries a frontier teacher model to generate a large synthetic dataset of (user query -> correct tool call) pairs across the full catalog, deliberately including adversarial near-miss examples built from similarly-named or similarly-described tools to force real discrimination rather than shallow pattern matching; (2) distills a tiny (14-30M parameter class) student model from that dataset using standard distillation techniques, reusing the open Needle-class architecture rather than inventing a new one; (3) validates the student's tool-selection accuracy against the teacher on a held-out query set, plus against real production logs if the developer has any; (4) exports the result (ONNX/GGUF-style) for deployment as a drop-in router sitting in front of a larger local or cloud model, invoked whenever tool selection would otherwise require a full LLM call.
+
+Components: a teacher-query dataset generator with a near-miss adversarial augmenter; a student training harness built on an open small-architecture reference (the Needle class); an evaluation suite comparing student-vs-teacher accuracy; a packaged export/deployment adapter for phone, wearable, smart-home, and robotics targets.
+
+## Tangible Impact
+**Population**: Developers building tool-using agents for resource-constrained deployment targets — phones, wearables, smart-home hubs, and small robotics platforms — who today either run a full 1-7B local model just to decide which tool to call (burning battery and compute on every turn) or skip local tool-routing entirely and always round-trip to a cloud LLM for it.
+**Mechanism**: Today, a team without in-house ML research staff has no repeatable way to get Needle-class 14-30MB tool-routing accuracy for their own, different tool catalog — only the original authors' finished artifacts exist, each tied to their own catalog and teacher. This pipeline turns "distill a tiny router" from a research artifact into a config-driven run any team can point at their own catalog, typically completing in hours rather than requiring a from-scratch research effort.
+**Measure**: (1) the distilled student's tool-selection accuracy versus the frontier teacher on a held-out query set, targeting parity within a few points as Needle/xLAM report; (2) model size, latency, and battery/compute reduction versus running a full local LLM for routing alone; (3) the number of distinct tool catalogs successfully distilled by teams other than this project's own authors — the generalization proof the existing finished artifacts (each single-catalog) cannot offer.
+
+## Why Now
+Needle/Needle2 and xLAM already proved the narrow technique works, and ICLR 2026's STAR paper-plus-code and Nardien's agent-distillation give usable open reference implementations to build a generalized pipeline on top of — but every one of these remains tied to its original author's own catalog and hardware. Turning them into a reusable, config-driven pipeline is now a packaging problem with available building blocks, not an unsolved research problem.
+
+## Skill Angle
+Trigger: a developer has a tool catalog and is deciding whether a tiny-distilled-router is worth building before committing to a full training run. Inputs: the tool catalog (schemas plus a few example queries) and the target deployment hardware. Output: a recommended training-data generation plan (how many synthetic examples, how aggressive the near-miss augmentation should be given the catalog's actual name/description overlap) and an honest expected accuracy ceiling based on catalog size and ambiguity — a one-time design review, separate from the project's own pipeline, which actually generates data and trains the student.
+
+## MVP Sketch
+Scope: one tool catalog size (~20-50 tools) and one student architecture (the open Needle-class design). Build the teacher-query dataset generator (prompting a hosted frontier model for queries, correct calls, and near-miss examples), train a student on it, and validate against both a held-out query set and two external developers' own, different catalogs — not the project's own demo catalog — to prove the pipeline actually generalizes rather than just reproducing a single working example. 3-4 weeks, 1-2 people with basic ML/training familiarity.
+
+## Risks & Open Questions
+- Near-miss adversarial data quality determines everything; weak near-misses produce a student that's overconfident on genuinely ambiguous real queries instead of learning real discrimination.
+- The teacher model is also the labeler, so naive teacher-vs-student validation is partly circular — a small, independently human-labeled validation set is needed to avoid the pipeline grading its own homework.
+- Deployment-target diversity (phone/wearable/robot) likely needs per-target export work beyond the core distillation step, which the MVP should scope honestly rather than promise universally.
+- The narrow-artifact precedent (cactus-compute/needle folding into another repo at only 15 stars) suggests weak historical adoption of even the finished artifacts — real proof of value requires two genuinely external teams using the generalized pipeline on their own catalogs, not just this project's own demo.
