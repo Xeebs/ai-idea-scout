@@ -1,6 +1,6 @@
 # Context Decay: A Degradation Benchmark and Token-Budget Gate for Agent Instruction Files
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-13
 - **Topic**: Context engineering & memory
 - **Source**: research/2026-12-13-context-engineering-memory.md · P2 (also absorbs P7 from the same digest — see "The Gap")

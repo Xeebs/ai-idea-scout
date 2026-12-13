@@ -1,0 +1,35 @@
+# Context Decay: A Degradation Benchmark and Token-Budget Gate for Agent Instruction Files
+
+Your `CLAUDE.md` or `AGENTS.md` file is quietly getting worse, and nothing will tell you. It grows for months — a rule added after every incident, a note nobody deletes once the thing it describes changes — and at some point it crosses from "helpful context" to "noise that crowds out the task." The agent doesn't throw an error when that happens. It just starts getting things wrong a little more often, and the obvious explanation ("the model got dumber") is almost never the real one.
+
+## The Gap
+
+Two separate complaints converged on the same diagnosis in the same 30-day window. One thread of discussion (an aiweekly.co aggregator item, several independent dev.to posts with titles like "Why a Single Markdown File Can't Be Your AI Agent's Memory" and "The memory.md Problem," and Addy Osmani's widely-read "Audit your Agent files" post) describes markdown instruction files degrading silently in production — agents start ignoring context with no error, no alert, nothing to point at. The aggregator item says it outright: "no published benchmarks exist for how quickly markdown memory degrades." The second thread describes the mechanism underneath that: these files compete with task context for a fixed token budget, and a developer reported watching quality drop "in real time" once their file crossed its effective budget, while Osmani's post separately documents files routinely growing past Anthropic's own ~200-line guidance.
+
+Here's the part that makes this a genuine gap and not just an unsolved complaint: people have already tried to fix it, and all of the fixes are thin. A search turns up a dozen-plus repos — `claude-md-linter`, `csoai-agents-md-lint-mcp`, `agents-md-linter` (two different ones), `engram`, plus narrower tools like `context-hygiene`, `claudemd-audit`, `ctxharness`/`ctxweight`, and an eBPF-based `md-sentry`. Every single one sits at 0 stars, looks unmaintained, or solves something adjacent (integrity/tampering, not staleness). None of them ships the thing that's actually missing: proof of how much a bloated instruction file actually costs you, measured against a real task.
+
+## The Project
+
+The idea is to build the two things that are both missing and that reinforce each other: a CI gate that enforces a budget, and a benchmark that tells you what the budget should be.
+
+The **CI gate** is a GitHub Action that runs on every PR touching `CLAUDE.md`/`AGENTS.md`. It computes a token count and a bloat score — duplicate-rule detection, dead-reference detection (rules that haven't been touched by a diff in N commits), line count against the file's own historical baseline — and either fails the build or posts a review comment with a suggested trim when the file crosses a configurable threshold. That part can ship immediately; it's mechanical.
+
+The **degradation benchmark** is the harder and more valuable half: a small, maintained suite of realistic coding tasks, run against a fixed model, scored at progressively larger and staler synthetic instruction-file sizes. The output is the first published curve of task success rate vs. instruction-file size/age — literally the number the aiweekly.co source says doesn't exist anywhere yet. That curve is what turns "trim your file, it's probably too long" into "your file crossed the point where success rate measurably drops, here's the evidence." Under the hood it's a git-history scanner for age/churn/author-count per rule block, a token-budget calculator pinned to the target model's context window, a staleness heuristic, and a small hosted leaderboard where teams can submit their own file and get a score back.
+
+## Tangible Impact
+
+**Population**: Teams and solo developers maintaining a repo-level agent instruction file for Claude Code, Codex, Cursor, or a similar tool. The New Stack reported (December 2026) roughly 719,000 repositories carrying a root-level `AGENTS.md`, with CLAUDE.md file counts growing from ~700,000 to ~1.1 million between September and November 2026; a separate 2,200-repo sample found Claude Code files in 18% of popular active repos and agent instruction files in 52 of the top 100 most-starred repos. That is a population in the hundreds of thousands, nearly all currently flying blind on whether their file is helping or quietly hurting.
+
+**Mechanism**: Today a team only discovers their instruction file is bloated when an engineer notices degraded agent behavior and decides, unprompted, to reread the file by hand — the remedy every source in the digest describes, and the only one that currently exists. The CI gate catches budget overrun automatically before it ships; the benchmark replaces a guessed 200-line rule of thumb with an evidence-backed one calibrated to the team's own model. Together they turn an invisible, incident-driven failure mode into a visible, CI-enforced one.
+
+**Measure**: (1) task success rate on the published benchmark's fixed suite, plotted against instruction-file token count and age, with a clear inflection point identified; (2) PR-level adoption — how many bloat-flagged PRs get trimmed before merge vs. ignored; (3) before/after agent task success rate for a pilot repo that adopts the configured budget, compared to its own pre-adoption baseline.
+
+## Try It
+
+No companion skill has been written for this idea yet — it's tagged for both a project and a skill, but only the project side exists right now. If that changes, a Claude Code skill version would take a single `CLAUDE.md`/`AGENTS.md` file (optionally with its `git log`) and produce an immediate one-shot audit: token count against the target model's context window, flagged duplicate or contradictory rules, flagged rules with no recent git activity, and a trim recommendation ranked by estimated token savings — a point-in-time review you could run manually before any CI integration exists.
+
+## The honest caveats
+
+This isn't a clean slate. A dozen-plus linter repos already tried a version of this and went nowhere — all 0 stars, all apparently abandoned. That's either evidence of thin demand for the *linting* half specifically, or evidence that none of them differentiated on the half that actually matters. The bet here is that nobody has shipped the *benchmark* half — actual measured evidence of degradation, not just a style check — and that's the piece worth paying attention to. It's also worth being skeptical of the degradation curve itself: it may not be monotonic, and it's likely to be model-specific in ways that make a single published number less durable than it sounds (what degrades a smaller model may not touch a frontier one the same way). And the staleness/duplicate-rule heuristics are approximate enough that a false-positive trim suggestion — deleting a rarely-triggered but critical rule — could do real damage if a CI gate ever auto-deletes rather than warns.
+
+Surfaced from `research/2026-12-13-context-engineering-memory.md`, pattern `P2` (also absorbing `P7` from the same digest).
