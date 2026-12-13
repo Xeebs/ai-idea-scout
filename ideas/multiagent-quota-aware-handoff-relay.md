@@ -1,6 +1,6 @@
 # Hop Toll: A Quota-Aware Context-Diffing Relay for Multi-Agent Sub-Agent Handoffs
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-12
 - **Topic**: Multi-agent architectures
 - **Source**: research/2026-12-12-multi-agent-architectures.md · P1
