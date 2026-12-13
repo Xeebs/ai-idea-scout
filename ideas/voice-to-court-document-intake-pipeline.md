@@ -1,6 +1,6 @@
 # Spoken Record: A Voice-to-Court-Document Drafting Pipeline for Rural, Low-Literacy Legal Intake
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-13
 - **Topic**: Applied AI for underserved domains
 - **Source**: research/2026-12-13-applied-ai-for-underserved-domains.md · P1
