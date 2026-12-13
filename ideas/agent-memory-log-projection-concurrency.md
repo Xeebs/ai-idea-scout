@@ -1,6 +1,6 @@
 # Projection Lock: A Concurrency-Safe Event-Log-to-Memory Architecture for Agent Systems
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED — [writeup](../published/agent-memory-log-projection-concurrency.md) (promoted 2026-12-13 cycle 337: recurrence — P3 of the 2026-12-13 multi-agent-architectures digest)
 - **Date**: 2026-11-12
 - **Topic**: Context engineering & memory
 - **Source**: research/2026-11-12-context-engineering-memory.md · P3
