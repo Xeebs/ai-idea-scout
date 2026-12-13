@@ -1,6 +1,6 @@
 # Read the Room: An In-Call Emotional-Intelligence Eval Harness for Production Voice Agents
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-13
 - **Topic**: Voice & multimodal agents
 - **Source**: research/2026-12-13-voice-multimodal-agents.md · P3
