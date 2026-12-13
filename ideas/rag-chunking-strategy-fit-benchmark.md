@@ -1,6 +1,6 @@
 # Chunk Fit: A Corpus-Aware Chunking-Strategy Benchmark for RAG
 
-- **Status**: EXPLORING (promoted 2026-12-12 cycle 318: evidence density — 3 independent posts cited in research/2026-12-12-rag-techniques.md P2 (Splunk eval, Towards AI piece, levelup.gitconnected benchmark); also recurrence — same converged-benchmark gap found in research/2026-11-17-rag-techniques.md P7)
+- **Status**: PUBLISHED (promoted 2026-12-12 cycle 318: evidence density — 3 independent posts cited in research/2026-12-12-rag-techniques.md P2 (Splunk eval, Towards AI piece, levelup.gitconnected benchmark); also recurrence — same converged-benchmark gap found in research/2026-11-17-rag-techniques.md P7; published 2026-12-12 cycle 331)
 - **Date**: 2026-12-12
 - **Topic**: RAG techniques
 - **Source**: research/2026-12-12-rag-techniques.md · P2
