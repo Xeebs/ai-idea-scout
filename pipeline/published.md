@@ -228,3 +228,4 @@ One row per idea promoted all the way to a public writeup. Written and maintaine
 | 2026-12-12 | agent-memory-vs-rag-decision-checklist | A four-verdict, vendor-neutral checklist for whether an agent needs RAG, memory, both, or neither | RAG techniques | has-skill: no |
 | 2026-12-12 | rag-chunking-strategy-fit-benchmark | Benchmarks chunking strategies on a team's own corpus instead of another solo re-derivation of the same comparison | RAG techniques | has-skill: no |
 | 2026-12-12 | rag-vs-mcp-decision-benchmark | Runs a team's own queries through RAG-only, MCP-only, and hybrid configs instead of trusting one vendor's synthetic 40-question benchmark | RAG techniques | has-skill: no |
+| 2026-12-13 | agent-continuity-longcontext-vs-memory-benchmark | A neutral, re-runnable benchmark settling the vendor-interested "bigger context window vs. real memory" debate on actual cross-session continuity tasks | Context engineering & memory | has-skill: no |

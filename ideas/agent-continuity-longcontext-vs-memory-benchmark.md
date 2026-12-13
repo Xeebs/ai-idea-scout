@@ -1,6 +1,6 @@
 # Window or Memory: A Neutral Continuity Benchmark for Long-Context vs. Structured Agent Memory
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-12
 - **Topic**: Context engineering & memory
 - **Source**: research/2026-12-12-context-engineering-memory.md · P8
