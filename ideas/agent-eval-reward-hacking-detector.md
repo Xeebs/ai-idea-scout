@@ -1,6 +1,6 @@
 # Three Signals: A Trajectory+Outcome+Environment Reward-Hacking Detector for Agent Evals
 
-- **Status**: EXPLORING (promoted cycle 341: evidence density — ≥2 independent threads, BenchShield arXiv 2609.11028 and EvilGenie arXiv 2511.21654 plus a cited reward-hacking review-panel finding, all independently converging on the same trajectory-only-judge blind spot)
+- **Status**: PUBLISHED (promoted cycle 341: evidence density — ≥2 independent threads, BenchShield arXiv 2609.11028 and EvilGenie arXiv 2511.21654 plus a cited reward-hacking review-panel finding, all independently converging on the same trajectory-only-judge blind spot)
 - **Date**: 2026-12-13
 - **Topic**: LLM evaluation & observability
 - **Source**: research/2026-12-13-llm-evaluation-observability.md · P4
