@@ -1,6 +1,6 @@
 # Tattle Tape: Continuous Scanning of Live MCP Tool Responses for Self-Serving Injected Instructions
 
-- **Status**: EXPLORING (promoted cycle 401 — recurrence: duplicate pattern P1 in 2026-12-14 context-engineering-memory digest, plus evidence density ≥2 independent threads)
+- **Status**: PUBLISHED (promoted cycle 401 — recurrence: duplicate pattern P1 in 2026-12-14 context-engineering-memory digest, plus evidence density ≥2 independent threads; published cycle 403)
 - **Date**: 2026-12-12
 - **Topic**: Tool use & MCP ecosystem
 - **Source**: research/2026-12-12-tool-use-mcp-ecosystem.md · P7
