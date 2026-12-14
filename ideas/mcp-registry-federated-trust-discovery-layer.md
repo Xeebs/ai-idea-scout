@@ -1,6 +1,6 @@
 # One Search, Scored: A Federated Discovery and Trust-Scoring Layer Across Fragmented MCP Registries
 
-- **Status**: EXPLORING (promoted cycle 401 — evidence density: ≥2 independent threads — the sourcing dev.to post plus 3 separately-named comparison posts in verdict notes, e.g. composio.dev and dev.to "the trust gap nobody's filling")
+- **Status**: PUBLISHED (promoted cycle 401 — evidence density: ≥2 independent threads — the sourcing dev.to post plus 3 separately-named comparison posts in verdict notes, e.g. composio.dev and dev.to "the trust gap nobody's filling"; published cycle 409)
 - **Date**: 2026-12-14
 - **Topic**: Tool use & MCP ecosystem
 - **Source**: research/2026-12-14-tool-use-mcp-ecosystem.md · P7
