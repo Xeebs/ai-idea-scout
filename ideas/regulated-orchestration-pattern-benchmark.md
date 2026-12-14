@@ -1,6 +1,6 @@
 # RegBench: An Open, Cross-Domain Orchestration-Pattern Benchmark for Regulated Document Processing
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED
 - **Date**: 2026-11-12
 - **Topic**: Multi-agent architectures
 - **Source**: research/2026-11-12-multi-agent-architectures.md · P6
