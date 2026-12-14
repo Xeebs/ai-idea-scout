@@ -1,6 +1,6 @@
 # SignBridge Commons: A Deaf-Led Continuous Sign-Language Data and Annotation Commons
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED (promoted cycle 407 — recurrence: same Deaf-led nonmanual-grammar/continuous-data gap independently resurfaced as P4 in the 2026-12-14 (second) digest, a second independent occurrence of this topic's rotation after cycle 397's original digest)
 - **Date**: 2026-12-14
 - **Topic**: Applied AI for underserved domains
 - **Source**: research/2026-12-14-applied-ai-for-underserved-domains.md · P2
