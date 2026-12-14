@@ -1,6 +1,6 @@
 # Blast Wall: A Write-Time Containment Layer for Error Cascades Across Shared Agent Data Stores
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-14
 - **Topic**: Multi-agent architectures
 - **Source**: research/2026-12-14-multi-agent-architectures.md · P8
