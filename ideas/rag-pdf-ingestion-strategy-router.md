@@ -1,6 +1,6 @@
 # Page Router: An Automatic Per-Page Extraction-Strategy Router for PDF Ingestion
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED
 - **Date**: 2026-11-18
 - **Topic**: RAG techniques
 - **Source**: research/2026-11-18-rag-techniques.md · P7
