@@ -1,6 +1,6 @@
 # Tool Watch: A Silent-Eviction Watchdog for MCP Client Tool Catalogs
 
-- **Status**: EXPLORING (promoted cycle 401 — evidence density: ≥2 independent threads — GitHub issue `pingdotgg/t3code#46244` plus 4 distinct claudeissues.com report types in verdict notes)
+- **Status**: PUBLISHED (promoted cycle 401 — evidence density: ≥2 independent threads — GitHub issue `pingdotgg/t3code#46244` plus 4 distinct claudeissues.com report types in verdict notes)
 - **Date**: 2026-12-14
 - **Topic**: Tool use & MCP ecosystem
 - **Source**: research/2026-12-14-tool-use-mcp-ecosystem.md · P5
