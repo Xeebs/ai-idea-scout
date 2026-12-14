@@ -1,6 +1,6 @@
 # Budget-Aware Retrieval Planner: Meeting RAG Quality SLAs at Minimum Cost
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-11-11
 - **Topic**: RAG techniques
 - **Source**: research/2026-11-11-rag-techniques.md · P5
