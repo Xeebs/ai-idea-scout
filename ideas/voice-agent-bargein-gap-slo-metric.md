@@ -1,6 +1,6 @@
 # The Real Number: A Barge-In-Gap SLO Layer for Voice Agent Observability
 
-- **Status**: EXPLORING (promoted 2026-12-14 cycle 406: recurrence — the same gap, "barge-in-gap is the real metric, not end-to-end latency," independently resurfaced as P1 in the 2026-11-20 digest 24 days earlier, including the same named practitioner source (dev.to's "Marcus Chen"/realmarcuschen) making the identical 380ms-vs-280ms-class argument in both occurrences)
+- **Status**: PUBLISHED (promoted 2026-12-14 cycle 406: recurrence — the same gap, "barge-in-gap is the real metric, not end-to-end latency," independently resurfaced as P1 in the 2026-11-20 digest 24 days earlier, including the same named practitioner source (dev.to's "Marcus Chen"/realmarcuschen) making the identical 380ms-vs-280ms-class argument in both occurrences)
 - **Date**: 2026-12-14
 - **Topic**: Voice & multimodal agents
 - **Source**: research/2026-12-14-voice-multimodal-agents.md · P2
