@@ -1,6 +1,6 @@
 # Chain of Custody: A Decision-Provenance Trace for Agent Memory and Actions
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-11-12
 - **Topic**: Context engineering & memory
 - **Source**: research/2026-11-12-context-engineering-memory.md · P8
