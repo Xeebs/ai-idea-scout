@@ -1,0 +1,31 @@
+# Hindsight: An On-Device Continual-Personalization SDK for Small Local Models
+
+Every phone now ships a small LLM baked into the OS — and every one of them forgets you the moment it restarts. You correct the same autocomplete, the same phrasing, the same formatting choice, session after session, because the model embedded in your note-taking app or keyboard has no mechanism to learn from your corrections and keep that knowledge after the app closes. The research proving this is fixable already exists. The SDK that would let an actual app developer ship it does not.
+
+## The Gap
+
+Two independent NeurIPS 2026 papers describe the same underlying technique: a small on-device model that self-distills from a user's later feedback — "hindsight" — and outperforms in-context learning, retrieval-augmented approaches, and reward-based fine-tuning baselines for this purpose. One of the two papers goes further and verifies the result survives a physical-device app restart, which is the exact failure mode every current embedded-model experience has. A third related paper, "Synapse," tackles the obvious next problem — catastrophic forgetting — by storing user-specific conventions in scope-gated low-rank adapters wrapped around a frozen backbone, so personalizing to one user doesn't quietly degrade the model's general competence.
+
+Despite all of that, a direct search — GitHub by title and by arXiv ID, plus general web search — turned up zero released repositories and zero shipped products. What's out there instead is more research: a third NeurIPS 2026 listing, a June 2026 arXiv paper flagging LoRA-personalization instability as an open problem, and a Gartner note that names the trend without pointing to a single working example. The technique has been proven. It has never crossed into something a third-party app developer can drop into a build.
+
+## The Project
+
+The idea is a mobile SDK — targeting iOS's on-device Foundation Models framework and Android's equivalent small-model APIs, both of which already push a local LLM onto every compatible device — that wraps a host app's embedded model in a continual-personalization layer. It listens to signals the app already generates: a user accepting, rejecting, or editing a suggestion. Periodically, it runs a lightweight self-distillation-from-hindsight pass over those signals to update a per-user LoRA adapter, then persists that adapter to on-device storage so the learning survives a restart — with no training data ever leaving the phone.
+
+The forgetting problem gets the same engineering attention the research gave it: a scope-gated adapter design modeled on the Synapse paper, plus a small frozen benchmark that gets re-run after every update, with an automatic rollback if general accuracy drops. Four pieces make up the whole system: an instrumentation API for the host app to log implicit feedback, a scheduled on-device distillation job sized to a realistic background-task compute budget, a versioned local adapter store, and the rollback-on-regression check that keeps personalization from quietly breaking the model it's personalizing.
+
+## Tangible Impact
+
+**Population**: Indie and small-team mobile developers building local-first writing-assist, note-taking, and keyboard-style apps on top of on-device small-model frameworks (a population plausibly in the thousands, given Apple's on-device Foundation Models framework already ships a 3B on-device LLM to every iOS 26/macOS app, and Android ships an equivalent on-device small-model API) — and, through them, the end users of those apps who today re-correct the same autocomplete, phrasing, or formatting mistake in every session because the embedded model has no memory of prior corrections.
+
+**Mechanism**: Without this SDK, an app developer who wants their embedded model to learn a user's habits must either build a bespoke on-device fine-tuning pipeline from scratch (research-stage, as the evidence shows) or send interaction data to a server for retraining, defeating the privacy/latency reason they chose an on-device model in the first place. The SDK gives them the continual-personalization capability as a drop-in layer, so end users see a measurably declining rate of repeated corrections the longer they use the app.
+
+**Measure**: (1) reduction in the repeat-correction rate for the same mistake type over a fixed usage window (e.g., 7 days) compared to a non-personalizing baseline build of the same app; (2) "flip rate" / accuracy on a small fixed general-competence benchmark (e.g., a TriviaQA/GSM8K-style held-out set, mirroring the Synapse paper's own metric) staying flat across updates, proving no catastrophic forgetting; (3) on-device compute/battery cost per personalization update, to confirm it fits a realistic background-task budget.
+
+## Try It
+
+This one doesn't have a companion Claude Code skill yet — it's tagged `Format: PROJECT` in the idea backlog, not `SKILL`/`BOTH`, because the deliverable here is runtime SDK infrastructure (an actual mobile training/adapter pipeline), not a task a prompt-driven skill can stand in for. If that changes, a skill version will show up alongside this writeup.
+
+Worth sitting with before anyone starts building: both source papers are 2026 conference listings, not yet peer-reviewed-and-replicated over the long term, so the self-distillation technique itself isn't fully de-risked — reproduce its core claim before building the full SDK around it. On-device training compute and battery budgets are tight, and if a usable personalization update costs more than a realistic background-task budget allows on mainstream phone hardware, the core hypothesis fails outright rather than just needing to be scaled down. There's also a real platform risk: Apple and Google both already own the on-device model layer on their respective OSes, and either could ship this as a first-party feature before a third-party SDK gets any traction. And catastrophic-forgetting mitigation — the scope-gating and replay-check approach — is the least proven part of the whole pattern; the rollback-on-regression check is a safety net, not a guarantee the adapter stays useful across months of continual updates.
+
+Surfaced from `research/2026-12-14-small-local-models.md`, pattern `P6`.

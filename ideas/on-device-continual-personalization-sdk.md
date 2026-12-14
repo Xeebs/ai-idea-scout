@@ -1,6 +1,6 @@
 # Hindsight: An On-Device Continual-Personalization SDK for Small Local Models
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-14
 - **Topic**: Small & local models
 - **Source**: research/2026-12-14-small-local-models.md · P6
