@@ -261,3 +261,4 @@ One row per idea promoted all the way to a public writeup. Written and maintaine
 | 2026-12-14 | regulated-orchestration-pattern-benchmark | Generalizes a finance-only academic cost-accuracy study into a pluggable benchmark across regulated domains | Multi-agent architectures | has-skill: yes |
 | 2026-12-14 | rag-pdf-ingestion-strategy-router | Automatically routes each PDF page to native/OCR/vision-model extraction instead of forcing one manually-chosen strategy per corpus | RAG techniques | has-skill: yes |
 | 2026-12-14 | rag-sla-aware-query-planner | A calibrated cost/quality router for RAG pipelines, built to fix the exact miss its own public prototype's first real-data test hit | RAG techniques | has-skill: yes |
+| 2026-12-14 | agent-memory-decision-provenance-trace | Reconstructs which session, context, and source produced a flagged agent decision instead of grepping logs from scratch | Context engineering & memory | has-skill: yes |
