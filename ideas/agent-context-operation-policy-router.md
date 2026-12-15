@@ -1,0 +1,37 @@
+# Context Router: A Per-Item Eager/JIT/Compact/Isolate Decision Engine for Agent Context
+
+- **Status**: EXPLORING
+- **Date**: 2026-12-15
+- **Topic**: Context engineering & memory
+- **Source**: research/2026-12-15-context-engineering-memory.md · P8
+- **Maturity verdict**: PARTIAL — Oracle's and Anthropic's engineering blogs both describe the four-way taxonomy (load eagerly / fetch just-in-time / compact-summarize / hand to an isolated sub-agent) as the framework teams should reason with, tied to the "context rot" phenomenon Anthropic names directly. One vendor (TrueFoundry) claims a harness that applies this adaptively per-item as default runtime behavior, but it's a single unverified blog claim with no independent confirmation or visible adoption, and `gh search` found no actual per-item decision-policy code anywhere. Today this choice is made once, manually, by the developer for the whole context window — not adaptively, per item, at runtime.
+- **Format**: BOTH — the runtime decision engine is persistent infrastructure wired into an agent's context-assembly step; reviewing a specific context budget and drafting a starter per-item policy is a separable one-shot design task.
+- **Data Sources**: CONNECTED — integrates directly with the host agent framework's own context-assembly pipeline (Claude Agent SDK's context/tool-result hooks, LangGraph node state, a custom retrieval+history loop) to intercept each candidate context item (a tool result, a retrieved document, a prior turn) before it's added to the prompt. No third-party API is read; the build is a per-framework adapter at the context-assembly hook point, the same integration shape as this repo's Coherent and Reconcile ideas use for their own framework adapters.
+
+## The Gap
+Oracle's engineering blog frames the four operations — eager load, just-in-time fetch, compact/summarize, or isolated sub-agent handoff — as "the operations that decide whether your agent survives production," explicitly tied to the context-rot phenomenon (recall degrading as input grows) that Anthropic's own engineering post names directly. But every source treats this as a conceptual taxonomy developers apply by hand once per build, not an automated per-item policy a runtime actually executes. TrueFoundry's June 2026 claim of a harness doing this adaptively has no corroborating benchmark, GitHub repo, or independent user report — it remains a single vendor's blog assertion.
+
+## The Project
+A middleware layer that intercepts each candidate context item as an agent assembles its prompt for a step, and decides — per item, using cheap signals already available (item size, recency, how many times it's been referenced, a declared relevance score from retrieval, whether it's exploratory/noisy versus a final answer) — which of the four operations to apply, rather than applying one blanket static strategy (always summarize past N tokens, or always retrieve-only) to everything in the window. The decision policy is pluggable and inspectable: a team can see, per item, which operation was chosen and why, and override the default rules for specific item types (e.g., "tool-call errors always isolate to a sub-agent; prior turn summaries always compact after 3 turns old"). The per-item adaptivity — not any single operation in isolation, all of which already have point implementations — is the centerpiece.
+
+Components: a context-item classifier (extracts size/recency/reference-count/relevance-score signals per candidate item); a pluggable decision-policy engine (rule-based default, with hooks for a learned/LLM-scored policy); operation executors for JIT-fetch-on-demand, compaction/summarization, and sub-agent-isolation handoff (eager-load is the no-op default); a per-step decision log for inspection and override.
+
+## Tangible Impact
+**Population**: Teams building custom production agent harnesses (not just using an out-of-the-box Claude Code/Cursor default) who are hitting context-rot symptoms at scale — the same audience Oracle's and Anthropic's engineering posts are written for, overlapping with the ~51% of surveyed companies LangChain reports running agents in production, specifically the subset whose agents run long enough or pull in enough tool/retrieval volume that a single static context strategy is already failing them.
+**Mechanism**: Today a team picks one strategy for the whole context window (e.g., summarize everything past a token threshold) and that strategy is wrong for some fraction of items — a tool error gets summarized away when it should be isolated for debugging, or a small high-relevance fact gets evicted at the same threshold as bulky noise. A per-item policy applies the right operation to the right item, so the agent keeps what matters cheaply and isolates or compacts what doesn't, instead of one-size-fits-all strategy loss.
+**Measure**: (1) Task success rate on long-horizon benchmark runs (where context rot is the documented failure mode) with the per-item router enabled vs. a single static strategy baseline. (2) Context token cost per successful task completion, router vs. baseline. (3) Rate of "a needed detail was evicted/summarized away" failures in a scripted eval with seeded high-value items buried among noise.
+
+## Why Now
+Both a major lab (Anthropic) and a major cloud vendor (Oracle) independently published this exact taxonomy as the production-context-management framework within the last 30 days, and one vendor's unverified claim of doing it adaptively shows real commercial interest in automating the decision — but nothing confirmed exists yet, leaving the adaptive, inspectable, independently-benchmarked version open to build now.
+
+## Skill Angle
+Given a description of an agent's typical context items for one workflow (what tool results, retrieved docs, and history it accumulates, and roughly how large/frequent each type is), draft a starter per-item operation policy (which item types should eager-load, JIT-fetch, compact, or isolate, and the thresholds for each) a team can hand-tune before wiring up the runtime engine. Useful immediately as a design review independent of adopting the middleware.
+
+## MVP Sketch
+A Python middleware wrapping one framework's context-assembly step (Claude Agent SDK), with a rule-based classifier (size/recency/reference-count thresholds) choosing among the four operations, and a decision log printed per step. Experiment: run a long-horizon multi-tool-call coding task with the router enabled versus a single fixed strategy (always-compact-at-threshold), seeding a few high-value facts into otherwise-noisy tool output, and measure whether the router preserves them while still controlling total token cost. 3–4 weeks for 1–2 people.
+
+## Risks & Open Questions
+- Anthropic, Oracle, or a framework vendor could ship this exact adaptive policy natively before an independent version gains traction — both sourced blog posts read as previews of a roadmap item, not just commentary.
+- A rule-based classifier may not generalize across very different workloads (coding vs. research vs. customer support) without per-deployment tuning, undermining the "one policy engine" pitch.
+- TrueFoundry's unverified claim could turn out to already be shipping in a form that makes this redundant — worth a direct follow-up check before committing resources.
+- Per-item decision overhead (classifying every candidate item every step) could itself add latency/cost that erodes the savings the router is meant to produce, especially on high-volume tool-call workloads.
