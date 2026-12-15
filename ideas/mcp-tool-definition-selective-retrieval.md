@@ -1,6 +1,6 @@
 # ToolFetch: A Generalized Selective-Retrieval Gateway for MCP Tool Definitions
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED
 - **Date**: 2026-11-12
 - **Topic**: Tool use & MCP ecosystem
 - **Source**: research/2026-11-12-tool-use-mcp-ecosystem-2.md · P4
