@@ -1,6 +1,6 @@
 # Fail Closed Check: A Chaos-Tested Resilience Layer for Guardrail Detector Outages
 
-- **Status**: PROPOSED
+- **Status**: EXPLORING (promoted cycle 477: recurrence — 2026-12-16 AI safety digest P9 independently resurfaced the same fail-open/fail-closed contract gap)
 - **Date**: 2026-11-12
 - **Topic**: AI safety & guardrails in production
 - **Source**: research/2026-11-12-ai-safety-guardrails-production.md · P2

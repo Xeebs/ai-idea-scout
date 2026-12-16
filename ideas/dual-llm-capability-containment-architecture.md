@@ -1,6 +1,6 @@
 # Dual Rail: A Production-Grade Privilege-Separation (CaMeL/Dual-LLM) Reference Architecture for Agent Frameworks
 
-- **Status**: PROPOSED
+- **Status**: EXPLORING (promoted cycle 477: recurrence — 2026-12-16 AI safety digest P10 independently resurfaced the same "no settled prompt-injection practice" gap)
 - **Date**: 2026-12-13
 - **Topic**: AI safety & guardrails in production
 - **Source**: research/2026-12-13-ai-safety-guardrails-in-production.md · P3

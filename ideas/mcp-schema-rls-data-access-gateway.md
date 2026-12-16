@@ -1,6 +1,6 @@
 # Scoped Access: A Schema + RLS/FLS-Aware MCP Data Gateway Replacing Raw-SQL Agent Tools
 
-- **Status**: PROPOSED
+- **Status**: EXPLORING (promoted cycle 477: recurrence — 2026-12-16 AI safety digest P7 independently resurfaced the same role-aware DB guardrail gap)
 - **Date**: 2026-12-13
 - **Topic**: Tool use & MCP ecosystem
 - **Source**: research/2026-12-13-tool-use-mcp-ecosystem.md · P7
