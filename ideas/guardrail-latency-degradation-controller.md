@@ -1,6 +1,6 @@
 # Soft Landing: A Graceful Degradation Controller for Guardrail Latency Budgets
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED — [writeup](../published/guardrail-latency-degradation-controller.md). Promoted cycle 477 on recurrence (2026-12-16 AI safety digest P9 independently resurfaced the same latency-budget/fail-open contract gap), then published same cycle; synced here to avoid the known INDEX-vs-idea-file drift bug.
 - **Date**: 2026-11-12
 - **Topic**: AI safety & guardrails in production
 - **Source**: research/2026-11-12-ai-safety-and-guardrails-in-production-pass2.md · P5
