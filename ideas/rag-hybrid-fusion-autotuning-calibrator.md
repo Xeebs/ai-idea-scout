@@ -1,6 +1,6 @@
 # Auto Alpha: A Corpus-Profiling Calibrator for Hybrid-Search Fusion Weight and Reranker Inclusion
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED (published cycle 514, `published/rag-hybrid-fusion-autotuning-calibrator.md`; idea file's own Status: line corrected same cycle by the orchestrator — publisher left it at EXPLORING, `infra_index_vs_idea_file_status_drift`)
 - **Date**: 2026-12-16
 - **Topic**: RAG techniques
 - **Source**: research/2026-12-16-rag-techniques.md · P8
