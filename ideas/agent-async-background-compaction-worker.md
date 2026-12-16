@@ -1,6 +1,6 @@
 # Hot Swap: An Async Background Compaction Worker for Agent Context Windows
 
-- **Status**: EXPLORING (promoted cycle 472: evidence density — ≥2 independent threads)
+- **Status**: PUBLISHED (promoted cycle 472: evidence density — ≥2 independent threads; published cycle 494, `published/agent-async-background-compaction-worker.md`; idea file's own Status: line corrected cycle 504 — was still EXPLORING, `infra_index_vs_idea_file_status_drift`)
 - **Date**: 2026-12-16
 - **Topic**: Context engineering & memory
 - **Source**: research/2026-12-16-context-engineering-memory.md · P1
