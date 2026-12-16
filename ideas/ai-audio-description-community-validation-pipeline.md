@@ -1,6 +1,6 @@
 # Seen & Heard: A Structured Community-Validation Pipeline for AI-Generated Audio Description
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-16
 - **Topic**: Applied AI for underserved domains
 - **Source**: research/2026-12-16-applied-ai-for-underserved-domains.md · P7
