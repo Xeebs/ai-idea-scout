@@ -1,11 +1,12 @@
 # Perimeter: A Governance and Provenance Layer for Organizational Agent Memory
 
-- **Status**: EXPLORING (promoted cycle 472: recurrence — same gap surfaced independently again as P4 in research/2026-12-16-context-engineering-memory.md)
+- **Status**: PUBLISHED (promoted cycle 472: recurrence — same gap surfaced independently again as P4 in research/2026-12-16-context-engineering-memory.md; published cycle 478)
 - **Date**: 2026-11-11
 - **Topic**: Context engineering & memory
 - **Source**: research/2026-11-11-context-engineering-and-memory.md · P10
 - **Maturity verdict**: PARTIAL — funded vendors (Supermemory's "Company Brain," SkyBrain, Mem0's Organizational Memory beta) already ship shared org memory, but a Vectorize industry analysis (Oct 2026) concludes "most production company brains are still custom builds today" and names context-graph governance and agent permissioning as unsolved — the specific gap is access control and provenance, not shared memory itself.
 - **Format**: BOTH — the permissioning/policy enforcement service is runtime infrastructure; drafting an org's memory-access policy is a one-shot design task.
+- **Data Sources**: CONNECTED (project) — reaches into an org's existing memory backend (mem0's Organizational Memory beta, Zep, or a custom vector/graph DB) via that backend's own write/query API to tag and filter records in place; mature for mem0/Zep today, bespoke-integration effort for a custom backend. MANUAL (skill) — the user describes their org's teams, data sources, and existing RBAC/SSO role model in the prompt to get a drafted access policy. (Backfilled 2026-12-16 cycle 478: this mandatory field was missing from the idea since its 2026-11-11 creation and from the 2026-12-16 published writeup — the repeat `infra_idea_missing_data_sources_field` gate-bypass memory note; corrected directly rather than left open, since it's a missing-mandatory-field fix, not an override of a human-set field.)
 
 ## The Gap
 Hacker News's "Ask HN: Are you building an AI company brain?" (2026-11-05) drew active, unsettled discussion (16 comments on 7 points — high disagreement relative to engagement). The gap-analyst found that while several vendors already ship shared organizational memory, the piece that's genuinely unsolved is *who can read and write what*: existing company-brain products pool institutional knowledge across employees' agents but don't yet solve fine-grained permissioning, provenance (who/what agent contributed a given memory), or redaction for sensitive content before it enters a shared pool.

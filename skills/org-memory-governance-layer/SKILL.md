@@ -11,6 +11,8 @@ Reach for this skill the moment someone is planning to connect multiple teams' A
 Do not use this for a single-team or single-agent memory setup with no cross-boundary sharing — say so and skip the heavy process (see Guardrails).
 
 ## Inputs
+**Data source**: Manual — the user describes their org's teams/roles, what feeds the shared memory store, their existing RBAC/SSO access model, and any compliance requirements directly in the prompt; this skill does not connect to any system itself (the companion project's enforcement layer is what reaches into mem0/Zep/a custom backend — see the parent idea's Data Sources field).
+
 Ask the user for (or work from what they've already supplied):
 1. **Teams/roles** — the list of teams, departments, or job roles whose agents will read or write the shared memory (e.g., Support, Sales, Clinical Ops, Legal, Engineering).
 2. **Data sources** — what feeds the memory store: which systems, documents, or conversation logs (e.g., Zendesk tickets, CRM notes, contracts, EHR summaries, Slack threads, internal wiki).
