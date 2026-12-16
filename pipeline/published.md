@@ -272,3 +272,4 @@ One row per idea promoted all the way to a public writeup. Written and maintaine
 | 2026-12-14 | voice-agent-bargein-gap-slo-metric | Barge-in-gap, not end-to-end latency, is the SLO that actually predicts a bad call | Voice & multimodal agents | has-skill: no |
 | 2026-12-14 | on-device-continual-personalization-sdk | Two NeurIPS 2026 papers prove on-device hindsight personalization works and persists after restart — zero released code or shipped SDK exists | Small & local models | has-skill: no |
 | 2026-12-15 | mcp-tool-definition-selective-retrieval | Retrieves only the MCP tools a turn actually needs instead of pasting every connected server's full catalog into context every time | Tool use & MCP ecosystem | has-skill: no |
+| 2026-12-15 | eval-failure-note-clustering | Clusters free-text eval-failure annotation notes into a named, persistent taxonomy instead of re-reading every note by hand | LLM evaluation & observability | has-skill: no |
