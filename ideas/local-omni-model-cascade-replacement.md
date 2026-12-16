@@ -1,6 +1,6 @@
 # Cascade Out: A Benchmarked Local Omni-Model Replacement for the STT+LLM+TTS Voice Pipeline
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED (promoted cycle 464: recurrence — today's 2026-12-15 digest P4 "local voice pipeline still hand-wired per hobbyist" re-raises this idea's exact gap, 2nd occurrence since the 2026-11-14 original)
 - **Date**: 2026-11-14
 - **Topic**: Voice & multimodal agents
 - **Source**: research/2026-11-14-voice-multimodal-agents.md · P1
