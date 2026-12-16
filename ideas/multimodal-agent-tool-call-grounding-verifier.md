@@ -1,6 +1,6 @@
 # Ground Truth, Twice: A Pre-Tool-Call Visual Grounding Verifier for Multimodal Agents
 
-- **Status**: EXPLORING (promoted cycle 464: evidence density — independently raised across 3 separate sources, M3-Bench (arXiv 2511.17729), AgentVista (arXiv 2602.23166), and arXiv 2602.05671)
+- **Status**: PUBLISHED (promoted cycle 464: evidence density — independently raised across 3 separate sources, M3-Bench (arXiv 2511.17729), AgentVista (arXiv 2602.23166), and arXiv 2602.05671)
 - **Date**: 2026-12-15
 - **Topic**: Voice & multimodal agents
 - **Source**: research/2026-12-15-voice-multimodal-agents.md · P2
