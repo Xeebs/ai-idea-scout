@@ -1,6 +1,6 @@
 # Omni Check: A Unified Voice+Vision Quality Eval Harness for Multimodal Agents
 
-- **Status**: EXPLORING (promoted 2026-12-16 cycle 478: evidence density — ≥2 independent threads, three concurrently-published 2026 benchmarks (FOCAL, MultiVox, VoiceAssistant-Eval) plus Arize's glossary warning all independently naming the same conflated-eval gap)
+- **Status**: PUBLISHED (promoted 2026-12-16 cycle 478: evidence density — ≥2 independent threads, three concurrently-published 2026 benchmarks (FOCAL, MultiVox, VoiceAssistant-Eval) plus Arize's glossary warning all independently naming the same conflated-eval gap)
 - **Date**: 2026-12-16
 - **Topic**: Voice & multimodal agents
 - **Source**: research/2026-12-16-voice-multimodal-agents.md · P4
