@@ -1,0 +1,37 @@
+# Every Door: A Transport-Layer Coverage Harness Closing SDK Response-Path Blind Spots in Guardrails and Evals
+
+- **Status**: EXPLORING
+- **Date**: 2026-12-15
+- **Topic**: LLM evaluation & observability
+- **Source**: research/2026-12-15-llm-evaluation-observability.md · P2
+- **Maturity verdict**: OPEN — `gh search repos` for guardrail/SDK-coverage terms returned nothing; WebSearch found only the same failure mode independently rediscovered in isolation (DataDog `dd-trace-py` PR #22644 fixing `with_raw_response` specifically; typo3/netresearch `nr-llm` ADR-085/ADR-086 admitting streaming responses and non-`CompletionResponse` results bypass their guardrail pipeline entirely; an NVIDIA NeMo Guardrails streaming-test helper with no raw-response equivalent). No reusable test harness or interception technique for systematically covering every SDK response-retrieval variant exists anywhere.
+- **Format**: BOTH — the transport-layer interception wrapper is persistent infrastructure that must sit in front of live SDK calls; auditing an existing guardrail integration's code for missed call-site variants is a separable one-shot review task.
+- **Data Sources**: CONNECTED — wraps the team's own existing LLM provider SDK (OpenAI/Anthropic/Azure OpenAI/Gemini Python or JS SDK) by patching at the shared HTTP transport layer every SDK call path ultimately funnels through, and reads the SDK's own published source/type stubs to enumerate call-site variants (`with_raw_response`, streaming, async iterators, batch, embeddings). No new external API is introduced — it inspects and intercepts a library the team already depends on, which is itself mature and stable.
+
+## The Gap
+Three independent teams hit the identical failure mode in the last 30 days: DataDog's AI Guard evaluated OpenAI's normal call path but missed replies returned through `with_raw_response` (PR #22644, 2 reactions/5 comments, 2026-12-14); typo3/netresearch's `nr-llm` ADRs admit streaming responses bypass their guardrail pipeline entirely and non-`CompletionResponse` results (raw payloads, embeddings) pass through unscreened; NVIDIA NeMo Guardrails ships a streaming test helper with no raw-response counterpart. Every instance is a vendor or team patching one specific missed path after the fact — none has built a technique for finding *all* the missed paths before they ship, let alone a reusable one.
+
+## The Project
+A library plus generated test-matrix that does two things for any guardrail/eval middleware sitting in front of an LLM provider SDK: (1) **transport-layer interception** — instead of hooking the SDK's "nice" call-site methods (`client.chat.completions.create()`), it patches the single HTTP transport function every one of the SDK's code paths ultimately calls through, so a guardrail wrapper sees every request/response regardless of which front door application code used; (2) **path enumeration** — a static-analysis pass over the target SDK's own type stubs/source that lists every documented method returning a response object (standard call, `with_raw_response`, streaming, async, batch, embeddings) and generates a pytest/vitest matrix asserting the guardrail hook actually fired for each one, so a new SDK version's newly-added path shows up as a diff instead of a silent gap.
+
+Components: a transport-layer patch module per major SDK (starting OpenAI Python/Node); a path-enumeration script parsing the SDK's public type definitions; a generated coverage-matrix test suite; a CI-runnable "coverage %" report comparing patched-paths-with-hook-firing against enumerated-total-paths.
+
+## Tangible Impact
+**Population**: engineering teams operating guardrail/eval middleware (AI Guard-style content scoring, injection detection, compliance redaction) in front of major LLM provider SDKs — concretely the maintainers and downstream users of `dd-trace-py`'s AI Guard, `nr-llm`'s guardrail pipeline, and NeMo Guardrails deployments, plus any in-house team that wrapped an OpenAI/Anthropic SDK call with its own scoring layer. This spans at least three independently-confirmed teams in a single 30-day window, suggesting the failure class recurs wherever a guardrail is bolted onto an SDK rather than built into it.
+**Mechanism**: today a guardrail/eval layer is only as complete as the specific call-site methods its author remembered to wrap; any code path the application (or a dependency) uses instead — `with_raw_response`, a streaming call, a batch request — ships unscreened with no alert. Transport-layer interception plus path enumeration converts "we hope we caught every call site" into a measured coverage number and a failing CI check the moment a new SDK release or an overlooked call site exists.
+**Measure**: % of enumerated SDK response-retrieval paths actually covered by the guardrail hook (target 100%; the typo3 ADR's own admission implies well under half today); number of unscreened-response incidents reaching production, before vs. after adoption; time from a new SDK version's release to a failing/passing coverage-diff result (target same-day via CI).
+
+## Why Now
+LLM provider SDKs have accumulated enough alternate response-retrieval surface area (raw-response wrappers, streaming, batch, async iterators) over 2026 that guardrail/eval teams are now independently rediscovering the same blind spot within weeks of each other on different platforms — the problem has crossed from theoretical to a recurring, dated bug-tracker pattern, while the SDKs' own type stubs are mature and stable enough to parse reliably for automated path enumeration.
+
+## Skill Angle
+Trigger: a team has an existing guardrail/eval wrapper around an LLM provider SDK and wants to know what it's missing before shipping, or after a near-miss. Inputs: the guardrail wrapper's source code (pasted or pointed to) and the name/version of the target provider SDK. Output: a list of every response-retrieval call-site variant the SDK exposes, which ones the pasted wrapper code actually hooks, and which are unguarded — a one-shot audit distinct from the project, which is the actual transport-layer interception running continuously in CI and production.
+
+## MVP Sketch
+2–4 weeks, 1–2 people: build the transport-layer patch for the OpenAI Python SDK, write the type-stub parser to enumerate its response-returning methods (standard, `with_raw_response`, streaming, async, batch), and generate the coverage-matrix test suite. Validate by reproducing the DataDog bug exactly — show a method-level guardrail hook misses `with_raw_response` while the transport-layer hook catches it — then run the full enumerated matrix and confirm 100% coverage.
+
+## Risks & Open Questions
+- Transport-layer hooking can break across major SDK version bumps if the shared chokepoint itself moves; needs a smoke test against each new SDK release, not a one-time integration.
+- Some guardrail logic needs typed response objects (not raw HTTP bytes), so transport-layer interception may require re-parsing responses back into the SDK's own types — added complexity the MVP must prove is tractable.
+- Not every SDK has a single clean transport chokepoint; async/batch paths sometimes route through a genuinely separate client internally, which the enumeration pass must detect rather than assume.
+- A provider could close this gap itself by documenting all equivalent code paths and recommending one official interception point, reducing the need for a third-party tool — worth checking OpenAI/Anthropic's own SDK roadmaps before over-investing.
