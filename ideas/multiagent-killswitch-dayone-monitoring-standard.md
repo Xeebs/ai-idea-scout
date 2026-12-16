@@ -1,6 +1,6 @@
 # Day One Stop: A Packaged Kill-Switch + Monitoring Standard for Multi-Agent Production Rollouts
 
-- **Status**: EXPLORING (promoted 2026-12-15 cycle 469: evidence density — ≥2 independent threads)
+- **Status**: PUBLISHED (promoted 2026-12-15 cycle 469: evidence density — ≥2 independent threads; published 2026-12-16)
 - **Date**: 2026-12-15
 - **Topic**: Agentic AI & autonomous agents
 - **Source**: research/2026-12-15-agentic-ai-autonomous-agents.md · P6
