@@ -1,6 +1,6 @@
 # Claim Chain: A Concurrency-Safe MCP Task Handoff Server for Multi-Session Agents
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED (promoted 2026-12-15 cycle 469: recurrence — same gap (P7) surfaced independently in research/2026-12-15-agentic-ai-autonomous-agents.md; published 2026-12-15, see ../published/mcp-concurrent-task-handoff-server.md)
 - **Date**: 2026-11-13
 - **Topic**: Context engineering & memory
 - **Source**: research/2026-11-13-context-engineering-and-memory.md · P8
