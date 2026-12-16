@@ -1,6 +1,6 @@
 # Signoff Criteria: A Community-Defined, Release-Gating Success-Metric Framework for Sign-Language Translation AI
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-16
 - **Topic**: Applied AI for underserved domains
 - **Source**: research/2026-12-16-applied-ai-for-underserved-domains.md · P1
