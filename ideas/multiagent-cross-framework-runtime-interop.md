@@ -1,6 +1,6 @@
 # Bridge Runtime: A Tested Cross-Framework Interop Adapter for LangGraph, AutoGen, and CrewAI
 
-- **Status**: EXPLORING (promoted cycle 470: evidence density — ≥2 independent sources (dev.to "missing layer" post, engineering blog on framework non-interop, July 2026 DZone piece) converge on the same cross-framework runtime interop gap)
+- **Status**: PUBLISHED (promoted cycle 470: evidence density — ≥2 independent sources (dev.to "missing layer" post, engineering blog on framework non-interop, July 2026 DZone piece) converge on the same cross-framework runtime interop gap)
 - **Date**: 2026-12-15
 - **Topic**: Multi-agent architectures
 - **Source**: research/2026-12-15-multi-agent-architectures.md · P3
