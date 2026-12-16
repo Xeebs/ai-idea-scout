@@ -1,6 +1,6 @@
 # Agent Reliability Adapter: A Calling-Pattern-Aware Retry/Idempotency/Schema Shim for Agent-to-Enterprise-API Calls
 
-- **Status**: EXPLORING (promoted 2026-12-16 cycle 480: evidence density — ≥2 independent threads)
+- **Status**: PUBLISHED (promoted 2026-12-16 cycle 480: evidence density — ≥2 independent threads; published cycle 509)
 - **Date**: 2026-12-16
 - **Topic**: Agentic AI & autonomous agents
 - **Source**: research/2026-12-16-agentic-ai-autonomous-agents.md · P8
