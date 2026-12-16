@@ -1,6 +1,6 @@
 # Loop Signals: A Named Failure-Mode Detector for Agentic RAG
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-16
 - **Topic**: RAG techniques
 - **Source**: research/2026-12-16-rag-techniques.md · P1
