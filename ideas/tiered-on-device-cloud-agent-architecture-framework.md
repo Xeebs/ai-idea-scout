@@ -1,6 +1,6 @@
 # Split Stack: A Model-Agnostic Tiered On-Device/Cloud Agent Architecture Framework
 
-- **Status**: EXPLORING (promoted cycle 462 — evidence density: ≥2 independent threads/sources within the digest converging on the same tiered on-device/cloud split)
+- **Status**: PUBLISHED (promoted cycle 462 — evidence density: ≥2 independent threads/sources within the digest converging on the same tiered on-device/cloud split; published cycle 485)
 - **Date**: 2026-12-15
 - **Topic**: Small & local models
 - **Source**: research/2026-12-15-small-local-models.md · P8
