@@ -1,6 +1,6 @@
 # Hold the Line: A Regression Gate for Agent Memory Consolidation Passes
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-15
 - **Topic**: Context engineering & memory
 - **Source**: research/2026-12-15-context-engineering-memory.md · P3
