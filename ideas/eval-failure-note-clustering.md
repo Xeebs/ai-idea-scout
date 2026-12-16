@@ -1,6 +1,6 @@
 # Pattern Mine: Automatic Clustering of Annotated Eval Failures into Shared Categories
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED
 - **Date**: 2026-11-13
 - **Topic**: LLM evaluation & observability
 - **Source**: research/2026-11-13-llm-evaluation-observability.md · P5
