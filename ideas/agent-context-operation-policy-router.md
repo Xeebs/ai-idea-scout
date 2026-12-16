@@ -1,6 +1,6 @@
 # Context Router: A Per-Item Eager/JIT/Compact/Isolate Decision Engine for Agent Context
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED — [writeup](../published/agent-context-operation-policy-router.md)
 - **Date**: 2026-12-15
 - **Topic**: Context engineering & memory
 - **Source**: research/2026-12-15-context-engineering-memory.md · P8
