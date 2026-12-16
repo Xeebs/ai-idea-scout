@@ -1,6 +1,6 @@
 # Perimeter: A Governance and Provenance Layer for Organizational Agent Memory
 
-- **Status**: PROPOSED
+- **Status**: EXPLORING (promoted cycle 472: recurrence — same gap surfaced independently again as P4 in research/2026-12-16-context-engineering-memory.md)
 - **Date**: 2026-11-11
 - **Topic**: Context engineering & memory
 - **Source**: research/2026-11-11-context-engineering-and-memory.md · P10
