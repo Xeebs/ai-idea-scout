@@ -1,6 +1,6 @@
 # Cut Before You Judge: A Verified, Auto-Mined Pre-Filter Cascade for LLM-as-Judge Cost Reduction
 
-- **Status**: EXPLORING (promoted 2026-12-16 cycle 474: evidence density — ≥2 independent sources/posts in the digest's P4 evidence: Arize's cost-reduction blog, Microsoft Azure AI Foundry's caching/serialization write-up, and a DEV Community post reporting the same judge-cost-share cut)
+- **Status**: PUBLISHED (promoted 2026-12-16 cycle 474: evidence density — ≥2 independent sources/posts in the digest's P4 evidence: Arize's cost-reduction blog, Microsoft Azure AI Foundry's caching/serialization write-up, and a DEV Community post reporting the same judge-cost-share cut)
 - **Date**: 2026-12-16
 - **Topic**: LLM evaluation & observability
 - **Source**: research/2026-12-16-llm-evaluation-observability.md · P4
