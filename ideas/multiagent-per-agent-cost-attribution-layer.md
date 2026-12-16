@@ -1,6 +1,6 @@
 # Which One: A Per-Agent Cost and Latency Attribution Layer for Multi-Agent Runs
 
-- **Status**: EXPLORING (promoted cycle 470: evidence density — ≥2 independent sources (engineering blog on orchestration gaps, plus Bigeye/nOps/dev.to comparison pieces) converge on the same lack-of-native-per-agent-attribution gap)
+- **Status**: PUBLISHED (promoted cycle 470: evidence density — ≥2 independent sources (engineering blog on orchestration gaps, plus Bigeye/nOps/dev.to comparison pieces) converge on the same lack-of-native-per-agent-attribution gap; published to `published/multiagent-per-agent-cost-attribution-layer.md`)
 - **Date**: 2026-12-15
 - **Topic**: Multi-agent architectures
 - **Source**: research/2026-12-15-multi-agent-architectures.md · P4
