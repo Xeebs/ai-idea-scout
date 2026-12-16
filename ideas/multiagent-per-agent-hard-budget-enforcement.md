@@ -1,6 +1,6 @@
 # Hard Stop: A Per-Agent Token-Quota and Kill-Switch Enforcement Primitive for Multi-Agent Frameworks
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-16
 - **Topic**: Multi-agent architectures
 - **Source**: research/2026-12-16-multi-agent-architectures.md · P2
