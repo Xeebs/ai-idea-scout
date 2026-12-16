@@ -1,6 +1,6 @@
 # Small Harness: A Consolidated Tool-Call-Robust Coding-Agent Harness for Small/Local LLMs
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED — [writeup](../published/small-model-tuned-coding-agent-harness.md). Promoted cycle 476 on recurrence (this gap independently resurfaced as `research/2026-12-16-small-and-local-models.md` P3, a second occurrence per the promotion rubric in docs/METHODOLOGY.md), then published same cycle.
 - **Date**: 2026-12-13
 - **Topic**: Small & local models
 - **Source**: research/2026-12-13-small-local-models.md · P5
