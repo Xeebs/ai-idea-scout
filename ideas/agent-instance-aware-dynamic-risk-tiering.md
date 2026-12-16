@@ -1,6 +1,6 @@
 # Target Check: A Per-Instance, Context-Aware Dynamic Risk-Tiering Engine for Agent Actions
 
-- **Status**: EXPLORING (promoted cycle 477: evidence density — ≥2 independent threads, DZone plus separately-named DataRobot and Arthur.ai guidance pieces all describing the same per-action-instance tiering gap)
+- **Status**: PUBLISHED (promoted cycle 477: evidence density — ≥2 independent threads, DZone plus separately-named DataRobot and Arthur.ai guidance pieces all describing the same per-action-instance tiering gap; published cycle 498, commit 470ce6e)
 - **Date**: 2026-12-16
 - **Topic**: AI safety & guardrails in production
 - **Source**: research/2026-12-16-ai-safety-guardrails-production.md · P4
