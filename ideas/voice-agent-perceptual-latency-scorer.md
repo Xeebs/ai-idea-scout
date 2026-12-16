@@ -1,6 +1,6 @@
 # Felt Latency: A Perceptual Responsiveness Scoring Layer for Voice Agents
 
-- **Status**: EXPLORING (promoted 2026-12-16 cycle 478: evidence density — ≥2 independent threads, r/AI_Agents-style thread via aiweekly.co, Deepgram's "pauses read as hesitation" piece, and two independent dev.to posts all converging on "p99 hides felt latency")
+- **Status**: PUBLISHED (promoted 2026-12-16 cycle 478: evidence density — ≥2 independent threads, r/AI_Agents-style thread via aiweekly.co, Deepgram's "pauses read as hesitation" piece, and two independent dev.to posts all converging on "p99 hides felt latency"; published cycle 503)
 - **Date**: 2026-12-16
 - **Topic**: Voice & multimodal agents
 - **Source**: research/2026-12-16-voice-multimodal-agents.md · P1
