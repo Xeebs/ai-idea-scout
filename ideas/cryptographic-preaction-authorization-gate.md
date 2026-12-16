@@ -1,6 +1,6 @@
 # Prior Consent: A Cryptographic Pre-Action Authorization Gate for Autonomous Agents
 
-- **Status**: EXPLORING (promoted cycle 477: recurrence — 2026-12-16 AI safety digest P3 independently resurfaced the same payload-bound-approval gap)
+- **Status**: PUBLISHED (promoted cycle 477: recurrence — 2026-12-16 AI safety digest P3 independently resurfaced the same payload-bound-approval gap)
 - **Date**: 2026-12-14
 - **Topic**: Agentic AI & autonomous agents
 - **Source**: research/2026-12-14-agentic-ai-autonomous-agents.md · P3
