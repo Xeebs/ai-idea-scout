@@ -1,6 +1,6 @@
 # Clear Path: A Real-Time Voice+Vision Developer Platform for Blind and Low-Vision Assistive Agents
 
-- **Status**: EXPLORING (promoted 2026-12-16 cycle 478: evidence density — ≥2 independent threads, a May 2026 BVI accessibility-alignment position paper, a 15-provider formative study with its own VIA-Agent prototype, and multiple independent academic prototypes (NaviSense, Michigan thesis) all confirming no builder platform exists)
+- **Status**: PUBLISHED (promoted 2026-12-16 cycle 478: evidence density — ≥2 independent threads, a May 2026 BVI accessibility-alignment position paper, a 15-provider formative study with its own VIA-Agent prototype, and multiple independent academic prototypes (NaviSense, Michigan thesis) all confirming no builder platform exists; published 2026-12-16)
 - **Date**: 2026-12-16
 - **Topic**: Voice & multimodal agents
 - **Source**: research/2026-12-16-voice-multimodal-agents.md · P8
