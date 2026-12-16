@@ -1,6 +1,6 @@
 # Long Tail: A Repeated-Run Failure-Rate Benchmark and Cheap Replay Harness for Multi-Agent Systems
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED — [writeup](../published/multiagent-repeated-run-failure-rate-replay-harness.md)
 - **Date**: 2026-12-16
 - **Topic**: Multi-agent architectures
 - **Source**: research/2026-12-16-multi-agent-architectures.md · P8
