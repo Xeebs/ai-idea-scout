@@ -1,6 +1,6 @@
 # Multi-Site Proof: An Externally-Validated Deployment Protocol for Maternal-Health Voice Triage
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-15
 - **Topic**: Applied AI for underserved domains
 - **Source**: research/2026-12-15-applied-ai-for-underserved-domains.md · P4
