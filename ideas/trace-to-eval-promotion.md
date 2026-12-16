@@ -1,6 +1,6 @@
 # Promote: One-Click Trace-to-Regression-Eval Promotion
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED — [writeup](../published/trace-to-eval-promotion.md) (promoted 2026-12-16 cycle 474: recurrence — same tracing-eval adoption gap, including the identical 89%/52% stat, independently resurfaced as P6 in research/2026-12-16-llm-evaluation-observability.md; published same cycle by the publisher, synced here to avoid the known INDEX-vs-idea-file drift bug)
 - **Date**: 2026-11-14
 - **Topic**: LLM evaluation & observability
 - **Source**: research/2026-11-14-llm-evaluation-observability.md · P1
