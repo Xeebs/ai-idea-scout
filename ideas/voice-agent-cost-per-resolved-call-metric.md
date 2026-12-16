@@ -1,6 +1,6 @@
 # Resolved Cost: A Cost-Per-Successful-Call Measurement Tool for Voice Agents
 
-- **Status**: EXPLORING (promoted 2026-12-16 cycle 478: evidence density — ≥2 independent threads, smallest.ai's cost-analysis guidance, Inworld's and Vapi's own cost docs all independently recommending the same cost-per-resolved-call reframe with no tool found that computes it)
+- **Status**: PUBLISHED (promoted 2026-12-16 cycle 478: evidence density — ≥2 independent threads, smallest.ai's cost-analysis guidance, Inworld's and Vapi's own cost docs all independently recommending the same cost-per-resolved-call reframe with no tool found that computes it)
 - **Date**: 2026-12-16
 - **Topic**: Voice & multimodal agents
 - **Source**: research/2026-12-16-voice-multimodal-agents.md · P7
