@@ -1,6 +1,6 @@
 # Screen Defense: An Applicant-Side Toolkit Against AI Hiring-Screen Exclusion
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED
 - **Date**: 2026-11-13
 - **Topic**: Applied AI for underserved domains
 - **Source**: research/2026-11-13-applied-ai-underserved-domains-5th.md · P3
