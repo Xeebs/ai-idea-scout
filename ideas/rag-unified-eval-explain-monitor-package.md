@@ -1,6 +1,6 @@
 # Three-In-One: A Combined Offline-Scoring, Production-Monitoring, and Plain-Language RAG Eval Package
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-16
 - **Topic**: RAG techniques
 - **Source**: research/2026-12-16-rag-techniques.md · P3
