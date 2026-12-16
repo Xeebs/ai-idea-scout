@@ -1,6 +1,6 @@
 # Tool Call Cliff: A Shared Cross-Model Benchmark Harness for Small-LLM Tool-Calling Reliability
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-14
 - **Topic**: Small & local models
 - **Source**: research/2026-12-14-small-local-models.md · P3
