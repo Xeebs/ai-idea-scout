@@ -1,6 +1,6 @@
 # Which Layer: A Packaged, Live-Grounded A2A-vs-MCP Decision Tool
 
-- **Status**: EXPLORING (promoted cycle 470: evidence density — ≥2 independent sources (Gartner guidance, InfoWorld, Arcade.dev, comparison-site adoption data) converge on the same A2A-vs-MCP layering-confusion gap)
+- **Status**: PUBLISHED (promoted cycle 470: evidence density — ≥2 independent sources (Gartner guidance, InfoWorld, Arcade.dev, comparison-site adoption data) converge on the same A2A-vs-MCP layering-confusion gap)
 - **Date**: 2026-12-15
 - **Topic**: Multi-agent architectures
 - **Source**: research/2026-12-15-multi-agent-architectures.md · P8
