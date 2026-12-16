@@ -1,6 +1,6 @@
 # FarmSpeak Tune: A Vernacular-Term-and-Tone Fine-Tuning Recipe for Agricultural Voice Advisories
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-16
 - **Topic**: Applied AI for underserved domains
 - **Source**: research/2026-12-16-applied-ai-for-underserved-domains.md · P4
