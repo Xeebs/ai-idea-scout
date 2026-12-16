@@ -1,6 +1,6 @@
 # Tiered Degradation: A Reusable Network-Aware Fallback Architecture for Service-Delivery Agents
 
-- **Status**: PROPOSED
+- **Status**: EXPLORING
 - **Date**: 2026-12-14
 - **Topic**: Applied AI for underserved domains
 - **Source**: research/2026-12-14-applied-ai-for-underserved-domains-2nd.md · P1

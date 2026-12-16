@@ -1,0 +1,35 @@
+# Pocket Lingua: A Guided, Sub-$50 Language-Model Distillation Toolkit for Community Groups
+
+- **Status**: PROPOSED
+- **Date**: 2026-12-16
+- **Topic**: Applied AI for underserved domains
+- **Source**: research/2026-12-16-applied-ai-for-underserved-domains.md · P2
+- **Maturity verdict**: PARTIAL — Kakugo's code is public (`github.com/Peter-Devine/kakugo`, 13 stars, last push Jan 2026) with released models/datasets for 54 languages and real FLORES/SIB-200/Belebele/GlobalMMLU benchmark evaluation — a genuine implementation, not just a paper — but it's a single research-team artifact with no evidence of adoption by any community group outside the authors, and no operator-facing packaging (CLI, docs, cost calculator) that a non-ML-expert team could actually run.
+- **Format**: BOTH
+- **Data Sources**: MANUAL — the community group provides their own existing digitized text corpus in the target language (translated religious/legal/news text, community-collected recordings transcribed, existing Wikipedia/Bible-translation text), the required raw material Kakugo's distillation pipeline consumes; optionally CONNECTED — the toolkit can first query the Hugging Face Datasets Hub API (mature, public) for any existing public dataset tagged with the target ISO language code, to reduce how much the group has to supply manually before falling back to MANUAL upload.
+
+## The Gap
+arXiv 2601.14051 (Jan 2026, University of Edinburgh), "Kakugo: Distillation of Low-Resource Languages into Small Language Models," distills 54 languages into small models at under $50 total generation-plus-training cost per language, and the authors themselves frame this as a novel accessibility point: "offers an accessible method for communities to develop language-specific AI." That framing is the gap — they are naming unmet demand, not citing a tool community groups already use. The repo is a research artifact (13 stars, one team) with no documentation aimed at a non-ML-expert operator, no cost calculator, and no evidence anyone outside the authors has run it.
+
+## The Project
+A guided CLI/notebook wrapper around Kakugo's distillation pipeline, purpose-built for a language-documentation nonprofit or community linguist with no ML background to run themselves: it walks through corpus preparation (what format, how much text is enough, where to get more via the Hugging Face Datasets Hub if coverage is thin), runs the distillation with sensible preset configs, reports an estimated dollar cost before committing to a run, and packages the resulting small model in a format that runs on a cheap local device (GGUF/ONNX export) rather than requiring continued cloud spend. The novel pattern is the centerpiece: making an already-proven low-cost distillation technique *operable* by the people who actually need a model for their language, not another lab producing one more benchmark language.
+
+## Tangible Impact
+**Population**: language-documentation and minority-language-preservation organizations for the roughly 7,000 living languages worldwide (Ethnologue), of which only a tiny fraction (commonly cited estimates put it under 100) have any commercial LLM support today — the specific group this targets is the community linguists, Indigenous-language departments, and diaspora-language nonprofits who have *some* digitized text for their language but no budget or in-house ML team to turn it into a usable model.
+**Mechanism**: today, producing a language-specific small model requires either an ML research team's attention (scarce, and the 54 languages Kakugo covers were the authors' choice, not the community's) or waiting for a commercial lab to prioritize the language (which, per Ethnologue's coverage numbers, most never will). A guided, cost-estimated toolkit lets a community group spend under $50 and run the pipeline themselves on their own corpus and their own chosen language, instead of staying dependent on outside attention.
+**Measure**: (1) number of independent community groups (not the original Kakugo authors) who successfully produce and deploy a model using the toolkit within a year; (2) median actual dollar cost and wall-clock time per run, validated against the paper's <$50 claim on at least 3 languages outside the original 54; (3) FLORES/Belebele-style benchmark score of community-produced models vs. the original paper's reported numbers, to confirm the guided wrapper doesn't degrade quality.
+
+## Why Now
+Kakugo's code, data, and benchmark harness are already public and working (last pushed Jan 2026) — the hard research problem (can this be done this cheaply) is solved; what's missing is purely packaging and documentation, a 2-4 week build rather than a research project, and the authors' own framing of this as an "accessible method for communities" is an open invitation nobody has yet acted on.
+
+## Skill Angle
+Trigger: a community group has some existing text in their language and wants to know whether Kakugo-style distillation is feasible before committing time. Inputs: a description or sample of the available corpus (size, format, source) and the target language's ISO code. Output: a feasibility report — estimated dollar cost, expected benchmark-quality range based on corpus size (calibrated against the 54 languages Kakugo already measured), and a recommended next step (run the toolkit now, or first use the Hugging Face Hub query to supplement corpus size). This is the one-shot go/no-go assessment; the project is the persistent toolkit that actually runs the distillation and manages the output model files.
+
+## MVP Sketch
+Wrap Kakugo's existing training/eval scripts in a CLI with a config template, add a pre-flight cost estimator (compute + API costs based on corpus size), and validate end-to-end on 2 languages not in the original 54, sourced from a real community partner (e.g. a university Indigenous-language program). 3-4 weeks, 1-2 people, one community-partner language as the validation case.
+
+## Risks & Open Questions
+- Corpus quality varies enormously; a group with thin or noisy text may get a poor-quality model and no way to know why without ML expertise — the toolkit needs a built-in corpus-quality check, not just a cost estimate.
+- Different gap from this index's `low-resource-language-bootstrap-toolkit` (LangSeed), which generates synthetic data plus native-speaker validation for languages with *no* existing corpus; this project assumes some existing digitized text and focuses on distillation cost/operability, not data creation from zero — the two are complementary stages, not competitors.
+- Risk that Kakugo's authors or a well-funded lab packages this first, given the author framing already invites it — worth checking the repo's issue tracker for in-progress packaging work before building a parallel wrapper.
+- A model this cheaply distilled may have real quality or safety gaps (hallucination, bias) the original paper's benchmarks don't fully capture for a given community's actual use case — the toolkit should surface this as a known limitation, not an implicit guarantee.
