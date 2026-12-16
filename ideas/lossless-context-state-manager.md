@@ -1,6 +1,6 @@
 # Ledger: A Version-Controlled, Lossless Context State Manager for Long-Horizon Agents
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED — [writeup](../published/lossless-context-state-manager.md)
 - **Date**: 2026-11-11
 - **Topic**: Context engineering & memory
 - **Source**: research/2026-11-11-context-engineering-and-memory.md · P9

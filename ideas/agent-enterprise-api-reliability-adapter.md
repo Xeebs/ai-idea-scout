@@ -1,0 +1,32 @@
+# Agent Reliability Adapter: A Calling-Pattern-Aware Retry/Idempotency/Schema Shim for Agent-to-Enterprise-API Calls
+
+- **Status**: EXPLORING (promoted 2026-12-16 cycle 480: evidence density — ≥2 independent threads)
+- **Date**: 2026-12-16
+- **Topic**: Agentic AI & autonomous agents
+- **Source**: research/2026-12-16-agentic-ai-autonomous-agents.md · P8
+- **Maturity verdict**: PARTIAL — DigitalOcean's Managed Agents "Action Gateway" ships a real "Reliable Execution" feature gating replay on a per-tool safety contract, and IBM/Gravitee publish related guidance, but no portable, provider-agnostic sidecar covering retries + idempotency + schema-mismatch detection together for agent-initiated enterprise API calls was found — this is real but partial coverage, not the ≥2-maintained-implementations bar for SATURATED, and no GitHub repo under this framing exists at all.
+- **Format**: PROJECT
+- **Data Sources**: CONNECTED — wraps the existing MCP/tool-calling transport layer the agent already uses (no new data store) and reads the target enterprise API's own OpenAPI/schema spec where one is published, to detect field-level drift between what the agent expects and what the live API actually accepts today.
+
+## The Gap
+A Mirantis engineering blog states plainly that "tool calling fails at meaningful rates in production environments, partly because enterprise APIs were not designed to be called by AI agents." A Mandiant-sourced anecdote circulated via dev.to describes an accounting agent making over 15,000 high-cost API calls in under an hour, racking up roughly $50,000 in unexpected charges — a tool-calling/retry failure, not a model-reasoning one. Sources diagnose the mismatch between agent calling patterns (high volume, speculative, retried, partial-failure-tolerant) and enterprise API design assumptions, but recommendations stay at the level of generic advice (idempotency keys, rate limiting) rather than pointing to a reusable, purpose-built layer.
+
+## The Project
+A sidecar adapter that sits between an agent's tool-calling layer and a target enterprise API (ERP, CRM, accounting, ticketing systems like NetSuite, Salesforce, QuickBooks, Zendesk), distinct from a generic API gateway because it's built around how agents actually call APIs rather than how a human-driven app does. It maintains a per-tool safety contract (read-only / idempotent-with-key / genuinely unsafe), auto-generates and enforces idempotency keys for providers that support them, applies retry backoff bounded by a call-volume circuit breaker tuned to the cost-per-call of the specific endpoint, and diffs the live API's accepted schema against what the agent's tool definition expects — surfacing a structured "this field changed" diagnostic instead of letting the agent retry blindly into the same 400 error. Core components: a tool-contract registry, an idempotency-key manager, a cost-aware retry/circuit-breaker, and a schema-drift detector.
+
+## Tangible Impact
+**Population**: Engineering teams integrating autonomous agents into existing enterprise SaaS systems for finance, ops, and support automation — the same population behind the Mandiant-reported accounting-agent incident, where a single runaway retry loop against an enterprise API produced a five-figure unexpected bill in under an hour.
+**Mechanism**: Enforcing idempotency and cost-aware retry bounds at the calling layer, rather than hoping each team hand-rolls this correctly per integration, stops a speculative or retried agent call from duplicating a side effect (a double refund, a double ticket) or from compounding into a runaway-cost incident before a human notices; surfacing schema drift structurally stops an agent from retrying into the same wall dozens of times when an API's required field quietly changed.
+**Measure**: (1) duplicate/unintended side-effect rate on a test harness simulating agent retry storms, with and without the adapter; (2) peak call volume and modeled cost during a seeded runaway-retry scenario, before vs. after the circuit breaker; (3) mean time to surface a schema-drift diagnostic after an API contract changes, versus the baseline of the agent silently failing until a human investigates.
+
+## Why Now
+2026 is the first year enterprise SaaS vendors are seeing meaningful agent-initiated traffic against APIs that predate agentic calling patterns by years — DigitalOcean and IBM both shipped partial agent-gateway features this year specifically because the mismatch became visible in production, but neither offers a portable layer usable against any enterprise API rather than one locked to its own platform.
+
+## MVP Sketch
+Scope: one target API category (e.g., a payments or ticketing API with a published OpenAPI spec) and one agent framework integration (wrapping an MCP tool call). Stack: a lightweight proxy that intercepts outgoing tool calls, checks the tool-contract registry for safety classification, injects an idempotency key header where supported, and compares the live OpenAPI spec (fetched or user-supplied) against the agent's cached tool schema to flag drift. The validating experiment: replay the Mandiant-style runaway-retry scenario against a sandboxed mock of the target API with and without the adapter, measuring call volume, duplicate-effect count, and time-to-detection of an injected schema change. Buildable by 1-2 people in 3-4 weeks.
+
+## Risks & Open Questions
+- Many enterprise APIs don't expose a machine-readable schema at all, which would force a MANUAL fallback (user supplies a schema snapshot) for a meaningful slice of real targets — worth validating against several real vendor APIs before committing to the CONNECTED-only framing.
+- DigitalOcean's Action Gateway or a similar proprietary feature from a major cloud vendor could expand scope to cover this generically before this project differentiates itself — the portability/provider-agnostic angle has to stay the real selling point, not become a checkbox.
+- Idempotency-key injection only works for providers that actually honor one; for APIs with no idempotency support at all, the adapter's only real lever is the cost-aware circuit breaker, which is a weaker guarantee than true duplicate prevention.
+- Risk of overlap with existing cost-circuit-breaker and idempotency-ledger ideas already in this repo — this project's differentiator is the schema-drift detection and enterprise-API-specific safety-contract registry, not the retry/circuit-breaker mechanic alone, and that distinction needs to stay sharp in how it's built and pitched.
