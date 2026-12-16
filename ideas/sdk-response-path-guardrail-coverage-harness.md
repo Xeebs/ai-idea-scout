@@ -1,6 +1,6 @@
 # Every Door: A Transport-Layer Coverage Harness Closing SDK Response-Path Blind Spots in Guardrails and Evals
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED — [writeup](../published/sdk-response-path-guardrail-coverage-harness.md)
 - **Date**: 2026-12-15
 - **Topic**: LLM evaluation & observability
 - **Source**: research/2026-12-15-llm-evaluation-observability.md · P2
