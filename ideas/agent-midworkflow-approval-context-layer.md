@@ -1,6 +1,6 @@
 # Decision Pause: A Context-Rich Mid-Workflow Approval Layer for Agents
 
-- **Status**: EXPLORING (promoted 2026-12-16 cycle 480: evidence density — ≥2 independent threads)
+- **Status**: PUBLISHED (promoted 2026-12-16 cycle 480: evidence density — ≥2 independent threads)
 - **Date**: 2026-12-16
 - **Topic**: Agentic AI & autonomous agents
 - **Source**: research/2026-12-16-agentic-ai-autonomous-agents.md · P2
