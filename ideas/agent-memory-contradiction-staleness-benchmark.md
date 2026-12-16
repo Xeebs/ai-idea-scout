@@ -1,6 +1,6 @@
 # Fork Check: A Practitioner Benchmark for Agent-Level Memory Contradiction and Staleness Handling
 
-- **Status**: EXPLORING (promoted cycle 472: evidence density — ≥2 independent threads)
+- **Status**: PUBLISHED (promoted cycle 472: evidence density — ≥2 independent threads)
 - **Date**: 2026-12-16
 - **Topic**: Context engineering & memory
 - **Source**: research/2026-12-16-context-engineering-memory.md · P5
