@@ -1,6 +1,6 @@
 # Pick the Rail: A Decision Linter for CLI vs. Skills vs. MCP Integration Choices
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-16
 - **Topic**: Tool use & MCP ecosystem
 - **Source**: research/2026-12-16-tool-use-mcp-ecosystem.md · P7
