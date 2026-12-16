@@ -1,6 +1,6 @@
 # Built to Last: A Sustainability-by-Design Gate for AI-for-Social-Impact Projects
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-16
 - **Topic**: Applied AI for underserved domains
 - **Source**: research/2026-12-16-applied-ai-for-underserved-domains.md · P8
