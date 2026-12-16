@@ -1,6 +1,6 @@
 # Second Look: A General-Purpose Over-Refusal Diagnostic and Precision-Tuning Harness for Guardrails
 
-- **Status**: EXPLORING (promoted cycle 477: evidence density — ≥2 independent threads, FalseReject (arXiv 2505.08054), the Exaggerated Safety/XSB paper, and Unit 42's cross-platform comparison all independently name the same over-refusal precision gap)
+- **Status**: PUBLISHED (promoted cycle 477: evidence density — ≥2 independent threads, FalseReject (arXiv 2505.08054), the Exaggerated Safety/XSB paper, and Unit 42's cross-platform comparison all independently name the same over-refusal precision gap)
 - **Date**: 2026-12-16
 - **Topic**: AI safety & guardrails in production
 - **Source**: research/2026-12-16-ai-safety-guardrails-production.md · P8
