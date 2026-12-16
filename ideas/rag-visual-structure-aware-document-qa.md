@@ -1,6 +1,6 @@
 # Chart Sense: A Structure-Preserving Retrieval Layer for Chart- and Table-Dependent Document Questions
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-16
 - **Topic**: RAG techniques
 - **Source**: research/2026-12-16-rag-techniques.md · P6
