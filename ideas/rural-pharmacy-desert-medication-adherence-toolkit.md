@@ -1,6 +1,6 @@
 # RxReach: A Rural-Specific Medication-Adherence Stack with a Published Evaluation Protocol
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-15
 - **Topic**: Applied AI for underserved domains
 - **Source**: research/2026-12-15-applied-ai-for-underserved-domains.md · P6
