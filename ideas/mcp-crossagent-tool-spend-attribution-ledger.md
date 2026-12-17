@@ -1,6 +1,6 @@
 # Spend Trace: A Cross-Agent, Cross-Tool Dollar-Cost Attribution Ledger for MCP Tool Calls
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-17
 - **Topic**: Tool use & MCP ecosystem
 - **Source**: research/2026-12-17-tool-use-mcp-ecosystem.md · P3
