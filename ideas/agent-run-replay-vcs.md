@@ -1,6 +1,6 @@
 # Agent Run VCR: Deterministic Replay & Diff for Agent Behavior
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED — [writeup](../published/agent-run-vcr.md)
 - **Date**: 2026-06-10
 - **Topic**: Agentic AI & autonomous agents
 - **Source**: research/2026-06-10-agentic-ai-autonomous-agents.md · P3
