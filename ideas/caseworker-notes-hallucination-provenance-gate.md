@@ -1,6 +1,6 @@
 # Case Note Provenance Gate: A Structural Hallucination-and-Voice-Preservation Layer for AI-Assisted Casework Notes
 
-- **Status**: EXPLORING (promoted cycle 542: evidence density — 4 independent sources)
+- **Status**: PUBLISHED (promoted cycle 542: evidence density — 4 independent sources)
 - **Date**: 2026-12-17
 - **Topic**: Applied AI for underserved domains
 - **Source**: research/2026-12-17-applied-ai-for-underserved-domains.md · P4
