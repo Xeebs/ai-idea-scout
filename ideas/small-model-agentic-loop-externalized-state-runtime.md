@@ -1,6 +1,6 @@
 # Outside the Loop: An Externalized State & Loop-Detection Runtime for Small-Model Agentic Loops
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-17
 - **Topic**: Small & local models
 - **Source**: research/2026-12-17-small-local-models.md · P1
