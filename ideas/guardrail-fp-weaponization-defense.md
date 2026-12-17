@@ -1,6 +1,6 @@
 # Block Storm: Detecting When a Guardrail's False-Positive Rate Is Being Weaponized
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-17
 - **Topic**: AI safety & guardrails in production
 - **Source**: research/2026-12-17-ai-safety-guardrails-in-production.md · P5
