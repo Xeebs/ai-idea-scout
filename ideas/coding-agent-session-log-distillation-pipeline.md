@@ -1,6 +1,6 @@
 # Mirror Model: A Personal Coding-Agent Session-Log Distillation Pipeline
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-17
 - **Topic**: Small & local models
 - **Source**: research/2026-12-17-small-local-models.md · P4
