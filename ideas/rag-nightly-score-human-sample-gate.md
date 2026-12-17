@@ -1,6 +1,6 @@
 # Human Checkpoint: A Nightly-Score-Plus-Sample-Review Promotion Gate for RAG
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-17
 - **Topic**: RAG techniques
 - **Source**: research/2026-12-17-rag-techniques.md · P8
