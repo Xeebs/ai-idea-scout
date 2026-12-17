@@ -1,6 +1,6 @@
 # Shared Purse: A Run-Scoped, Pre-Call-Enforced Token Budget Shared Across a Multi-Agent Run
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-17
 - **Topic**: Agentic AI & autonomous agents
 - **Source**: research/2026-12-17-agentic-ai-autonomous-agents.md · P4
