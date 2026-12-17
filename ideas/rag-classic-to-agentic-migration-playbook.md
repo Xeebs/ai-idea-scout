@@ -1,6 +1,6 @@
 # Migration Line: A Staged Diagnostic Playbook for Moving Classic RAG to Agentic Retrieval
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED
 - **Date**: 2026-12-15
 - **Topic**: RAG techniques
 - **Source**: research/2026-12-15-rag-techniques.md · P2
