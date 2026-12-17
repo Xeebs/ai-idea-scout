@@ -1,6 +1,6 @@
 # Fill the Gaps: A Template-Constrained Drafting Assistant for Compliance Documents
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED (promoted cycle 542: recurrence — same gap surfaced again as P8 in cycle 542's digest; published 2026-12-17)
 - **Date**: 2026-12-14
 - **Topic**: Applied AI for underserved domains
 - **Source**: research/2026-12-14-applied-ai-for-underserved-domains-2nd.md · P3
