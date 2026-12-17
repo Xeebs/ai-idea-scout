@@ -1,6 +1,6 @@
 # Full Call: A Consolidated End-to-End Conversational Eval Framework for Voice Agents
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED
 - **Date**: 2026-11-12
 - **Topic**: Voice & multimodal agents
 - **Source**: research/2026-11-12-voice-multimodal-agents-ii.md · P3

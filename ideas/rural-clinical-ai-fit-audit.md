@@ -1,6 +1,6 @@
 # Rural Fit: An Adaptation Audit for Clinical AI Tools Built on Urban Assumptions
 
-- **Status**: EXPLORING (promoted cycle 542: evidence density — 2 independent institutional sources)
+- **Status**: PUBLISHED (promoted cycle 542: evidence density — 2 independent institutional sources)
 - **Date**: 2026-12-17
 - **Topic**: Applied AI for underserved domains
 - **Source**: research/2026-12-17-applied-ai-for-underserved-domains.md · P3
