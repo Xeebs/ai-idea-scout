@@ -1,6 +1,6 @@
 # Who Decided: An Accountability-Mapped Audit Ledger for Multi-Agent Decisions
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-17
 - **Topic**: Multi-agent architectures
 - **Source**: research/2026-12-17-multi-agent-architectures.md · P7
