@@ -1,6 +1,6 @@
 # Ask-First: an Evaluated When-to-Escalate Policy Engine for Agents
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED
 - **Date**: 2026-06-10
 - **Topic**: Multi-agent architectures
 - **Source**: research/2026-06-10-multi-agent-architectures.md · P9
