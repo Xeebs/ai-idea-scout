@@ -1,6 +1,6 @@
 # Ground Truth Check: A User-Outcome Correlation Layer for RAG Evaluation Dashboards
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-15
 - **Topic**: RAG techniques
 - **Source**: research/2026-12-15-rag-techniques.md · P6
