@@ -1,6 +1,6 @@
 # Local Swarm Runtime: A Reusable Orchestration Layer for Small-Model Ensembles with Cloud Escalation
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED
 - **Date**: 2026-12-14
 - **Topic**: Small & local models
 - **Source**: research/2026-12-14-small-local-models.md · P2
