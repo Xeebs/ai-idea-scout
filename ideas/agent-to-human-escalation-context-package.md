@@ -1,6 +1,6 @@
 # Full Context Handoff: A Tool-Call-and-Attempt-Aware Escalation Package for Agent-to-Human Handoffs
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-17
 - **Topic**: Agentic AI & autonomous agents
 - **Source**: research/2026-12-17-agentic-ai-autonomous-agents.md · P5
