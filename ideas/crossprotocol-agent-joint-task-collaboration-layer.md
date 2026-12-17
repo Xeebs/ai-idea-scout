@@ -1,6 +1,6 @@
 # Joint Task: A Cross-Protocol Collaboration Layer for Agent-to-Agent Task Execution
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED
 - **Date**: 2026-12-14
 - **Topic**: Agentic AI & autonomous agents
 - **Source**: research/2026-12-14-agentic-ai-autonomous-agents.md · P4
