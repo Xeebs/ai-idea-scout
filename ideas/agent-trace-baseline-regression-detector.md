@@ -1,6 +1,6 @@
 # Quiet Break: Post-Deploy Behavioral Regression Detection Without an LLM Judge
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED (promoted 2026-11-13 cycle 37: recurrence — see ideas/INDEX.md) — [writeup](../published/agent-trace-baseline-regression-detector.md)
 - **Date**: 2026-11-11
 - **Topic**: LLM evaluation & observability
 - **Source**: research/2026-11-11-llm-evaluation-observability.md · P1
