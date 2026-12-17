@@ -1,6 +1,6 @@
 # One Clinic Stack: An Integrated Offline Triage, Psychological-First-Aid, and Connectivity-Sync System for Refugee and Conflict-Zone Clinics
 
-- **Status**: EXPLORING (promoted cycle 542: evidence density — 3 independent sources)
+- **Status**: PUBLISHED (promoted cycle 542: evidence density — 3 independent sources; published cycle 552)
 - **Date**: 2026-12-17
 - **Topic**: Applied AI for underserved domains
 - **Source**: research/2026-12-17-applied-ai-for-underserved-domains.md · P5
