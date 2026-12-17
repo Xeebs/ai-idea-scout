@@ -1,6 +1,6 @@
 # Not A Replacement: A Deaf-Co-Designed AI Signing Tool Scoped to Non-Critical, Interpreter-Scarce Moments
 
-- **Status**: EXPLORING (promoted cycle 542: evidence density — 4 independent sources)
+- **Status**: PUBLISHED (promoted cycle 542: evidence density — 4 independent sources)
 - **Date**: 2026-12-17
 - **Topic**: Applied AI for underserved domains
 - **Source**: research/2026-12-17-applied-ai-for-underserved-domains.md · P6

@@ -1,0 +1,33 @@
+# Not A Replacement: A Deaf-Co-Designed AI Signing Tool Scoped to Non-Critical, Interpreter-Scarce Moments
+
+Every AI sign-language product that's made headlines in the last few years has made the same pitch: this will finally replace the interpreter. A Deaf advocate surveyed by Northeastern University this past March answered that pitch with a shrug and a condition — "cautiously optimistic... provided it is produced by or with Deaf people" — and a line that should have ended the conversation about general-purpose AI signing: it's "a tool, not a solution to replace real-life interpreters." Nobody building these systems seems to be listening. The gap isn't better translation technology. It's a product willing to be small on purpose.
+
+## The Gap
+
+The complaint pattern here spans three years and multiple independent sources, and it's remarkably consistent. A 2023 Microsoft-affiliated finding — "no viable general sign language translation systems currently exist" — is still being cited in 2026 coverage, with no shipped product having overturned it since. A CHI 2026 paper and a July-2025 Register report on Chinese state TV's AI signing avatars both document the same failure mode from different angles: these systems lose meaning in translation, and neither was built with Deaf linguists in the room during development. Northeastern's survey adds the missing piece — Deaf community members aren't rejecting the idea of AI signing tools outright, they're rejecting the premise that any such tool should be attempting *general, meaning-critical* translation at all.
+
+What nobody in that body of coverage is complaining about is a tool that never claims to handle anything high-stakes in the first place. That's the gap: every system in the record is chasing full translation and falling short of it, and nobody has shipped the deliberately narrow alternative. A human-in-the-loop research prototype (arXiv 2506.14677) got closer than most — it was genuinely co-designed with 20 Deaf users and 5 professional interpreters — and EU Horizon 2020 case studies show Deaf-led NGOs can run real co-creation processes. But both are still research artifacts, not products, and neither is explicitly scoped to supplementary, non-critical use as its defining design constraint. That's the piece that's missing, and it's worth saying plainly: if one of those EU Horizon case studies already produced exactly this narrowly-scoped, permanently-limited product, this idea risks redundancy — it's worth checking those project outputs directly before anyone builds a thing.
+
+## The Project
+
+The proposal is a signing tool that is explicitly and permanently scoped to non-critical, interpreter-scarce moments — a retail counter info kiosk, an event wayfinding point, a scheduling or queue-check interaction, a basic hours-and-availability lookup. Never a medical consultation. Never a legal proceeding. The narrowness isn't a limitation the product apologizes for; it's the actual mechanism that makes it trustworthy, because it's the one design decision every comparable system in the record has refused to make.
+
+Every supported scenario gets co-designed with Deaf community reviewers from day one, following the arXiv prototype's model of involving Deaf users and professional interpreters directly in development rather than bolting on a post-hoc review. The system carries a hard-coded scope boundary: any query that falls outside its pre-built, community-reviewed scenario set triggers an explicit "this needs a human interpreter" response and a path to request one — instead of attempting a translation it was never built to get right. The signed content isn't generated live from an uncertain translation model; it's a fixed, vetted set of responses for a fixed set of situations, which is exactly what lets the co-design process be rigorous instead of hand-wavy.
+
+## Tangible Impact
+
+**Population**: the roughly 11 million Americans who are deaf or have serious difficulty hearing (CDC), specifically in the many daily, low-stakes interactions (retail, scheduling, wayfinding, basic info lookups) where a qualified interpreter is never going to be available given the well-documented national interpreter shortage (Registry of Interpreters for the Deaf), leaving a routine need entirely unmet today rather than imperfectly met.
+**Mechanism**: Today a Deaf person facing a routine, low-stakes interaction with no interpreter available either struggles through text/lipreading improvisation or simply goes without the service — the interpreter-scarcity problem doesn't get smaller because the stakes are low. A tool honestly scoped to exactly these moments, co-designed so its signed output is linguistically trustworthy within its narrow scope, closes that specific gap without making any claim about replacing interpreters where accuracy actually matters, directly answering the "tool not replacement" framing Deaf advocates themselves are asking for.
+**Measure**: (1) rate of successful task completion within the tool's defined scope, reviewed by Deaf-community evaluators for linguistic accuracy, not just task success; (2) rate of correct scope-boundary detection — how reliably the system recognizes a query as out-of-scope and escalates rather than attempting it; (3) Deaf-user-reported trust and willingness to use again, measured against the Northeastern survey's "cautiously optimistic... if produced by or with Deaf people" bar as the explicit success criterion.
+
+## The Honest Risks
+
+A narrowly-scoped tool can still get its specific co-designed content wrong if the review panel's process isn't rigorous — narrowness reduces risk, it doesn't eliminate the need for real linguistic validation. The scope boundary itself is a tuning problem with no easy answer: too conservative and it frustrates users with constant escalation prompts; too permissive and it drifts right back toward the meaning-critical overreach this whole idea exists to avoid. That boundary needs ongoing Deaf-community input, not a one-time design decision made at launch and left alone. And compensation and governance for the Deaf co-designers and interpreter consultants has to be built into the budget from the MVP stage — "built with the community" is a claim that goes unverified constantly in existing coverage, and this project doesn't get to be the exception by default.
+
+## Try It
+
+There's no companion Claude Code skill for this one — it's scoped as a build-it project (co-design process, kiosk hardware/software, scenario content), not a prompt-driven task someone can run inside an AI chat tool.
+
+---
+
+Surfaced from `research/2026-12-17-applied-ai-for-underserved-domains.md`, pattern `P6`.
