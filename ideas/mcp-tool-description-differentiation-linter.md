@@ -1,6 +1,6 @@
 # Tool Twins: A Server-Wide Differentiation Linter for Ambiguous MCP Tool Descriptions
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED (promoted cycle 547 — evidence density; published cycle 562)
 - **Date**: 2026-12-17
 - **Topic**: Tool use & MCP ecosystem
 - **Source**: research/2026-12-17-tool-use-mcp-ecosystem.md · P2
