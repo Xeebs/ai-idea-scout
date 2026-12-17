@@ -1,6 +1,6 @@
 # Pattern Picker: A Framework-Agnostic Decision Tool for Choosing a Multi-Agent Orchestration Pattern
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED
 - **Date**: 2026-11-13
 - **Topic**: Multi-agent architectures
 - **Source**: research/2026-11-13-multi-agent-architectures.md · P1
