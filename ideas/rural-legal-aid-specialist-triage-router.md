@@ -1,0 +1,35 @@
+# Bridge Line: A Specialist-Sharing Intake Triage Router for Rural Legal Aid Offices
+
+- **Status**: PROPOSED
+- **Date**: 2026-12-17
+- **Topic**: Applied AI for underserved domains
+- **Source**: research/2026-12-17-applied-ai-for-underserved-domains.md · P2
+- **Maturity verdict**: PARTIAL — Stanford's Access to Justice lab names "hub-and-spoke" specialist-sharing as a described concept, citing one small, unscaled instance (a rural Nebraska paralegal entering cases into a system "co-developed with the SSDI expert network," with no confirmed multi-state rollout or evaluation). Every deployed product found — LANC's 24/7 chatbot, LawDroid's Claude plugin, Louisiana's referral-matching project, Pine Tree/MA Legal Aid's intake classifiers — routes a client to a single org's own existing resources, not to a scarce specialist shared across many offices.
+- **Format**: BOTH
+- **Data Sources**: CONNECTED — LegalServer, the case-management platform used by the large majority of Legal Services Corporation (LSC)-funded programs (mature REST API, already integrated into most grantees' daily workflow), to pull case intake fields and push triage status/queue assignment back into the record; a MANUAL fallback (a structured case-summary paste) covers the minority of programs not on LegalServer.
+
+## The Gap
+Stanford's Justice Innovation Lab describes a rural Minnesota office with just two attorneys and one paralegal as the motivating case for a "centralized expert hub-and-spoke" model, where a handful of specialist attorneys (SSDI/VA disability appeals, etc.) could serve many geographically dispersed offices instead of each trying to maintain its own deep expertise in a narrow, high-stakes area of law. DOJ's own Access to Justice data shows non-metro areas have roughly 1.6 legal aid lawyers per 100,000 residents versus 3.5 in metro areas, and LSC's Justice Gap Report counts nearly 10 million rural residents below the income line for LSC-eligible aid. Every shipped tool found is a single-office chatbot or referral matcher — none shares one specialist's expertise across offices the way Stanford's own writeup says is still missing.
+
+## The Project
+A triage-and-queue layer sitting on top of the case-management systems rural legal aid offices already use. A generalist intake worker at any participating office enters or syncs a case (SSDI denial, VA disability claim, etc.); an AI step classifies the case type, extracts the specific appeal issues and deadline-relevant facts against a specialist's own documented decision criteria for that case type, and drafts a one-page case brief instead of a raw file dump. The case then lands in a shared queue a small pool of specialist attorneys — serving many offices, not one — can triage by urgency and deadline, with SLA tracking so no office's case silently waits longer than another's. The AI triage/brief-drafting step is the separable skill; the shared queue, specialist-availability tracking, and cross-office SLA dashboard are the persistent project infrastructure.
+
+## Tangible Impact
+**Population**: Rural legal aid offices funded by LSC's 130 grantee programs serving the ~10 million rural residents LSC's own Justice Gap Report counts as income-eligible, concentrated in counties where DOJ data shows roughly half the legal-aid-lawyer density of metro areas — offices structurally too small to retain in-house SSDI/VA/benefits-appeal specialists, per Stanford's own named rural Minnesota and Nebraska cases.
+**Mechanism**: Today a rural office without an in-house specialist either refers a case out (often to nobody, given how few specialists exist per capita) or has a generalist attempt a high-stakes appeal outside their expertise. A shared triage-and-brief layer lets the same small specialist pool credibly cover many offices by cutting their per-case review time (a one-page AI-drafted brief instead of a raw file) and giving every office visibility into queue position and expected response time instead of an informal, ad hoc phone-a-friend referral.
+**Measure**: (1) median time from rural intake to first specialist review, compared against the status quo of informal referral or no referral; (2) specialist attorney caseload coverage — how many additional rural offices one specialist can credibly serve per week; (3) case outcome rate (appeal win/denial) for triaged cases versus the office's prior unassisted baseline, where available.
+
+## Why Now
+LegalServer's API maturity and near-universal adoption across LSC grantees means the connective tissue this needs already exists — the missing piece is the triage/brief-drafting layer and the cross-office queue, not a new case-management system. Stanford's own 2026 writeup naming this exact gap, paired with LANC's and others' proof that single-office AI intake tools work technically, de-risks the build: the hard problem is the cross-office sharing layer, not whether AI-assisted intake works at all.
+
+## Skill Angle
+Trigger: an intake worker at a rural legal aid office has a case outside their in-house expertise (e.g., an SSDI or VA disability appeal) and needs it specialist-ready before it reaches a shared queue. Inputs: the client's case facts, the denial letter or prior decision text, and the case type. Procedure: classify the case type, extract the specific appealable issues and deadlines against documented criteria for that issue type, and flag anything the specialist will need that's currently missing. Output: a one-page structured case brief (issue, deadline, missing documentation, recommended priority) — this is the standalone, repeatable judgment task; the shared queue and specialist routing are the separate project infrastructure this skill feeds into.
+
+## MVP Sketch
+Partner with one state's LSC grantee network that already runs on LegalServer; build the case-brief-drafting skill for one case type (SSDI appeals, given Stanford's own cited example) and a minimal shared queue (even a shared spreadsheet-backed dashboard) visible to 2-3 specialist attorneys across 3-5 rural offices; measure time-to-specialist-review before and after over one quarter. 3-4 weeks for the skill plus a pilot quarter for the queue, 2 people plus a specialist attorney advisor.
+
+## Risks & Open Questions
+- Specialist attorneys may not trust an AI-drafted brief enough to skip reading the raw file, eroding the time-savings the whole model depends on — needs real specialist buy-in testing, not just a demo.
+- Cross-office data sharing of client case details raises confidentiality/conflict-of-interest questions LegalServer's existing permission model may not cleanly solve for a shared specialist pool.
+- Funding/governance: who pays for or staffs the shared specialist pool is an organizational question this tool doesn't solve by itself — it only makes an already-funded pool more efficient.
+- Strongest reason this might already be solved: if LSC's own Rural Justice Task Force (active in 2026) builds exactly this as an internal initiative, this risks redundancy — worth checking the task force's public output before committing to a build.
