@@ -1,6 +1,6 @@
 # Plain Log: An Independently Benchmarked SQL-Search Memory Library for Agents
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-17
 - **Topic**: Context engineering & memory
 - **Source**: research/2026-12-17-context-engineering-memory.md · P1
