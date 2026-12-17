@@ -1,6 +1,6 @@
 # Local Mind: A Fully Local Voice Interface Fused With Self-Hosted Persistent Agent Memory
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-17
 - **Topic**: Voice & multimodal agents
 - **Source**: research/2026-12-17-voice-multimodal-agents.md · P7
