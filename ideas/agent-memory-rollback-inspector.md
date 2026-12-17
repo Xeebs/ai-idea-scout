@@ -1,6 +1,6 @@
 # Time Machine: An Inspectable, Diffable, Rollback-Capable Store for Production Agent Memory
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED — [writeup](../published/agent-memory-rollback-inspector.md)
 - **Date**: 2026-12-17
 - **Topic**: Agentic AI & autonomous agents
 - **Source**: research/2026-12-17-agentic-ai-autonomous-agents.md · P1
