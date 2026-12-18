@@ -1,6 +1,6 @@
 # Perm Filter: A Retrieval-Time ACL Enforcement Proxy for RAG
 
-- **Status**: EXPLORING (promoted 2026-11-12: ≥2 independent sources corroborating the unenforced-ACL-at-retrieval-time gap — tianpan.co, a named enterprise-RAG compliance guide, OWASP guidance)
+- **Status**: PUBLISHED — [writeup](../published/rag-acl-enforcement-proxy.md) (promoted 2026-11-12: ≥2 independent sources corroborating the unenforced-ACL-at-retrieval-time gap — tianpan.co, a named enterprise-RAG compliance guide, OWASP guidance)
 - **Date**: 2026-11-12
 - **Topic**: RAG techniques
 - **Source**: research/2026-11-12-rag-techniques-iii.md · P1
