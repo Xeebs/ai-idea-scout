@@ -1,6 +1,6 @@
 # Bridge Standard: A Reusable Enterprise-IdP-to-MCP OAuth Compatibility Layer
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-18
 - **Topic**: Tool use & MCP ecosystem
 - **Source**: research/2026-12-18-tool-use-mcp-ecosystem.md · P5
