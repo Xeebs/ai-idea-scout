@@ -1,6 +1,6 @@
 # Know Your Payer: An Identity, Authorization, and Reputation Layer for Agent-to-Agent Micropayments
 
-- **Status**: EXPLORING (promoted cycle 605: evidence density, 2 independent sources)
+- **Status**: PUBLISHED (promoted cycle 605: evidence density, 2 independent sources)
 - **Date**: 2026-12-18
 - **Topic**: Agentic AI & autonomous agents
 - **Source**: research/2026-12-18-agentic-ai-autonomous-agents.md · P7
