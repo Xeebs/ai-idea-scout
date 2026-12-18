@@ -1,6 +1,6 @@
 # ClaimTrace: Reviving Claim-Level Evidence Attribution for RAG
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED (promoted 2026-11-13 cycle 55: recurrence — same evidence-is-there-model-still-wrong gap resurfaced independently as P3 in the 2026-11-13 context-engineering-and-memory digest, now corroborated by 3 fresh arXiv papers; published 2026-11-13, see published/rag-claim-level-evidence-auditor.md — corrected cycle 618, `infra_index_vs_idea_file_status_drift`, idea file's own Status: line had lagged at PROPOSED while INDEX.md and the actual published/ writeup were already correct)
 - **Date**: 2026-11-11
 - **Topic**: RAG techniques
 - **Source**: research/2026-11-11-rag-techniques.md · P3

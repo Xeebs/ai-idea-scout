@@ -1,6 +1,6 @@
 # Compliance Check: An Independent Conformance Auditor for "OTel-Compliant" GenAI Tracing SDKs
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED (promoted cycle 611: evidence density, single HN thread at 144 points ≥ 50-point bar; published 2026-12-18 cycle 618, see published/otel-genai-conformance-auditor.md — corrected cycle 618, `infra_index_vs_idea_file_status_drift`, idea file's own Status: line had lagged at EXPLORING after the publisher's commit flipped INDEX.md only)
 - **Date**: 2026-12-18
 - **Topic**: LLM evaluation & observability
 - **Source**: research/2026-12-18-llm-evaluation-observability.md · P7
