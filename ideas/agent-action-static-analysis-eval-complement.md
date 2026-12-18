@@ -1,0 +1,37 @@
+# Beyond the Answer: A Packaged Action-Level Guardrail Pairing With Output Evals
+
+- **Status**: PROPOSED
+- **Date**: 2026-12-18
+- **Topic**: LLM evaluation & observability
+- **Source**: research/2026-12-18-llm-evaluation-observability.md · P6
+- **Maturity verdict**: PARTIAL — `gh search repos` for "agent guardrails runtime" returned only tiny/unmaintained hits (`B4S1C-Coder/AGRE`, a minimal gateway prototype; `sneaXOR/does-the-guard-see-the-action`, an explicit bug-reproduction repo). Real research/industry attention exists but doesn't close the gap: the June 2026 CSA/Adversa AI "GuardFall" disclosure shows shell-injection bypasses defeat command-safety filters in 10 of 11 popular open-source coding agents; the AgentTrust paper notes static rule-based guardrails can't reason about action sequences (the runaway-loop case); Snyk describes a hook-based pre-execution interception architecture as the emerging pattern, not a scored combo product. No product pairs output evals with an action-level static-analysis layer as a packaged offering, and the guardrails that do exist are documented as broadly bypassable.
+- **Format**: BOTH — the always-running interception layer sitting in the agent's tool-execution path is infrastructure; a one-shot "audit this batch of past runs for unsafe actions an eval wouldn't have caught" review is a separable task.
+- **Data Sources**: CONNECTED — intercepts the agent's own tool-call/action stream via the orchestration framework's own pre/post-tool-call hooks (LangGraph, OpenAI Agents SDK, and Claude Agent SDK all maturely support this today), rather than operating on logs pasted after the fact. No single universal cross-framework connector exists, so this starts with adapters for 1–2 popular frameworks.
+
+## The Gap
+A commenter reaction to an agent-observability blog post states the gap directly: "an eval will tell you the model gave a bad answer but won't catch issues like unsafe shell execution or runaway loops," pointing to static analysis as the needed complement. This is a real, structural blind spot — an output-quality eval (LLM-judge or rubric-based) can only ever see the final text, not the action trail that produced it — and the June 2026 GuardFall disclosure demonstrates it's not hypothetical: shell-injection payloads defeated the command-safety filters in 10 of 11 tested open-source coding agents, meaning even the guardrails that do exist on the action side are broadly bypassable. No shipped product pairs an output eval with an action-level check as a documented, two-signal combo.
+
+## The Project
+A runtime layer sitting alongside an existing output eval, not replacing it. It intercepts the agent's tool-call stream and applies three checks a text-only eval structurally cannot: equivalence-aware denylist matching (catching a dangerous command disguised via encoding, aliasing, or indirection — the exact class GuardFall exploited against naive filters), a repetition/loop detector flagging an agent retrying the same failing call past a declared threshold, and a structured per-run action log. Every run produces two independent verdicts instead of one blended score: "this answer passed/failed the output eval" and "this action trail was safe/unsafe" — so a run with a fine-sounding final answer but an unsafe or looping action trail is caught, not laundered into a passing eval score.
+
+Components: a tool-call interception hook per supported agent framework; an equivalence-aware denylist matcher (not literal string match, which GuardFall shows is trivially bypassed); a repetition/loop detector over the action sequence; a structured action log correlated to the same run's output-eval verdict so both signals are reviewable together.
+
+## Tangible Impact
+**Population**: Teams running autonomous coding/ops agents in production or CI that already run output-quality evals but have no corresponding action-level check — the exact population exposed by the GuardFall disclosure's finding that 10 of 11 popular open-source coding agents' existing command-safety filters are bypassable.
+**Mechanism**: Today a team sees a green eval score and has no independent signal that the action trail behind it was actually safe — the only mitigations that exist are the same command-safety filters GuardFall just showed are broadly defeatable. Pairing output evals with an equivalence-aware action check means an unsafe or looping action trail is flagged even when the final answer eval would have passed it clean, closing the exact blind spot the commenter evidence names.
+**Measure**: (1) catch rate against the GuardFall bypass corpus (the 10/11 known-bypassing payloads), targeting materially above what the filters GuardFall tested achieved; (2) count of production incidents where the output eval passed but a real unsafe or looping action occurred, tracked before/after adoption; (3) false-positive rate on benign-but-unusual action sequences (legitimate retries, intentional shell use), since an over-eager action gate that blocks normal work won't get adopted.
+
+## Why Now
+Agent orchestration frameworks (LangGraph, OpenAI Agents SDK, Claude Agent SDK) now maturely expose pre/post-tool-call hooks as a first-class extension point, and GuardFall's June 2026 disclosure gives a concrete, named bypass corpus to benchmark against — the building blocks (hook points, a real test corpus) exist; what's missing is someone packaging the equivalence-aware check and loop detector as the documented complement to an output eval rather than another standalone, bypassable filter.
+
+## Skill Angle
+Trigger: a team wants to know, before wiring the full runtime layer, whether their eval suite already has this blind spot — i.e., whether any past "passing" runs actually had an unsafe or looping action trail. Inputs: a batch of past run logs (tool calls made, in order) plus their output-eval verdicts. Output: a report flagging which passing runs had an action trail that would have failed the action-level check, with the specific unsafe/looping pattern cited, functioning as the retrospective audit that motivates adopting the always-on runtime layer.
+
+## MVP Sketch
+3 weeks, 1–2 people: build one framework adapter (starting with LangGraph's tool-node hooks); implement the equivalence-aware denylist matcher against the GuardFall bypass corpus specifically, plus a simple repeated-call-signature loop detector. Experiment: replay a pilot team's own historical agent runs through the layer and measure how many previously-"passing" (by output eval alone) runs get flagged as action-unsafe, with a human spot-checking for false positives.
+
+## Risks & Open Questions
+- GuardFall itself shows that naive filters are bypassable — if the equivalence-aware matcher isn't meaningfully more robust than what it's replacing, this is just another guardrail that will eventually get defeated the same way.
+- The AgentTrust paper's critique (static rule-based guardrails can't reason about action sequences) applies directly to the loop-detector half of this design — a purely signature-based detector may miss a cleverly-varied repetition pattern.
+- Framework-specific hook adapters mean coverage is piecemeal at first; a team on an unsupported framework gets nothing until an adapter is built for it.
+- Evidence here is one commenter observation plus a real disclosure and two adjacent research/industry sources — real signal, but thinner than a trending, highly-upvoted thread; worth watching for a second independent occurrence.
