@@ -1,6 +1,6 @@
 # Prove the Step: A Closed-Loop, Per-Step Verified Action Trail for Computer-Use Agents
 
-- **Status**: EXPLORING (promoted cycle 605: evidence density, 2 independent sources)
+- **Status**: PUBLISHED (promoted cycle 605: evidence density, 2 independent sources; published 2026-12-18)
 - **Date**: 2026-12-18
 - **Topic**: Agentic AI & autonomous agents
 - **Source**: research/2026-12-18-agentic-ai-autonomous-agents.md · P5
