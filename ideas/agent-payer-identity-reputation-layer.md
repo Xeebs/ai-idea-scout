@@ -1,0 +1,37 @@
+# Know Your Payer: An Identity, Authorization, and Reputation Layer for Agent-to-Agent Micropayments
+
+- **Status**: EXPLORING (promoted cycle 605: evidence density, 2 independent sources)
+- **Date**: 2026-12-18
+- **Topic**: Agentic AI & autonomous agents
+- **Source**: research/2026-12-18-agentic-ai-autonomous-agents.md · P7
+- **Maturity verdict**: PARTIAL — ERC-8004 (Identity Registry + Reputation Registry smart contracts) is reportedly deployed on ~30 blockchain networks as of May 2026, and Google's AP2 protocol addresses authorization via a "mandate chain" — real, standards-track building blocks from credible backers — but no source claims these have been assembled into a production-usable identity+authorization+reputation stack on top of base x402, which still only "verifies payment, not the payer." The only GitHub-native attempts found (nirholas/x402-reputation, berkingurcan/algoria) are single-dev, low-star, unmaintained-at-scale projects.
+- **Format**: BOTH
+- **Data Sources**: CONNECTED — reads and writes against the x402-class payment protocol's own transaction metadata at settlement time, and queries an identity/reputation registry — ERC-8004's deployed Identity Registry and Reputation Registry contracts, or Google's AP2 mandate-chain data — to attach a payer identity assertion and a reputation score before a receiving agent authorizes the spend. These registries already exist and are deployed today (if still early-stage); this project is the integration and decision layer sitting on top of them, not a new registry built from scratch.
+
+## The Gap
+Multiple dev.to posts on x402 (e.g. "x402 as agent payment infrastructure: where the standard lands and what's still missing") state plainly "x402 verifies payment, not the payer," listing missing identity, authorization, and reputation layers as an explicit gap even as the base protocol reaches real adoption (reported ~69,000 active agents by late April 2026, moving to Linux Foundation governance). An arXiv paper (2605.11781) reportedly argues current x402 implementations "systematically violate" the protocol's own security invariants — meaning the payment rail itself is maturing faster than the trust layer on top of it.
+
+## The Project
+A decision layer a receiving agent (or the marketplace mediating a transaction) calls before accepting an x402-class payment: it resolves the paying agent's identity via a registry (ERC-8004's Identity Registry, or an AP2 mandate chain), checks whether that identity is actually authorized to spend at the claimed amount and on behalf of the claimed principal, and pulls a reputation score reflecting that payer's transaction history (chargebacks, disputes, confirmed-vs-reversed payments) before the receiving agent proceeds. This converts "a payment arrived" into "a payment arrived from an identity I can resolve, that's authorized to make it, with a track record I can weigh" — closing the specific gap the dev.to sources and arXiv paper both name as unaddressed by the base protocol.
+
+Components: an identity-resolution client against ERC-8004/AP2-style registries; an authorization check against the claimed principal's mandate or spend-scope; a reputation query and scoring aggregator (combining on-chain dispute/chargeback history where available with the receiving marketplace's own prior interactions with that payer); a configurable policy gate (e.g., "require reputation above X for payments over $Y") a marketplace operator sets once.
+
+## Tangible Impact
+**Population**: operators of agent-to-agent marketplaces and service-providing agents that accept x402-class micropayments from other agents — the same builder population this cycle's evidence names as the ~69,000-active-agent x402 adoption base, who today either accept any arriving payment with no payer vetting or build their own unaudited, single-dev-shaped check (the only GitHub-native attempts found are low-star and unmaintained).
+**Mechanism**: today a receiving agent has no standard way to tell a well-established, properly-authorized payer apart from an unauthorized or previously-disputing one before accepting a transaction; a resolvable identity plus a reputation signal gives the receiving side an actual basis for a risk-weighted accept/reject/escalate decision instead of accepting every arriving payment on faith.
+**Measure**: dispute/chargeback rate on transactions passing through the layer vs. a baseline of unvetted acceptance; percentage of arriving payments where the payer's identity resolves successfully against a registry (a direct measure of how much of the real x402 traffic this can actually cover today); time for a marketplace operator to configure and enforce a reputation-based acceptance policy (target: a config change, not custom code).
+
+## Why Now
+x402's move to Linux Foundation governance and its reported ~69,000-agent adoption figure both landed within the last several months, and ERC-8004's ~30-network deployment is from May 2026 — meaning the identity/reputation registries this project depends on only became real, queryable infrastructure recently enough to build a usable decision layer on top of, where a year earlier there was no registry to resolve against at all.
+
+## Skill Angle
+A companion "integration review" skill: given a description of a planned agent-to-agent payment integration (which protocol, what's at stake per transaction, who the likely counterparties are), it drafts the specific identity/authorization/reputation checks worth wiring in, flags which registries are mature enough to rely on today versus still early, and recommends a starting risk-tolerance policy — a one-shot design review distinct from the project's always-on decision layer, useful the moment a team is scoping the integration rather than after it's built.
+
+## MVP Sketch
+3–4 weeks, 1–2 people: build the ERC-8004 identity-resolution client and a basic reputation query against its Reputation Registry, wired into a mock receiving-agent flow that accepts or rejects a simulated incoming x402 payment based on a configurable policy. Validating experiment: run 50 simulated incoming payments (a mix of resolvable-high-reputation, resolvable-low-reputation, and unresolvable identities) and measure whether the policy gate correctly accepts, flags, or rejects each according to its configured rule.
+
+## Risks & Open Questions
+- Distinct from this repo's existing `agent-labor-proof-of-work-attestation.md` ("ReceiptChain"), which verifies the *payee* actually performed claimed labor before a payer releases funds — the opposite direction of trust from this idea, which vets the *payer's* identity, authorization, and standing before a payee accepts a payment.
+- Also distinct from this repo's existing `agent-micropayment-settlement-router.md` ("RailBridge"), which routes settlement across rails (Stellar/Nano), and `mcp-billing-abstraction-layer.md` ("Meter Bridge"), which abstracts billing-rail differences — neither addresses payer identity, authorization, or reputation at all.
+- ERC-8004 and AP2 are both still early-stage; registry coverage of any given real-world payer may be sparse today, meaning the "unresolvable identity" fallback path needs its own sane default policy, not an assumption every payer will resolve.
+- A reputation score built partly from on-chain history is gameable by an attacker building up a clean history before a large fraud attempt — the scoring model needs to weight recency/volume, not just cumulative clean transactions, to resist this.
