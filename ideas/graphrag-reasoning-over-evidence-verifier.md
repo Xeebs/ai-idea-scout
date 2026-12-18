@@ -1,0 +1,42 @@
+# Hop Check: A Reasoning-Over-Evidence Verifier for GraphRAG Multi-Hop Answers
+
+- **Status**: PROPOSED
+- **Date**: 2026-12-18
+- **Topic**: RAG techniques
+- **Source**: research/2026-12-18-rag-techniques.md · P7
+- **Maturity verdict**: PARTIAL — WebSearch found several 2026 research prototypes targeting this exact distinction (reasoning-over-evidence vs. retrieval quality): GraphSearch (arXiv 2509.22009, iterative reflection to fill evidence gaps), StepChain GraphRAG (arXiv 2510.02827), and a domain-specific production system for Swiss commercial-registry data with a human-in-the-loop audit dashboard (arXiv 2605.18770). GitHub search for "graphrag reasoning over evidence" surfaced only the generic `microsoft/graphrag` (retrieval-focused, not evidence-reasoning-focused) and unrelated graph-DB projects — no general-purpose shipped tool. An ICLR 2026 benchmark (2506.05690) even questions whether graph structure helps at all. Real gap with academic-only, narrow prior art.
+- **Format**: BOTH
+- **Data Sources**: MANUAL for the MVP and skill — the user pastes a multi-hop trace (the query, each hop's retrieved entities/relations/supporting text, and the final generated answer) as structured text/JSON; no framework exposes a standard retrieval-trace export API today (confirmed by this index's own prior GraphRAG idea, Graph Diet, hitting the same absence), so no mature connector exists to read this automatically yet. CONNECTED upgrade path: once wired directly into a specific running GraphRAG instance's own internal retrieval log (e.g., `microsoft/graphrag`'s community-report/entity-path output or LightRAG's retrieval trace), the project version can pull traces live — but this requires custom, framework-specific integration work built as part of the project, not a plug into an existing mature API.
+
+## The Gap
+
+A March 2026 arXiv paper (2603.14045, KET-RAG, tested on HotpotQA/MuSiQue/2WikiMultiHopQA) found the correct supporting evidence is retrieved 77–91% of the time in multi-hop GraphRAG QA, but final-answer accuracy lands far lower (35–78%) — and attributes 73–84% of the errors to the LLM reasoning incorrectly over evidence that was already correctly retrieved, not to retrieval failure. A June 2026 arXiv paper (2606.06003) separately notes that agentic iterative-retrieval approaches hit fundamental limits on queries needing global graph computation — exhaustive enumeration, weighted multi-hop aggregation — that more retrieval can't fix. Both papers diagnose the problem precisely but stop at diagnosis: neither ships a tool that targets the reasoning-over-correctly-retrieved-evidence failure as distinct from a retrieval-quality fix, which is exactly where most GraphRAG tooling investment still goes (per this digest's own chunking/retrieval-benchmark evidence).
+
+## The Project
+
+A verification layer that sits between a GraphRAG retrieval step and its final synthesized answer. Given the retrieved multi-hop evidence (the entities, relations, and supporting text at each hop) and the generated answer, it runs two checks: a per-hop grounding check — does the answer's implicit claim at each hop actually match that hop's retrieved evidence, not just "was some evidence retrieved somewhere" — and a deterministic aggregation check that re-computes any counting/comparison/totaling claim directly from the raw retrieved values and diffs it against what the answer states, since KET-RAG's second finding is specifically that models mis-combine correctly-retrieved multi-hop facts. The output is a verified/flagged verdict naming the exact hop where reasoning broke down, so engineering effort routes to a targeted re-prompt or re-verify at that hop instead of a team mis-diagnosing a reasoning bug as a retrieval bug and investing in bigger graphs or deeper traversal that won't move the number.
+
+## Tangible Impact
+
+**Population**: Engineering teams building GraphRAG-based multi-hop QA systems for knowledge-graph-heavy domains — enterprise search over organizational/compliance relationships, research-knowledge-graph tools, and corporate/commercial-registry lookup systems like the Swiss production system cited in the gap-analyst's own search — a population that has grown alongside GraphRAG's 2025–2026 adoption curve across multiple maintained frameworks (`microsoft/graphrag`, `HKUDS/LightRAG`, FalkorDB's dedicated production SDK, all cited elsewhere in this index as real, maintained implementations with meaningful star counts and enterprise usage).
+**Mechanism**: Without a reasoning-over-evidence check, a team that sees a wrong final answer defaults to the instinct this digest's own P6 evidence documents — re-benchmark chunking, add more hops, build a bigger graph — even when, per KET-RAG's own measurement, 73–84% of their errors are reasoning failures over evidence that was already correctly retrieved. Naming the exact broken hop redirects engineering investment to the step that's actually failing (a targeted re-verify or re-prompt at that hop) instead of a retrieval-side fix that KET-RAG's data says won't move the number.
+**Measure**: percentage of flagged failures correctly attributed to reasoning-vs-retrieval against a held-out labeled set built in the same style as KET-RAG's HotpotQA/MuSiQue/2WikiMultiHopQA benchmarks; final-answer accuracy improvement when a flagged reasoning break triggers a targeted re-verify at just that hop versus a full re-retrieval; reduction in reported "we improved retrieval but accuracy didn't move" outcomes, the specific failure mode the underlying papers predict is common.
+
+## Why Now
+
+GraphRAG adoption accelerated through 2025–2026 to the point multiple maintained frameworks and a dedicated production SDK (FalkorDB) now exist, and 2026 specifically produced the diagnostic papers (KET-RAG's precise retrieval-vs-reasoning error attribution, the global-graph-computation-limits paper) that make it possible to build a targeted verifier against a quantified failure split, rather than guessing which half of a GraphRAG pipeline to fix first.
+
+## Skill Angle
+
+A "GraphRAG Hop Audit" skill: given a pasted multi-hop trace (the query, each hop's retrieved entities/relations/supporting text, and the final answer), it returns a per-hop verified/unsupported verdict plus a check on any aggregation step (does the stated count/comparison match the raw retrieved values), with a one-line recommendation naming the specific hop to re-verify — a one-shot diagnostic companion for a single incident, without the continuously-running infrastructure the full project's live verifier needs.
+
+## MVP Sketch
+
+2–4 weeks, 1–2 people: implement the per-hop grounding check as a scoped LLM-judge call (does the answer's claim at this hop match this hop's retrieved evidence, nothing else in context) plus a deterministic aggregation checker that re-derives counts/comparisons from the raw retrieved values and diffs them against the answer's stated result. Validate against HotpotQA/MuSiQue-style labeled multi-hop traces with deliberately injected reasoning-only failures (correct retrieval, wrong combination) to confirm the tool attributes those specifically as reasoning failures, not retrieval failures, and doesn't false-flag correctly-reasoned answers.
+
+## Risks & Open Questions
+
+- Per-hop LLM-judge checks inherit judge error, the same caveat this index's Stage Score idea flags for agentic-RAG trajectory scoring — needs its own accuracy ceiling validated against human-labeled hops before teams trust it unsupervised.
+- The aggregation checker depends on parsing "raw retrieved values" out of entity/relation text, which varies by framework (`microsoft/graphrag` and LightRAG use different output shapes) — the MVP should scope to one framework first rather than claiming cross-framework support immediately.
+- A GraphRAG framework maintainer could ship this as a native feature given how fast the ecosystem is moving (the same risk this index's Graph Diet idea already flags against the same two frameworks) — worth monitoring before committing past the MVP.
+- The ICLR 2026 benchmark cited in the digest (2506.05690) questions whether graph structure helps at all for some query types; if that holds broadly for a given deployment, the right fix may be bypassing the graph for those queries rather than verifying reasoning over it — this project should test that possibility rather than assume the graph is always the right architecture.
