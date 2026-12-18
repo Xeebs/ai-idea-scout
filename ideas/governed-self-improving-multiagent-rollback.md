@@ -1,6 +1,6 @@
 # Guarded Evolution: A Champion-Challenger Policy-Adaptation Layer for Multi-Agent Workflows
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-12
 - **Topic**: Agentic AI & autonomous agents
 - **Source**: research/2026-12-12-agentic-ai-autonomous-agents.md · P5
