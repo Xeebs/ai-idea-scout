@@ -1,6 +1,6 @@
 # Scope Trace: Authorization & Failure Propagation Across Agent Delegation Chains
 
-- **Status**: EXPLORING (promoted 2026-11-12: ≥3 independent threads — MasDrift benchmark/arXiv 2608.07556, arXiv 2606.09692 observability-gateway paper, opencode-session-observability #4, luminous-platform #288)
+- **Status**: PUBLISHED (promoted 2026-11-12: ≥3 independent threads — MasDrift benchmark/arXiv 2608.07556, arXiv 2606.09692 observability-gateway paper, opencode-session-observability #4, luminous-platform #288; later published — see published/agent-delegation-chain-scope-tracer.md. Corrected cycle 586: file's own Status: line had drifted behind INDEX.md/published/, matches infra_index_vs_idea_file_status_drift pattern)
 - **Date**: 2026-11-12
 - **Topic**: Multi-agent architectures
 - **Source**: research/2026-11-12-multi-agent-architectures-ii.md · P5
