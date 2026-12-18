@@ -1,6 +1,6 @@
 # Still Standing: A Continuously-Refreshed, Quantization-Tiered Benchmark for Small Local Models on Consumer Hardware
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED (promoted cycle 601 on recurrence — same stale-benchmark gap re-surfaced independently in the 2026-12-18 digest, pattern P4)
 - **Date**: 2026-12-12
 - **Topic**: Small & local models
 - **Source**: research/2026-12-12-small-local-models.md · P5
