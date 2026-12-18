@@ -1,6 +1,6 @@
 # Consent Chain: A Reusable Data-Sovereignty Pipeline for Community-Owned Language Model Training
 
-- **Status**: PROPOSED
+- **Status**: EXPLORING
 - **Date**: 2026-12-14
 - **Topic**: Applied AI for underserved domains
 - **Source**: research/2026-12-14-applied-ai-for-underserved-domains-2nd.md · P5

@@ -1,6 +1,6 @@
 # CaseLight: A Free, Citation-Grounded Legal Research Assistant for Self-Represented Litigants and Legal Aid Clinics
 
-- **Status**: PROPOSED
+- **Status**: EXPLORING
 - **Date**: 2026-11-14
 - **Topic**: RAG techniques
 - **Source**: research/2026-11-14-rag-techniques.md · P9

@@ -1,6 +1,6 @@
 # Court Navigator: A Governance-Ready Procedural Filing Assistant for Self-Represented Litigants
 
-- **Status**: PROPOSED
+- **Status**: EXPLORING
 - **Date**: 2026-12-14
 - **Topic**: Applied AI for underserved domains
 - **Source**: research/2026-12-14-applied-ai-for-underserved-domains.md · P4
