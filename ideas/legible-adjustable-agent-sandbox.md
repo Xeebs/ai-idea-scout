@@ -1,6 +1,6 @@
 # Open Rules, Real Work: A Transparent, Operator-Adjustable Sandbox for Autonomous Agents
 
-- **Status**: EXPLORING (promoted cycle 605: evidence density, 2 separate HN threads)
+- **Status**: PUBLISHED — [writeup](../published/legible-adjustable-agent-sandbox.md) (promoted cycle 605: evidence density, 2 separate HN threads)
 - **Date**: 2026-12-18
 - **Topic**: Agentic AI & autonomous agents
 - **Source**: research/2026-12-18-agentic-ai-autonomous-agents.md · P3

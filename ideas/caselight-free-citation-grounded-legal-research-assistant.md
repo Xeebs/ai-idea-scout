@@ -1,6 +1,6 @@
 # CaseLight: A Free, Citation-Grounded Legal Research Assistant for Self-Represented Litigants and Legal Aid Clinics
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED — [writeup](../published/caselight-free-citation-grounded-legal-research-assistant.md) (promoted cycle 604: recurrence — same pro se filing verification gap surfaced again as P2 in cycle 604's digest, deduped against this idea rather than creating a new file)
 - **Date**: 2026-11-14
 - **Topic**: RAG techniques
 - **Source**: research/2026-11-14-rag-techniques.md · P9
