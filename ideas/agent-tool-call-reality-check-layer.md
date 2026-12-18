@@ -1,6 +1,6 @@
 # Did It Actually Happen: A Mandatory Post-Hoc Reality-Check Layer for Agent Tool Calls
 
-- **Status**: EXPLORING (promoted cycle 605: evidence density, 3 independent sources)
+- **Status**: PUBLISHED (promoted cycle 605: evidence density, 3 independent sources)
 - **Date**: 2026-12-18
 - **Topic**: Agentic AI & autonomous agents
 - **Source**: research/2026-12-18-agentic-ai-autonomous-agents.md · P1
