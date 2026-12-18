@@ -1,6 +1,6 @@
 # Provenance Gate: A Unified Trust Layer for MCP Servers and Agent Skills
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED
 - **Date**: 2026-11-11
 - **Topic**: Tool use & MCP ecosystem
 - **Source**: research/2026-11-11-tool-use-mcp-ecosystem.md · P2
