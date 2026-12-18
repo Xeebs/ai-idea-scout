@@ -1,6 +1,6 @@
 # Repair Match: Classifying Multi-Agent Failures Against a Verified-Repair Dataset
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED
 - **Date**: 2026-11-12
 - **Topic**: Multi-agent architectures
 - **Source**: research/2026-11-12-multi-agent-architectures.md · P2
