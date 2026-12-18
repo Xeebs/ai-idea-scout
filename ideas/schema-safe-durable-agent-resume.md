@@ -1,6 +1,6 @@
 # Resume Without Wedging: A State-Schema-Migration-Safe Durable Execution Layer for Long-Running Agents
 
-- **Status**: EXPLORING (promoted cycle 605: OPEN verdict plus evidence density, 3 independent sources)
+- **Status**: PUBLISHED (promoted cycle 605: OPEN verdict plus evidence density, 3 independent sources; published 2026-12-18)
 - **Date**: 2026-12-18
 - **Topic**: Agentic AI & autonomous agents
 - **Source**: research/2026-12-18-agentic-ai-autonomous-agents.md · P4
