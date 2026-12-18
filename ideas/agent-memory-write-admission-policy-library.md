@@ -1,6 +1,6 @@
 # Admit or Discard: A Drop-In Write-Admission Policy Library for Agent Memory
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-17
 - **Topic**: Context engineering & memory
 - **Source**: research/2026-12-17-context-engineering-memory.md · P4
