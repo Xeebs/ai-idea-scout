@@ -1,6 +1,6 @@
 # Red Suite: An Architecturally-Independent Adversarial Test Generator for Autonomous Agent Regression Suites
 
-- **Status**: PROPOSED
+- **Status**: EXPLORING
 - **Date**: 2026-12-16
 - **Topic**: Agentic AI & autonomous agents
 - **Source**: research/2026-12-16-agentic-ai-autonomous-agents.md · P3
