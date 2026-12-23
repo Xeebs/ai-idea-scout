@@ -1,6 +1,6 @@
 # Lean Log: A Minimal, Un-Acquirable Self-Hosted LLM Observability Library
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED — [writeup](../published/minimal-self-hosted-llm-observability-library.md) (published 2026-11-14, see pipeline/published.md — corrected cycle 651, `infra_index_vs_idea_file_status_drift`: idea file's own Status: line had lagged at EXPLORING after the publisher's commit flipped INDEX.md only)
 - **Date**: 2026-11-13
 - **Topic**: LLM evaluation & observability
 - **Source**: research/2026-11-13-llm-evaluation-observability.md · P7
