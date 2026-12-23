@@ -1,6 +1,6 @@
 # Proof of Guardrail: A Hardware-Attested Enforcement Receipt for Regulated AI Deployments
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-22
 - **Topic**: AI safety & guardrails in production
 - **Source**: research/2026-12-22-ai-safety-guardrails-in-production.md · P7
