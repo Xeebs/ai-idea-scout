@@ -1,6 +1,6 @@
 # Stage Score: Component-Level Trajectory Evaluation for Agentic RAG
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-17
 - **Topic**: RAG techniques
 - **Source**: research/2026-12-17-rag-techniques.md · P2
