@@ -1,6 +1,6 @@
 # Two Tiers: An Automated Production-Readiness Checker Distinguishing Local-Trusted From Remote-Hosted MCP Servers
 
-- **Status**: EXPLORING (promoted cycle 640 — evidence density: ≥2 independent threads, 3 independently-authored sources — "remote MCP uptime is not production readiness", "why most production-ready MCP servers actually aren't", and a Stack Overflow Blog piece — each separately naming the local-vs-remote trust-tier gap)
+- **Status**: PUBLISHED (promoted cycle 640 — evidence density: ≥2 independent threads, 3 independently-authored sources — "remote MCP uptime is not production readiness", "why most production-ready MCP servers actually aren't", and a Stack Overflow Blog piece — each separately naming the local-vs-remote trust-tier gap; published cycle 640, see `published/mcp-local-remote-trust-tier-checker.md`)
 - **Date**: 2026-12-23
 - **Topic**: Tool use & MCP ecosystem
 - **Source**: research/2026-12-23-tool-use-mcp-ecosystem.md · P6
