@@ -1,6 +1,6 @@
 # Device Fit: A Quantization and Compatibility Toolchain for Clinical LLMs on Sub-Spec Rural Phones
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED
 - **Date**: 2026-11-19
 - **Topic**: Applied AI for underserved domains
 - **Source**: research/2026-11-19-applied-ai-for-underserved-domains.md · P1
