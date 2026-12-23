@@ -365,3 +365,4 @@ One row per idea promoted all the way to a public writeup. Written and maintaine
 | 2026-12-18 | otel-genai-conformance-auditor | Runs rival "OTel-compliant" GenAI tracing SDKs against the same scripted agent run and diffs what they actually emit against the still-unstable OTel GenAI registry | LLM evaluation & observability | has-skill: no |
 | 2026-12-22 | rag-chunk-quality-sentinel | Flags broken/truncated/tail-losing chunks before they enter the index instead of silently retrieving them as evidence | RAG techniques | has-skill: yes |
 | 2026-12-22 | rag-agentic-trajectory-component-eval | Scores planning/evidence-extraction/grounded-reasoning/noise-robustness separately instead of one pass/fail on the final answer | RAG techniques | has-skill: no |
+| 2026-12-22 | mcp-live-toolset-refresh-layer | Makes a tool attached mid-session usable on the next turn instead of forcing a context-losing restart | Tool use & MCP ecosystem | has-skill: no |
