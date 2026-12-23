@@ -1,0 +1,31 @@
+Here is an uncomfortable fact about how most autonomous agents get regression-tested today: the agent writes the tests, the agent runs the tests, and the agent reports whether it passed. A cited survey puts manual spot-checks at the top of the practitioner toolkit — 55% of respondents rely on them as their primary defense — while only 6% use any automated trajectory-based evaluation at all. The rest of the stack is, in a practitioner's own words, "one more thing the agent said."
+
+## The Gap
+
+A practitioner/vendor blog makes the argument plainly: if the same agent that wrote the code also wrote the test proving the code works, you haven't verified anything independent of the agent's own blind spots — you've just asked it to grade its own homework a second time. That 55%-manual / 6%-automated split from the cited survey backs up how little has actually displaced the human spot-check as the real safety net.
+
+It's not that nobody has tried the fix. The closest published academic match, the Agent-Testing Agent (ATA, arXiv 2508.17393), builds exactly this — a meta-agent that constructs adversarial tests end-to-end — but it tops out at 16 GitHub stars and hasn't been pushed since August 2025, over a year stale, and it's scoped only to conversational agents. A separate February 2026 preprint, AdverTest (arXiv 2602.08146), runs the same generator/mutator pattern but points it at unit-test code generation, not the behavior of an autonomous agent going through its own tool-calling loop. Direct searches for an independent adversarial test generator aimed at general, non-conversational autonomous agents — coding agents, ops agents, customer-workflow agents — turned up nothing shipped. The idea is architecturally obvious once you hear it; what's missing is someone actually building and maintaining it for the agents people are running in production right now.
+
+## The Project
+
+Red Suite is a second agent whose entire job is distrust: generate and run adversarial regression scenarios against a target agent, and never treat the target's own outputs as the ground truth for what "correct" looks like. Ideally it runs on a different model vendor than the agent under test, specifically so the two don't share the same blind spots.
+
+It works off what the target agent already declares about itself — its tool manifest, its system prompt — and drafts scenarios across named failure categories: ambiguous instructions, conflicting goals, injected tool failures, boundary and edge-case inputs, partial-information requests. Those scenarios run inside a sandboxed harness against the real target agent, and a comparator flags any behavioral divergence from a saved baseline run for a human to triage. Four moving pieces, in total: the adversarial scenario generator, the sandboxed execution harness, the divergence/regression comparator, and the human-triage queue that catches what gets flagged.
+
+This is practical now in a way it wasn't a year ago because the plumbing it needs already exists in 2026 agent stacks — LangGraph, the OpenAI Agents SDK, and Oracle Locus all expose stable tool-manifest and trace APIs. Red Suite doesn't need to invent introspection into a target agent; it just needs to wire adversarial generation to interfaces that are already there.
+
+## Tangible Impact
+
+**Population**: Engineering teams at startups and mid-size SaaS companies shipping production autonomous agents (coding agents, ops/runbook agents, customer-workflow agents) — the same population the cited survey describes, where 55% still rely on manual spot-checks as their primary regression defense and only 6% have any automated trajectory-based evaluation in place.
+**Mechanism**: Replacing "the agent wrote its own tests" or "an engineer manually re-checks a few transcripts" with an independent adversarial generator means a prompt change, model swap, or tool update gets caught by scenarios the target agent itself would never think to write against its own blind spots — closing the exact self-grading gap the practitioner blog names.
+**Measure**: (1) seeded-bug recovery rate — percentage of deliberately injected behavioral regressions the generated adversarial suite catches, benchmarked against a manual-spot-check control group; (2) time-to-detect a real regression after a prompt or model change in a live pilot team; (3) false-positive rate of flagged divergences, to ensure the suite doesn't just become noise nobody triages.
+
+## Try It
+
+There's no companion Claude Code skill packaged for this one yet — the idea's `Format: BOTH` tag covers a skill angle (a one-shot scenario-drafting aid that takes a tool manifest and a few transcripts and hands back a reviewable adversarial test-case file for your own CI), but it hasn't been written and tested yet. If that changes, a `skills/independent-adversarial-agent-test-generator/` directory will show up in this repo with a `SKILL.md` you can drop into `~/.claude/skills/` for Claude Code, or a portable `README.md` you can paste into any AI chat tool.
+
+## The Honest Risks
+
+This isn't a free lunch, and the idea file is upfront about why. If the adversarial generator shares a model family or training data with the agent under test, it risks sharing the same blind spots — the strongest version of this genuinely requires a different vendor's model, which is cost and complexity most teams will be tempted to skip. Generated scenarios can also drift toward testing whatever's easy to generate rather than what actually matters for a given agent's real failure modes, which produces a suite that looks thorough on paper and misses the regressions that count. And there's a sharper worry baked into the evidence itself: ATA, the closest existing implementation, got almost no adoption — 16 stars, stale for over a year — despite being a reasonable idea. That's worth taking seriously rather than waving away; the differentiator here (non-conversational scope, an architecturally separate model, real CI wiring) has to be real, not cosmetic, or this risks the same fate. On top of all that, safely sandboxing a target agent's real tool-calling loop well enough to run adversarial scenarios without side effects is genuine engineering work, not a prompting trick.
+
+Surfaced from `research/2026-12-16-agentic-ai-autonomous-agents.md`, pattern `P3`.
