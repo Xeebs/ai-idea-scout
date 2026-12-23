@@ -1,6 +1,6 @@
 # Precheck: A Business-Logic Validity Gate Between Agent Tool Calls and Execution
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED
 - **Date**: 2026-12-14
 - **Topic**: AI safety & guardrails in production
 - **Source**: research/2026-12-14-ai-safety-guardrails-in-production.md · P5
