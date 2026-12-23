@@ -1,6 +1,6 @@
 # Run Once, Anywhere: A Cross-Runtime Compatibility Layer for Agent Skills
 
-- **Status**: EXPLORING (promoted cycle 605: evidence density, 4 independent sources)
+- **Status**: PUBLISHED (promoted cycle 605: evidence density, 4 independent sources; published cycle 605, corrected for infra_index_vs_idea_file_status_drift cycle 626)
 - **Date**: 2026-12-18
 - **Topic**: Agentic AI & autonomous agents
 - **Source**: research/2026-12-18-agentic-ai-autonomous-agents.md · P2
