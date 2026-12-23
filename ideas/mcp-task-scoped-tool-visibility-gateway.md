@@ -1,0 +1,37 @@
+# Need to Know: A Task-Scoped Tool-Visibility Gateway for Agents Connected to Many MCP Servers
+
+- **Status**: PROPOSED
+- **Date**: 2026-12-22
+- **Topic**: Tool use & MCP ecosystem
+- **Source**: research/2026-12-22-tool-use-mcp-ecosystem.md · P6
+- **Maturity verdict**: PARTIAL — GitHub search found only tiny, single-contributor demo repos explicitly self-labeled as such (`tomozilla/mcp-least-privilege-demo`, `saplumbaga/mcp-least-privilege`, `karanb192/mcp-least-privilege`), one narrower-scope sandbox tool (`davidi0x/aegis-jail-mcp`, filesystem/secrets isolation only), and one now-archived attempt (`hyprmcp/mcp-gateway`); Microsoft Research's "MCP Interviewer" measures tool-usability, it doesn't scope visibility. All real implementations are demos, narrow verticals, or abandoned.
+- **Format**: BOTH
+- **Data Sources**: CONNECTED — reads the live `tools/list` across every connected MCP server (a standard endpoint every compliant server already exposes) and intercepts the tool-call dispatch point to enforce computed scope (a standard MCP client/proxy interception point several other ideas in this index already use). The scoping policy itself starts MANUAL (a team-authored allow-list per task type) with a CONNECTED upgrade path (auto-derived from a task's own historical tool-use logs).
+
+## The Gap
+Stack Overflow Blog's "MCP: standardized tools, now we need the infrastructure around them" (Oct 2026) states plainly: "an agent that can see every tool is an agent that can be tricked into calling ones it should not have access to." Arcade's "State of MCP Tools" report argues most of the ecosystem is "structurally incompatible with enterprise deployment" for exactly this reason, and Microsoft Research separately reports tool-selection accuracy dropping as tool count increases. All three sources frame scoped tool exposure as infrastructure that still needs to be built — a need and a measurement tool, not a shipped scoping standard — and the only implementations found are explicitly-labeled demos or one abandoned attempt.
+
+## The Project
+A policy-driven gateway that computes, per task or per session, the minimum subset of connected tools an agent actually needs, and enforces that structurally at the transport layer — tools outside the computed scope aren't just deprioritized in context (as a retrieval-based cost optimization would do), they're uncallable. The gateway sits in front of every connected MCP server, aggregates the full tool catalog, and applies a declared or learned task-to-tool policy before any tool reaches the agent's context at all. A failed call to an out-of-scope tool returns a structured denial, not a 403 the model has to interpret mid-task.
+
+Components: a tool-catalog aggregator across connected servers, a policy engine (declarative allow-list per task type, with an optional learned mode that proposes a scope from historical tool-use provenance), a hard enforcement point at tool-call dispatch, and a denial/audit log distinguishing "legitimately out of scope" from "policy misconfigured, blocking a needed tool."
+
+## Tangible Impact
+**Population**: Security and platform teams deploying agents connected to multiple MCP servers across different trust domains in one session — for example, an internal coding agent simultaneously connected to a source-control server, a payments server, a customer-database server, and a general web-search server, where today every one of those tools is visible and callable for the entire session regardless of what the current task actually requires.
+**Mechanism**: Today, once a server is connected, its full tool surface stays reachable for the session's duration, so a successful prompt injection or tool-poisoning attack can reach any connected tool, not just one relevant to the task at hand — the exact blast-radius problem Stack Overflow Blog and Arcade both name as the unsolved infrastructure gap. A scoping gateway shrinks that reachable surface to what the task actually needs, so even an agent successfully manipulated into attempting an out-of-scope action hits a hard denial at the gateway instead of a model-level choice that merely wasn't suggested.
+**Measure**: (1) Blast-radius reduction — number of distinct dangerous/sensitive tools reachable by a successful injection, with vs. without the gateway, on a seeded red-team task set spanning multiple connected servers. (2) Legitimate task success rate on a held-out benchmark, confirming the gateway doesn't block tools a task actually needs. (3) Policy-authoring time for a new task type, to track whether this actually lowers Arcade's cited "structurally incompatible with enterprise deployment" adoption cost rather than just relocating it.
+
+## Why Now
+Agents connecting to 5+ MCP servers simultaneously are now the common power-user and enterprise-pilot setup as the MCP Registry scales, which is exactly the setup where an unscoped full-visibility default turns a single successful injection into a cross-server incident — and every search channel (GitHub, web, the one Microsoft Research measurement tool) confirms no maintained implementation has solved this yet, only demos and one archived attempt.
+
+## Skill Angle
+Given a description of a task and the set of MCP servers/tools currently connected to an agent session, recommend the minimum tool scope that task actually needs and flag which currently-visible tools are unnecessary exposure — a one-shot policy-design aid distinct from the project's always-on runtime enforcement, useful for a team deciding whether to deploy the full gateway or just tighten an existing manual allow-list.
+
+## MVP Sketch
+3–4 weeks, 1–2 people: build the gateway as an MCP-protocol-compliant proxy (drop-in man-in-the-middle, same shape as other proxy-based ideas in this index) implementing a declarative YAML task-to-tool-scope policy and hard enforcement at dispatch. Experiment: connect it to 4–5 real MCP servers spanning different sensitivity levels (a read-only search server, a source-control server, a mocked payments server), define scopes for 3 task types, then run a seeded injection attempt per task type and confirm the gateway blocks any call outside the declared scope while legitimate in-scope calls succeed unaffected.
+
+## Risks & Open Questions
+- Distinct from ToolFetch (`mcp-tool-definition-selective-retrieval.md`): that project optimizes cost/accuracy via retrieval over a static catalog and explicitly falls back to the full catalog rather than ever silently losing a tool; this project is a deliberate, enforced security restriction with the opposite design intent — the two are complementary (one for efficiency, one for blast-radius) and should stay clearly differentiated in positioning.
+- A learned/auto-derived scoping mode risks under-scoping (inheriting over-broad historical access) or over-scoping (blocking a legitimate but rare tool use) if the training signal is noisy — the MANUAL declarative mode needs to be the trustworthy default, not a stopgap.
+- A major MCP host could ship native per-session scoping before a standalone gateway gains adoption, narrowing differentiation to cross-host portability and the policy-authoring tooling specifically.
+- Policy-authoring overhead is the exact adoption barrier Arcade's report already flags — if defining a scope per task type is itself as much work as the status quo, teams may not switch even with the security benefit demonstrated.
