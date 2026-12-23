@@ -1,6 +1,6 @@
 # Open Audit: An Independently-Run, Reproducible Sandbagging-Detection Benchmark and Toolkit for Open-Weight Models
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-12-22
 - **Topic**: AI safety & guardrails in production
 - **Source**: research/2026-12-22-ai-safety-guardrails-in-production.md · P6
