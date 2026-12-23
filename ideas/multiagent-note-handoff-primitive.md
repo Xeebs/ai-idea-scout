@@ -1,6 +1,6 @@
 # Fresh Eyes: A First-Class Note-Handoff Primitive for Multi-Agent Frameworks
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED
 - **Date**: 2026-11-20
 - **Topic**: Multi-agent architectures
 - **Source**: research/2026-11-20-multi-agent-architectures.md · P1
