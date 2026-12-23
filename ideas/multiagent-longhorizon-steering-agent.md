@@ -1,6 +1,6 @@
 # Course Correct: A Steering-Agent Middleware for Long-Horizon Goal Drift
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED
 - **Date**: 2026-11-14
 - **Topic**: Multi-agent architectures
 - **Source**: research/2026-11-14-multi-agent-architectures.md · P10
