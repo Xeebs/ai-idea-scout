@@ -1,6 +1,6 @@
 # Clean Exit: A Hardened Stdio Transport Wrapper for MCP Servers and Clients
 
-- **Status**: EXPLORING
+- **Status**: PUBLISHED — [writeup](../published/mcp-stdio-transport-reliability-wrapper.md) (published cycle 631; idea-file Status line synced to INDEX.md — was lagging at EXPLORING, recurring `infra_index_vs_idea_file_status_drift` bug class)
 - **Date**: 2026-12-22
 - **Topic**: Tool use & MCP ecosystem
 - **Source**: research/2026-12-22-tool-use-mcp-ecosystem.md · P5
