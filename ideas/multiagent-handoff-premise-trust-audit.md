@@ -1,6 +1,6 @@
 # Premise Audit: A Claim-Grounding Challenge Layer for Agent-to-Agent Handoffs
 
-- **Status**: EXPLORING (promoted cycle 637: recurrence — same confident-error-propagation-with-no-verification-gate gap (P7) surfaced independently in research/2026-12-23-multi-agent-architectures.md, a second cycle naming the same gap)
+- **Status**: PUBLISHED (promoted cycle 637: recurrence — same confident-error-propagation-with-no-verification-gate gap (P7) surfaced independently in research/2026-12-23-multi-agent-architectures.md, a second cycle naming the same gap; published cycle 638)
 - **Date**: 2026-12-23
 - **Topic**: Agentic AI & autonomous agents
 - **Source**: research/2026-12-23-agentic-ai-autonomous-agents.md · P2
