@@ -1,6 +1,6 @@
 # Line Jump Filter: A Runtime Sanitization Layer for Malicious MCP Tool Metadata
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED (promoted cycle 712 — recurrence: same gap (tool-description/output prompt injection) independently resurfaced as P6 in the 2026-12-24 Tool use & MCP ecosystem digest, still PROPOSED since 2026-12-18)
 - **Date**: 2026-12-18
 - **Topic**: Tool use & MCP ecosystem
 - **Source**: research/2026-12-18-tool-use-mcp-ecosystem.md · P4
