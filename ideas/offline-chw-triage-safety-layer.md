@@ -1,6 +1,6 @@
 # TrustedTriage: A Validated, Maintained On-Device Triage Assistant for Community Health Workers
 
-- **Status**: PROPOSED
+- **Status**: PUBLISHED
 - **Date**: 2026-11-12
 - **Topic**: Applied AI for underserved domains
 - **Source**: research/2026-11-12-applied-ai-for-underserved-domains.md · P1
